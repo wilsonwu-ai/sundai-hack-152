@@ -332,3 +332,28 @@ svg { stroke-linecap: round; stroke-linejoin: round; }
 @media (forced-colors: active) {
   .tnode.cur, .pill, .btn-primary { forced-color-adjust: none; }
 }
+
+/* Source popup: a finding opens the report line it came from; a consider title opens its paper */
+.op-findings li.f-row { overflow: visible; white-space: normal; }
+.f-open { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+.f-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-open .ic { width: 14px; height: 14px; color: var(--w-navy); opacity: .75; }
+.f-open:hover .f-text { text-decoration: underline; text-decoration-color: var(--w-line-strong); text-underline-offset: 3px; }
+.f-open:hover .ic { opacity: 1; }
+.f-open:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+a.c-title { color: var(--w-navy); text-decoration: underline dotted; text-decoration-color: var(--w-line-strong); text-underline-offset: 3px; }
+a.c-title:hover { text-decoration-style: solid; }
+a.c-title:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; border-radius: 3px; }
+.src-dialog { padding: 0; border: 1px solid var(--w-line-strong); border-radius: 14px; width: min(720px, calc(100vw - 24px)); max-height: min(80vh, 760px); background: var(--w-surface); color: var(--w-ink); box-shadow: 0 18px 48px rgba(10, 41, 66, .28); }
+.src-dialog[open] { display: flex; flex-direction: column; }
+.src-dialog::backdrop { background: rgba(10, 41, 66, .45); }
+.src-inner { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.src-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--w-line); }
+.src-meta { min-width: 0; }
+.src-title { margin: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.src-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--w-muted); }
+.src-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 16px 16px; font-size: 13.5px; line-height: 1.55; }
+.src-line { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.src-body mark { background: var(--w-accent-tint); color: inherit; box-shadow: 0 0 0 2px var(--w-accent); border-radius: 3px; padding: 0 2px; }
+.src-body:focus-visible { outline: 2px solid var(--w-accent); outline-offset: -2px; }
+@media (max-width: 899px) { .src-dialog { max-height: 86vh; } #src-close { min-height: 44px; } }

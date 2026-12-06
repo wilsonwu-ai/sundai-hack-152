@@ -84,7 +84,7 @@ function symptomFindings(bundle, caseData, max = 2) {
   const tl = Array.isArray(caseData?.timeline) ? caseData.timeline : [];
   for (const e of tl) {
     if (out.length >= max) break;
-    if (SYMPTOM.test(String(e.what || ""))) out.push({ text: short(e.what), source: `Case timeline, ${e.when}`, kind: "symptom" });
+    if (SYMPTOM.test(String(e.what || ""))) out.push({ text: short(e.what), source: `Case timeline, ${e.when}`, kind: "symptom", line: "" });
   }
   if (!out.length) {
     const seen = new Set();
@@ -93,7 +93,7 @@ function symptomFindings(bundle, caseData, max = 2) {
         const m = sent.match(SYMPTOM);
         if (!m || NEGATED.test(sent) || seen.has(m[0].toLowerCase())) continue;
         seen.add(m[0].toLowerCase());
-        out.push({ text: short(sent), source: "Reports", kind: "symptom" });
+        out.push({ text: short(sent), source: "Reports", kind: "symptom", line: sent.trim() });
         if (out.length >= max) return out;
       }
     }
@@ -111,7 +111,9 @@ function markerFindings(bundle, caseData) {
   const caseOver = caseData?.overrides || {};
   const mk = (f) => {
     const src = f in over ? "What-if" : f in caseOver ? "Case note" : bundle.found[f]?.line ? short(bundle.found[f].line) : "Derived from the other results";
-    return { text: `${FIELDS[f].label}: ${valueText(f, p[f])}`, source: src, kind: f in over ? "whatif" : f in caseOver ? "case" : "marker" };
+    // line: the full report line behind a marker, so the page can open the report at that line. Empty for what-ifs and case notes.
+    const line = f in over || f in caseOver ? "" : String(bundle.found[f]?.line || "");
+    return { text: `${FIELDS[f].label}: ${valueText(f, p[f])}`, source: src, kind: f in over ? "whatif" : f in caseOver ? "case" : "marker", line };
   };
   const has = (f) => !isUnknown(p[f]);
   // Changed facts that are not in PROFILE_ORDER (where in treatment, age) matter as much as a marker, so they lead.
