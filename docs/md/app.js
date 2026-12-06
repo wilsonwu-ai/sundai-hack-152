@@ -172,7 +172,7 @@ function loadDemo() {
   afterNewVersion(v, `Demo case loaded: ${plural(ids.length, "report", "reports")}. v1 created.`);
 }
 
-function addDocsVersion(docIds, names) {
+function addDocsVersion(docIds, names, skipped = []) {
   const parent = store.current ? getVersion(store, store.current) : null;
   const label = `Added ${plural(docIds.length, "file", "files")}`;
   const change = `Added ${names.join(", ")}.`;
@@ -183,6 +183,7 @@ function addDocsVersion(docIds, names) {
     change,
     docIds: [...(parent ? parent.docIds : []), ...docIds],
     overrides: parent ? { ...parent.overrides } : {},
+    skipped,
   });
   return v;
 }
@@ -247,8 +248,14 @@ async function ingest(items) {
     const p = items[i];
     const slot = state[i].entry;
     if (have.some((d) => d.name === p.name && d.size === p.size)) {
-      slot.status = "failed"; slot.error = "it is already in this case";
+      slot.status = "failed"; slot.dup = true;
       failed++; live(announce.duplicate(p.name)); renderThread(); continue;
+    }
+    if (p.kind === "scan") {
+      // Scan images (DICOM, NIfTI, a zip of scans) go on the checklist; they are never opened.
+      slot.status = "done"; slot.scan = true;
+      added.push(putDoc({ name: p.name, kind: "scan", size: p.size, text: "" }));
+      readCount++; live(announce.result(p.name, "Listed")); renderThread(); continue;
     }
     slot.status = "reading";
     live(announce.start(i + 1, items.length, p.name));
@@ -288,7 +295,9 @@ async function ingest(items) {
   ui.reading.finished = true;
   ui.reading.summary = summary;
   live(`Read ${readCount} of ${items.length} files`);
-  return added;
+  // Files that were not read stay listed under the answer, with the reason, once the new version replaces this list.
+  const skipped = state.filter((s) => s.entry.status !== "done").map((s) => ({ name: s.name, ...rowFor(s.entry) }));
+  return { ids: added, skipped };
 }
 
 async function send() {
@@ -307,10 +316,11 @@ async function send() {
   try {
     let version = null;
     if (files.length) {
-      const ids = await ingest(files);
+      const { ids, skipped } = await ingest(files);
       if (ids.length) {
-        version = addDocsVersion(ids, ids.map((id) => store.docs[id].name));
-        afterNewVersion(version, `Read ${plural(ids.length, "file", "files")}. ${version.id} created: ${version.label}`);
+        version = addDocsVersion(ids, ids.map((id) => store.docs[id].name), skipped);
+        const nr = skipped.length ? ` ${plural(skipped.length, "file", "files")} not read.` : "";
+        afterNewVersion(version, `Read ${plural(ids.length, "file", "files")}.${nr} ${version.id} created: ${version.label}`);
       } else {
         renderThread();
       }
@@ -454,7 +464,12 @@ function turnsFor(v, last, readOnly) {
     say = `Loaded the demo case: ${plural(v.docIds.length, "report", "reports")}, read in this browser.`;
   } else if (v.kind === "start" || v.kind === "files") {
     parts.push(`<div class="turn user"><div class="bubble"><div class="bchips">${docChips(v)}</div></div></div>`);
-    say = `Read ${plural(v.docIds.length - (v.parent ? getVersion(store, v.parent).docIds.length : 0), "new file", "new files")} in this browser. Nothing was uploaded.`;
+    const fresh = v.docIds.slice(v.parent ? getVersion(store, v.parent).docIds.length : 0);
+    const scans = fresh.filter((id) => store.docs[id] && store.docs[id].kind === "scan").length;
+    const read = fresh.length - scans;
+    // Scan images are listed, never opened, so they are not counted as read.
+    const what = [read ? `Read ${plural(read, "new file", "new files")}` : "", scans ? `${read ? "listed" : "Listed"} ${plural(scans, "scan", "scans")}` : ""].filter(Boolean).join(" and ");
+    say = `${what || "Read 0 new files"} in this browser. Nothing was uploaded.`;
   } else if (v.kind === "whatif") {
     parts.push(`<div class="turn user"><div class="bubble"><p>${esc(v.label)}</p></div></div>`);
     say = "Re-ran the analysis with that one change.";
@@ -463,6 +478,8 @@ function turnsFor(v, last, readOnly) {
     say = `This is the case as it stood in ${v.restoredFrom}.`;
   }
   const delta = v.kind === "files" || v.kind === "start" ? deltaLine(v) : "";
+  const sk = (v.kind === "files" || v.kind === "start") && Array.isArray(v.skipped) ? v.skipped : [];
+  const notRead = sk.length ? `<p class="say">Not read: ${esc(plural(sk.length, "file", "files"))}.</p><ul class="rd-list">${sk.map((s) => rdRow(s.name, s)).join("")}</ul>` : "";
   let card = "";
   try {
     const { op } = analysisFor(v.id);
@@ -472,7 +489,7 @@ function turnsFor(v, last, readOnly) {
   }
   let chips = "";
   if (last && !readOnly) chips = chipsBlock(v);
-  parts.push(`<div class="turn assistant" data-version="${esc(v.id)}"><p class="kicker">Second Look</p>${say ? `<p class="say">${esc(say)}</p>` : ""}${delta ? `<p class="delta">${esc(delta)}</p>` : ""}${card}${chips}</div>`);
+  parts.push(`<div class="turn assistant" data-version="${esc(v.id)}"><p class="kicker">Second Look</p>${say ? `<p class="say">${esc(say)}</p>` : ""}${delta ? `<p class="delta">${esc(delta)}</p>` : ""}${notRead}${card}${chips}</div>`);
   return parts.join("");
 }
 
@@ -485,14 +502,21 @@ function chipsBlock(v) {
   return `<div class="followups">${wi}${sm}</div>`;
 }
 
+function rowFor(entry) {
+  if (entry.scan) return { chip: "Listed", tone: "good", detail: "Scan images are listed on the checklist, not read." };
+  if (entry.dup) return { chip: "Already added", tone: "neutral", detail: "This file is already in this case, so it was not read again." };
+  return rowText(entry);
+}
+
+function rdRow(name, t) {
+  const g = LABELS.glyph[t.tone] || "";
+  return `<li class="rd rd-${esc(t.tone)}"><span class="rd-g" aria-hidden="true">${esc(g)}</span><span class="rd-name">${esc(name)}</span><span class="rd-chip">${esc(t.chip)}</span><span class="rd-detail">${esc(t.detail)}</span></li>`;
+}
+
 function readingTurn() {
   const r = ui.reading;
   if (!r) return "";
-  const lines = r.items.map(({ name, entry }) => {
-    const t = entry.scan ? { chip: "Listed", tone: "good", detail: "Scan images are listed on the checklist, not read." } : rowText(entry);
-    const g = LABELS.glyph[t.tone] || "";
-    return `<li class="rd rd-${t.tone}"><span class="rd-g" aria-hidden="true">${esc(g)}</span><span class="rd-name">${esc(name)}</span><span class="rd-chip">${esc(t.chip)}</span><span class="rd-detail">${esc(t.detail)}</span></li>`;
-  }).join("");
+  const lines = r.items.map(({ name, entry }) => rdRow(name, rowFor(entry))).join("");
   const bubble = `<div class="turn user"><div class="bubble"><div class="bchips">${r.items.slice(0, 3).map((i) => chipHtml(i.name)).join("")}${r.items.length > 3 ? `<span class="fchip more">+${r.items.length - 3} more</span>` : ""}</div></div></div>`;
   return `${bubble}<div class="turn assistant reading"><p class="kicker">Second Look</p><ul class="rd-list">${lines}</ul>${r.finished ? `<p class="say">${esc(r.summary)}</p>` : ""}</div>`;
 }
