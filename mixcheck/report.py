@@ -513,3 +513,6 @@ def write_outputs(out_dir, results: dict) -> None:
     (out / "results.json").write_text(json.dumps(to_jsonable(results), indent=2, allow_nan=False) + "\n")
     (out / "summary.md").write_text(summary_markdown(results))
     figure(results, str(out / "figure.png"), str(out / "figure.svg"))
+    from .html_report import write_html  # local import: html_report imports from this module
+
+    write_html(out, results)

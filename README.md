@@ -10,7 +10,9 @@ Python 3.11 or newer with numpy, scipy, pandas, h5py, openpyxl and matplotlib. N
 python -m mixcheck demo --out out/demo-SYNTHETIC
 ```
 
-`demo` runs the whole pipeline on a synthetic world. Every title and file says SYNTHETIC. It writes `results.json`, `summary.md`, `figure.png` and `figure.svg`.
+`demo` runs the whole pipeline on a synthetic world. Every title and file says SYNTHETIC. It writes `results.json`, `summary.md`, `figure.png`, `figure.svg` and `report.html`.
+
+Every run also writes `report.html`: one self-contained page (no scripts, nothing loaded from the network) with the headline, the stability check, the figure, the claim check and which cells make the listed genes. Open it in any browser. Live synthetic example: https://wilsonwu-ai.github.io/sundai-hack-152/
 
 ```
 python -m mixcheck run \
@@ -53,7 +55,7 @@ Put input files in `data/`. That directory is gitignored, as is `out/` apart fro
 
 ## Results
 
-Pending the data (Dec 6). Until then, this is the synthetic demo: the reference holds the small type at 0.3%, a bulk method claims 7.7%, and the bulk truly holds 0.3%.
+Pending the data (Dec 6). Until then, this is the synthetic demo ([full report](https://wilsonwu-ai.github.io/sundai-hack-152/)): the reference holds the small type at 0.3%, a bulk method claims 7.7%, and the bulk truly holds 0.3%.
 
 ![SYNTHETIC demo: the estimate and its 95% interval sit near the single-cell count, far below the 7.7% claim](docs/demo-SYNTHETIC.png)
 
