@@ -1,0 +1,72 @@
+{
+ "id": "case3",
+ "label": "Case 3",
+ "consent": "Shared by the patient's family for this demo. Markers and a month-level timeline only: no name, record numbers, doctors, hospitals or report files.",
+ "summary": "A woman of 64 with a tumor in the parietal lobe, in the middle of radiation and temozolomide, with an oncology review coming up in December.",
+ "timeline": [
+  {"when": "Mar 2026", "what": "First MRI, after a hand tremor."},
+  {"when": "Apr 2026", "what": "A biopsy was inconclusive. A second MRI with spectroscopy was read as likely low grade."},
+  {"when": "Jul 2026", "what": "The tumor grew from 17 to 22.5 mm."},
+  {"when": "Aug 2026", "what": "Surgery on the parietal and sensory cortex."},
+  {"when": "Sep 2026", "what": "Pathology, then five molecular tests from a second lab."},
+  {"when": "Nov 2026", "what": "Proton radiation with temozolomide began."},
+  {"when": "Dec 2026", "what": "Oncology review."}
+ ],
+ "overrides": {"age": 64, "setting": "chemoradiation"},
+ "override_notes": {
+  "age": "Most reports list 64; some list 63.",
+  "setting": "From the family: proton radiation with temozolomide began in November 2026."
+ },
+ "unknown_notes": ["Current steroid dose", "Performance status (KPS)", "How much of the tumor surgery removed", "Seizure history", "Family history of cancer"],
+ "reports": [
+  {"title": "Neuropathology report", "when": "Sep 2026", "lines": [
+   "The underlying white matter shows a mild increase in cellularity due to infiltration by neoplastic glial cells.",
+   "The cells exhibit mild nuclear atypia and are set in a glial fibrillary matrix.",
+   "There is no evidence of microvascular proliferation or necrosis. There are no dysmorphic neurons (highlighted by phosphorylated NF) or balloon cells.",
+   "Moderately cellular glial neoplasm composed of spindled astrocytes exhibiting mild to moderate nuclear atypia. Scattered mitotic activity is noted.",
+   "Multiple foci of lymphohistiocytic inflammatory infiltrates are present, possibly representing changes related to the previous surgical site.",
+   "GFAP, Vimentin - diffusely positive in tumor cells",
+   "OLIG2 - shows variable positivity in tumour cells",
+   "IDH1 p.R132H - negative",
+   "ATRX - retained nuclear expression",
+   "p53 - negative",
+   "LCA - highlights the parenchymal and perivascular inflammatory infiltrates",
+   "CD3, CD20 - labels the reactive T and B lymphocytes (CD3 predominant)",
+   "CD68 - labels the histiocytes",
+   "BRAF p.V600E - negative",
+   "Ki67 labelling index is 8% in cellular areas, also labels inflammatory cells",
+   "Impression: Diffuse high grade glioma, NOS, histological grade 3; parietal and sensory cortex",
+   "Recommendation - Advised DNA sequencing for IDH1/2 mutations."
+  ]},
+  {"title": "IDH sequencing", "when": "Sep 2026", "lines": [
+   "Targeted sequencing for the commonly mutated sites of IDH1 (R132) and IDH2 (R172) was performed through bidirectional Sanger sequencing.",
+   "Observation: No mutation is observed in IDH1 gene.",
+   "No mutation is observed in IDH2 gene.",
+   "Results: Tumor is IDH-wildtype"
+  ]},
+  {"title": "TERT promoter sequencing", "when": "Sep 2026", "lines": [
+   "Targeted sequencing for two hot spot mutation sites on chromosome 5 (C228T and C250T) was performed through bidirectional Sanger sequencing.",
+   "Observation: C228 - Mutation is observed",
+   "C250 - No mutation is observed",
+   "Results: Tumor is TERTp-mutant."
+  ]},
+  {"title": "EGFR and chromosome 7 FISH", "when": "Sep 2026", "lines": [
+   "EGFR & Gain of Chromosome 7 Fluorescent in situ Hybridization (FISH) Assay Report",
+   "Cut off: EGFR Amplification Status: if the ratio of orange/green is more than 2",
+   "Gain of chromosome 7: if the number of EGFR and CEP7 signals are more than 2 per nuclei.",
+   "Observation: No evidence of EGFR amplification."
+  ]},
+  {"title": "MGMT promoter methylation", "when": "Sep 2026", "lines": [
+   "The MGMT promoter methylation status is assessed by Methylation Sensitive Restriction Enzymes (MSREs) followed by quantitative real time PCR.",
+   "A cut off > 30% is considered as methylated MGMT promoter.",
+   "RESULT: Tumour shows 40% methylation of MGMT promoter.",
+   "Interpretation: MGMT promoter- Methylated."
+  ]},
+  {"title": "1p/19q FISH", "when": "Sep 2026", "lines": [
+   "Cut off: Signal ratio less than 0.8 is taken as deleted for 1p and 19q",
+   "Orange/ green signal ratio for 1p: 0.88: Retained",
+   "Orange / green signal ratio for 19q: 0.89: Retained",
+   "Result: Tumor is 1p and 19q non-codeleted."
+  ]}
+ ]
+}

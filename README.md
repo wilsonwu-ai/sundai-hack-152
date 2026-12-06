@@ -4,14 +4,13 @@
 
 Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wilsonwu-ai.github.io/sundai-hack-152/
 
-**This hack worked on two cases, not one:**
+**This hack worked on three cases.** Each has its own page, and the site's front page links all three.
 
 | Case | What we built | Where |
 | --- | --- | --- |
-| Dan's brain tumor | MixCheck: tests which of two immune-cell estimates his tumor's data supports (the rest of this README) | [Live page](https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html) |
-| Case 3: a fellow hacker's mother, newly diagnosed with glioblastoma | A cited guide for the family's next oncology review, and a clinical-trial finder (`scripts/trial_finder.py`). The family's personal brief stays private. | [The research](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) |
-
-Work on case 3 continues with its team on a separate branch, `case3-second-look`. Also from this hack: [John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) (`scripts/john_check.py`).
+| Dan's brain tumor | MixCheck: tests which of two immune-cell estimates his tumor's data supports (most of this README) | [Live page](https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html) |
+| John's undiagnosed case | A re-test of his candidate genes, one copy at a time (`scripts/john_check.py`) | [John's page](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) |
+| Case 3: a fellow hacker's mother, newly diagnosed with glioblastoma | **Second Look**, an AI tumor board for families: it reads scanned reports in the browser and returns what was tested, what was missed and cited questions for the next visit ([below](#case-3-second-look)). Also a cited review guide and a clinical-trial finder (`scripts/trial_finder.py`). The family's personal brief stays private. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/), [review guide](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) |
 
 ![A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.](docs/img/mixcheck-loop.svg)
 
@@ -92,6 +91,53 @@ Two more pages on the same site, each with its code here:
 - **[John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html)** (`scripts/john_check.py`): re-tests candidate genes (TNXB, ALDOB, TTN) one copy at a time in a phased genome assembly, against a local ClinVar file, with structural variants and the RCCX region where TNXB can fuse with TNXA. Offline, standard library only. Results go to John's team privately; none are posted.
 - **[Glioblastoma review prep](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html)** (`scripts/trial_finder.py`): a cited guide for families of adults with newly diagnosed IDH-wildtype glioblastoma (markers, targetable findings, the immunotherapy trials, questions to bring), and a script that pulls recruiting trials from ClinicalTrials.gov and quotes the eligibility lines on MGMT, IDH and timing. No patient data.
 
+## Case 3: Second Look
+
+**An AI tumor board for families who do not have one.** Live: https://wilsonwu-ai.github.io/sundai-hack-152/second-look/ . No doctor reviews its results: they are questions to bring to the care team.
+
+![A loop: scanned report pages slide into a checklist, the untested rows pulse, and a quote-checked seal stamps an answer card.](docs/second-look/img/sl-loop.svg)
+
+| | |
+| --- | --- |
+| ![Six scanned report pages from two labs, skewed and stamped.](docs/second-look/img/sl-pic-1-pile.svg) | ![A checklist: five markers with results, five rows marked not tested.](docs/second-look/img/sl-pic-2-blanks.svg) |
+| A family holds a pile of scanned reports. | The reader lists what was tested, and the blanks. |
+| ![An answer card joined to its source quote, with a quote-checked seal.](docs/second-look/img/sl-pic-3-checked.svg) | ![A patient hands a printed question sheet to a doctor across a desk.](docs/second-look/img/sl-pic-4-questions.svg) |
+| Every answer is tied to a quote that code checked. | The family walks in with the right questions. |
+
+### Situation
+
+Glioblastoma is the most common malignant primary brain tumor in adults, and most families meet it with a pile of scanned reports. Case 3 is a fellow hacker's mother: six reports from two labs, a tumor in the parietal lobe, radiation and temozolomide under way, and an oncology review coming up. Her family found that pasting everything into one chat window produced long, generic answers a doctor would not act on. Unlike Dan's and John's, hers is the common case, so a tool that helps her can help many families.
+
+### Task
+
+1. Find any gene the tumor has switched on that a drug can target.
+2. Decide whether immunotherapy is worth pursuing, and what it would take to know.
+3. Make it general purpose: any family, any reports, no login, nothing uploaded, and realistic about what doctors will do and what costs money.
+
+### Action
+
+![Seven steps: read the reports, pull the markers, apply the WHO 2021 rules, match the cited evidence, an AI tumor board of five seats feeding one skeptic, code checks every quote, then plain answers and questions to bring.](docs/second-look/img/sl-pipeline.svg)
+
+- **Code reads the reports.** PDF.js reads each page's text layer in the browser; pages that are only images go through Tesseract OCR. `extract.js` keeps the exact line behind every marker and flags reports that disagree. The form then holds what was read, so a misread value can be fixed.
+- **Code applies the WHO 2021 rules** (`engine.js`). Each evidence row carries a condition on the patient's results and comes out as *applies*, *does not apply* or *needs a test*, and every undecided row names the test that would decide it. No model guesses the diagnosis.
+- **Five research seats** (genomics, immunotherapy, treatment, living well, trials and access) each pulled evidence with exact quotes. `scripts/second_look_evidence.py` then fetched every source (PubMed, FDA, ClinicalTrials.gov) and checked every quote word for word. Two review agents read every claim against its source; each fix they proposed was checked against the source in code before it went in, and a skeptic seat names the weakest advice.
+- **Every recommendation carries a realism tag:** standard care, worth asking, ask about cost, trial only, tested and did not help, or unproven.
+- **The results read in order**, each step feeding the next: pathology (what was tested, what each test looks for, what it means), what was never tested, a drug target or a case for immunotherapy, treatment and timing, living well and fringe ideas, trials and access, then a plan for the visit with a printable question sheet.
+
+### Result
+
+- **14 of 14** markers read correctly from her six full reports, with the one disagreement between reports (her age) flagged. That test runs only on one machine because the reports are private; the public tests use made-up reports.
+- **62 of 62** evidence quotes found word for word in their sources, checked in code. The claim review then corrected rows that a quote check cannot catch, such as missing caveats and approval conditions.
+- **14 test results** on file settled the diagnosis (glioblastoma, IDH-wildtype, CNS WHO grade 4, from the TERT promoter mutation) and the temozolomide question (MGMT methylated). Only one, a BRAF V600E stain, looked for a drug target.
+- The answer to tasks 1 and 2 is **not yet**: the tests that would show a target or a biomarker were never run. A broad DNA and RNA panel and a mismatch-repair stain, both on tissue already stored, would show whether one exists. They may find nothing, and even a positive result may not change treatment now.
+
+**Privacy.** The published Case 3 is a de-identified excerpt of result lines and a month-level timeline, shared by her family for this demo. The reports themselves never enter this repository, and files a visitor reads on the page never leave their browser.
+
+```
+python -m pytest -q tests/test_second_look.py                                      # engine, reader and pathology run under node 18+
+python scripts/second_look_evidence.py check docs/second-look/data/evidence.json   # re-fetches every source and re-checks every quote
+```
+
 ## Install and run
 
 Python 3.11 or newer with numpy, scipy, pandas, h5py, openpyxl and matplotlib. No network access is needed.
@@ -131,7 +177,7 @@ Run `python -m mixcheck run --help` for every option. The method is in `docs/MET
 python -m pytest -q tests
 ```
 
-Every test runs offline. The method's tests use synthetic data generated in code with fixed seeds.
+Every test runs offline. The method's tests use synthetic data generated in code with fixed seeds. `tests/test_second_look.py` runs Second Look's engine, reader and pathology code under node, the same files the page loads, and skips those tests if node is missing.
 
 ```
 python scripts/power_check.py --out out/power-SYNTHETIC-1 --tau 3

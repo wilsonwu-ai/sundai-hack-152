@@ -1,0 +1,338 @@
+{
+ "genomics": {
+  "headline": "Her tests checked one drug target (BRAF V600E, by staining) and found none; a broad panel is the key missing test.",
+  "bullets": [
+   {
+    "text": "From what was tested, no gene change a targeted drug can hit is reported. EGFR is not amplified and BRAF V600E staining is negative. MGMT methylation predicts temozolomide benefit, not a targeted drug.",
+    "rows": [
+     "gen-braf-roar",
+     "path-mgmt-hegi2005"
+    ]
+   },
+   {
+    "text": "Her five single-gene tests (IDH, TERT, EGFR, 1p/19q, MGMT) were chosen to diagnose and grade, not to find a drug target. They cover a handful of genes; one approved panel reads 324.",
+    "rows": [
+     "gen-fda-panel-324"
+    ]
+   },
+   {
+    "text": "Not yet answerable from her reports: other BRAF changes, NTRK, RET and other fusions, CDKN2A/B, PTEN and mismatch repair. A broad panel reads many of these from DNA; fusions may need a panel with RNA or fusion probes, so ask which one the lab runs.",
+    "rows": [
+     "gen-fda-panel-324",
+     "gen-ntrk-larotrectinib",
+     "gen-ret-selpercatinib"
+    ]
+   },
+   {
+    "text": "MSI and tumor mutational burden come from the panel; mismatch repair is a separate stain. None was tested, so her reports cannot support or rule out the immunotherapy route.",
+    "rows": [
+     "gen-fda-panel-324",
+     "imm-pembro-msi-approval",
+     "imm-pembro-tmb-approval"
+    ]
+   }
+  ],
+  "missing": [
+   "1. Broad DNA plus RNA sequencing panel on the stored tissue (non-V600E BRAF, NTRK/FGFR/MET/RET fusions, CDKN2A/B, PTEN, NF1, PDGFRA, TMB, MSI)",
+   "2. Mismatch-repair staining (MLH1, MSH2, MSH6, PMS2) or MSI, which checks the immunotherapy biomarker",
+   "3. Germline testing, if mismatch repair is deficient, tumor is hypermutated, or family history points to Lynch syndrome",
+   "4. DNA methylation profiling, to confirm the diagnosis when tissue looks grade 3 but molecular findings say grade 4"
+  ],
+  "time_sensitive": [
+   "The tissue already exists, so ask at the December review rather than waiting for recurrence.",
+   "Proton therapy plus temozolomide has started; ordering tests on stored tissue need not delay it."
+  ],
+  "dissent": "Treatment seat may focus on finishing chemoradiation first. Genomics says the panel runs on stored tissue and delays nothing, so results should be ready before any decision about next lines."
+ },
+ "immunotherapy": {
+  "headline": "Not on current data. Standard care stands; a mismatch-repair stain and a mutation-burden result would show whether her tumor is a rare exception, and even then benefit is unproven.",
+  "bullets": [
+   {
+    "text": "Plain answer: no, not on current data. For newly diagnosed, MGMT-methylated disease like hers, adding nivolumab to chemoradiation did not improve survival, so immunotherapy is not a standard add-on now.",
+    "rows": [
+     "imm-checkmate548"
+    ]
+   },
+   {
+    "text": "Mismatch-repair staining (MLH1, MSH2, MSH6, PMS2) and MSI can be run on the existing tissue block. A positive result would not by itself change standard treatment: mismatch-repair-deficient gliomas respond to PD-1 drugs at a low rate, and the favorable report covers two siblings with an inherited defect.",
+    "rows": [
+     "imm-touat-hypermutation",
+     "imm-bouffet-germline-mmr"
+    ]
+   },
+   {
+    "text": "A broad DNA panel adds mutational burden, POLE, PTEN, PTPN11 and BRAF. Germline (inherited) testing is usually considered if mismatch repair is abnormal or the family history suggests it.",
+    "rows": [
+     "imm-zhao-correlates",
+     "imm-bouffet-germline-mmr"
+    ]
+   },
+   {
+    "text": "Even a positive test would not prove benefit: the cited response report covers two siblings, and temozolomide itself can create hypermutation that does not predict response.",
+    "rows": [
+     "imm-bouffet-germline-mmr",
+     "imm-touat-hypermutation"
+    ]
+   },
+   {
+    "text": "At recurrence, nivolumab did not beat bevacizumab. Before-surgery immunotherapy, CAR-T cells and oncolytic virus are early-phase or trial-only, and the DCVax-L vaccine was compared only with outside controls. None is a proven standard.",
+    "rows": [
+     "imm-checkmate143",
+     "imm-cloughesy-neoadjuvant",
+     "imm-car-t-choi",
+     "imm-dcvax-l",
+     "imm-g47delta-teserpaturev"
+    ]
+   },
+   {
+    "text": "Steroid dose matters if immunotherapy is ever considered: starting dexamethasone predicted worse survival in checkpoint-treated patients. Her dose is not in the reports.",
+    "rows": [
+     "imm-iorgulescu-dexamethasone"
+    ]
+   },
+   {
+    "text": "Why delivery matters: the CAR-T trial infused cells into the brain's fluid spaces rather than the bloodstream, and every glioblastoma has regions behind an intact blood-brain barrier that many drugs cannot reach.",
+    "rows": [
+     "imm-car-t-choi",
+     "gen-bbb-delivery"
+    ]
+   }
+  ],
+  "missing": [
+   "Mismatch-repair immunostaining (MLH1, MSH2, MSH6, PMS2) and MSI",
+   "Tumor mutational burden and POLE, PTEN, PTPN11, BRAF from a broad DNA panel",
+   "Germline testing if mismatch repair is abnormal",
+   "EGFRvIII status",
+   "Current steroid dose and performance status",
+   "Extent of resection"
+  ],
+  "time_sensitive": [
+   "Ask at the December review for mismatch-repair staining on the August tissue and to keep the block.",
+   "Temozolomide can add mutations over time, so baseline tissue testing is cleaner.",
+   "Report steroid dose before any trial screening."
+  ],
+  "dissent": "Where a broad panel also finds targetable changes, the genomics seat may rank targeted drugs above immunotherapy; this seat agrees, since immunotherapy is unproven in newly diagnosed disease."
+ },
+ "treatment": {
+  "headline": "Standard radiation plus temozolomide fits at her age; MGMT methylation favors benefit; confirm the first post-radiation MRI and maintenance plans.",
+  "bullets": [
+   {
+    "text": "Radiation plus temozolomide is the proven standard, and her 40% MGMT methylation predicts more temozolomide benefit. Ask the team to confirm full dose delivery and the planned maintenance cycles.",
+    "rows": [
+     "trt-stupp-2005-standard",
+     "trt-stupp-2009-mgmt"
+    ]
+   },
+   {
+    "text": "Proton versus photon radiation: a small randomized phase 2 trial (90 enrolled, 67 evaluable) found no delay in cognitive decline, fewer side effects on average, and less fatigue (24% vs 58%, P = .05). The authors call it signal-seeking.",
+    "rows": [
+     "trt-proton-brown"
+    ]
+   },
+   {
+    "text": "Tumor Treating Fields, a device worn on the scalp, added to temozolomide maintenance raised median overall survival from 16.0 to 20.9 months in an open-label trial. It is worn at least 18 hours a day, and about half of patients had skin reactions. Ask whether it is available and what it costs.",
+    "rows": [
+     "trt-ef14-ttfields"
+    ]
+   },
+   {
+    "text": "The first MRI after radiation may show enlargement that is pseudoprogression, and the study found it more often with methylated MGMT. Ask for a repeat-scan plan before any treatment switch.",
+    "rows": [
+     "trt-pseudoprogression-first-mri",
+     "trt-pseudoprogression-mgmt"
+    ]
+   },
+   {
+    "text": "Continuing temozolomide from six to twelve maintenance cycles was tested in the randomized GEINO trial, and its posted results showed no benefit. It is a later decision.",
+    "rows": [
+     "trt-geino-extended-tmz"
+    ]
+   },
+   {
+    "text": "At recurrence, adding bevacizumab to lomustine did not extend survival in a large trial. Options are a later conversation; the family can ask now what the fallback plan would be.",
+    "rows": [
+     "trt-eortc26101-bev-recurrence"
+    ]
+   }
+  ],
+  "missing": [
+   "Extent of resection and the post-operative MRI (how much tumor remained; under RANO 2.0 the post-radiation MRI is the baseline for judging response)",
+   "Performance status (KPS) and current steroid dose",
+   "Blood counts including absolute lymphocyte count during radiation plus temozolomide",
+   "Whether tumor treating fields were discussed, with eligibility and start timing",
+   "Which trials still accept patients already on chemoradiation, if any",
+   "Planned date and baseline for the first post-radiation MRI"
+  ],
+  "time_sensitive": [
+   "Now, mid-course: chemoradiation dose, blood counts and temozolomide tolerance can still be adjusted before the course ends.",
+   "Trial windows: pre-radiation trials have likely closed. Ask which still accept patients on chemoradiation; windows are trial-specific and not verified here.",
+   "Tumor treating fields: EF-14 enrolled patients who had completed chemoradiotherapy. Raise start timing and logistics before radiation ends; the exact window is unverified.",
+   "First post-radiation MRI: Brandes scanned 1 month after chemoradiation. Agree a repeat-scan rule for pseudoprogression before it happens.",
+   "After maintenance cycle 6: decide whether to stop; a randomized trial of continuing to 12 cycles showed no benefit."
+  ],
+  "dissent": "Radiation oncology may favor protons for cognition and lymphopenia, but the randomized trial showed no cognitive-failure delay. Neuro-oncology may also treat extended temozolomide and lomustine add-ons as unproven."
+ },
+ "supportive": {
+  "headline": "Settle steroid dose, seizure history and rehab needs now; exercise is reasonable, and fringe ideas lack trial support.",
+  "bullets": [
+   {
+    "text": "Steroid dose is unknown. Steroids during radiation went with shorter survival in glioblastoma cohorts, but they were retrospective. Ask the dose and taper plan at the December review; never stop them alone.",
+    "rows": [
+     "sup-steroids-dexamethasone-survival"
+    ]
+   },
+   {
+    "text": "Her reports mention no seizures. The guideline recommends against seizure-prevention drugs in patients who have never had one. Confirm seizure history, and why any antiseizure drug was started.",
+    "rows": [
+     "sup-seizure-prophylaxis-guideline",
+     "sup-fringe-valproic-acid-pooled"
+    ]
+   },
+   {
+    "text": "Exercise: observational data in recurrent glioma link more activity to longer survival, a cancer-wide roundtable calls exercise generally safe, and a recent single-arm study was feasible. None proves it extends life; ask for a tailored plan.",
+    "rows": [
+     "sup-exercise-survival-recurrent-glioma",
+     "sup-exercise-acsm-roundtable",
+     "sup-exercise-actino-glioma-chemo"
+    ]
+   },
+   {
+    "text": "Fringe verdict: ketogenic diet and disulfiram were negative in randomized trials. Cannabis spray and mebendazole have only tiny early trials. Boswellia studied swelling only. Valproic acid shows no survival benefit. Metformin, chloroquine, ivermectin and high-dose vitamin C: no row, no trial evidence retrieved here.",
+    "rows": [
+     "sup-fringe-ketogenic-diet-ergo2",
+     "sup-fringe-disulfiram-copper",
+     "sup-fringe-cannabis-nabiximols",
+     "sup-fringe-mebendazole-phase1",
+     "sup-fringe-boswellia-brain-swelling",
+     "sup-fringe-valproic-acid-pooled"
+    ]
+   },
+   {
+    "text": "Herbs and supplements can alter other drugs and may clash with temozolomide or radiation. Bring a complete list to the December review before starting anything.",
+    "rows": [
+     "sup-harms-supplement-interactions"
+    ]
+   }
+  ],
+  "missing": [
+   "Current steroid type, dose and taper plan",
+   "Performance status (KPS or ECOG) and function after parietal and sensory cortex surgery",
+   "Seizure history and any antiseizure drug",
+   "Full list of supplements, herbs and cannabis products in use",
+   "Physiotherapy and occupational therapy assessment (tremor, sensory loss, balance)",
+   "Blood counts and infection-prevention plan during temozolomide with steroids",
+   "Fatigue, mood, sleep and caregiver-strain screening"
+  ],
+  "time_sensitive": [
+   "Steroid dose review while radiation is under way, ideally at the December oncology review",
+   "Supplement and herb list reviewed before anything new is started during chemoradiation",
+   "Exercise and rehabilitation referral is easiest to set up during treatment, not after"
+  ],
+  "dissent": "Treatment seats may want steroids for symptomatic swelling; the steroid survival data are retrospective, so this seat asks for the lowest effective dose, not stopping."
+ },
+ "access": {
+  "headline": "Seek a remote expert second opinion and trial screening now, ahead of the December oncology review.",
+  "bullets": [
+   {
+    "text": "No board nearby is not a dead end: virtual multi-center boards exist and changed or refined diagnoses in some cases. Ask her team to send reports, MRI and slides to a specialist center.",
+    "rows": [
+     "acc-virtual-board",
+     "acc-travel-volume"
+    ]
+   },
+   {
+    "text": "Trials are rare for glioblastoma and clinicians may not raise them. The family can ask for trial screening at the December review rather than wait to be offered.",
+    "rows": [
+     "acc-trial-enrollment",
+     "acc-trial-barriers"
+    ]
+   },
+   {
+    "text": "Use AI tools to prepare questions, not to decide. Chatbots matched expert boards poorly in cancer tests and sometimes suggested harmful options. Have the oncologist check anything an AI suggests.",
+    "rows": [
+     "acc-llm-precision-onc",
+     "acc-llm-sarcoma-board"
+    ]
+   },
+   {
+    "text": "The grade 4 diagnosis with grade 3 looking tissue is the kind of question a second pathology and molecular review can address. A broad DNA or RNA panel result is what trial matching usually needs.",
+    "rows": [
+     "acc-virtual-board"
+    ]
+   }
+  ],
+  "missing": [
+   "Where she is treated (city, hospital, public or private), so nearby trial sites and referral routes can be named",
+   "Performance status, steroid dose and extent of resection, which trials list as entry criteria",
+   "Post-operative MRI and the planned end date of chemoradiation, to time trial screening",
+   "Whether tissue blocks and slides are kept and can be released for added testing or second review",
+   "Broad DNA/RNA panel and DNA methylation result to match trials (genomics seat)"
+  ],
+  "time_sensitive": [
+   "December review: bring the second-opinion and trial-screening questions to it, not after it.",
+   "Ask now whether any trial lists a start window tied to chemoradiation or maintenance temozolomide, and read each trial's listed criteria.",
+   "Ask the hospital to keep tissue blocks and slides available before any are discarded or sent elsewhere."
+  ],
+  "dissent": "Genomics may want broad DNA testing finished before trial matching. This seat would run both in parallel, since trial listings can be screened while testing is arranged."
+ },
+ "skeptic": {
+  "headline": "The firmest advice here is to finish standard care and ask about two tests on the stored tissue. The weakest parts are the hopes attached to those tests and to the add-on treatments.",
+  "bullets": [
+   {
+    "text": "A clinician may say a broad panel or a mismatch-repair stain is unlikely to change treatment now. Nivolumab added nothing in methylated, newly diagnosed disease; mismatch-repair-deficient gliomas respond to PD-1 drugs at a low rate; the favorable report covers two siblings with an inherited defect; and the approvals apply only after progression. The tests are reasonable to ask for, but not yet does not mean a yes is coming.",
+    "rows": [
+     "imm-checkmate548",
+     "imm-touat-hypermutation",
+     "imm-bouffet-germline-mmr",
+     "imm-pembro-msi-approval"
+    ]
+   },
+   {
+    "text": "Her BRAF V600E stain is negative, and the other target rows apply only if a rare change turns up, mostly in advanced or recurrent disease. Even a matched drug may not reach tumor cells behind an intact blood-brain barrier. No source here says how often a target turns up in a tumor like hers.",
+    "rows": [
+     "gen-braf-roar",
+     "gen-ret-selpercatinib",
+     "gen-bbb-delivery"
+    ]
+   },
+   {
+    "text": "The treatment add-ons are the softest rows. CeTeG was small and is decided before radiation, so it is closed to her. Tumor Treating Fields comes from an open-label trial with heavy daily use. Protons, which she is already receiving, rest on a small signal-seeking trial. Continuing temozolomide to 12 cycles showed no benefit in the posted results.",
+    "rows": [
+     "trt-cetec-lomustine",
+     "trt-ef14-ttfields",
+     "trt-proton-brown",
+     "trt-geino-extended-tmz"
+    ]
+   },
+   {
+    "text": "A bigger first scan after radiation is more often treatment effect when MGMT is methylated, but 2 of 23 such patients in the cited study had true progression. A repeat scan, not reassurance, is the point.",
+    "rows": [
+     "trt-pseudoprogression-mgmt",
+     "trt-pseudoprogression-first-mri",
+     "trt-rano2-pseudoprogression"
+    ]
+   },
+   {
+    "text": "Do not over-read the seals or the lifestyle rows. A seal proves the quote is in the source, not that the claim fits her. The exercise, cannabis and diet rows come from recurrent disease or small trials, and the AI-comparison rows warn that chatbots, and so this page, can be wrong. Every item here is a question for her team.",
+    "rows": [
+     "sup-exercise-survival-recurrent-glioma",
+     "sup-fringe-cannabis-nabiximols",
+     "acc-llm-precision-onc",
+     "acc-llm-sarcoma-board"
+    ]
+   }
+  ],
+  "missing": [
+   "Steroid dose, performance status and extent of resection, which decide eligibility for most items above",
+   "Whether mismatch-repair staining, a panel or methylation profiling already exists in reports not shared here",
+   "An independent second pathology review of grade 3 tissue called grade 4 on TERT alone",
+   "Real-world access and cost for Tumor Treating Fields and trials"
+  ],
+  "time_sensitive": [
+   "The start window for Tumor Treating Fields after radiation is unverified and could close.",
+   "The first post-radiation MRI falls in the 12 weeks when pseudoprogression is common; agree a repeat-scan rule beforehand.",
+   "Ask the hospital to keep the August tissue block before any added testing."
+  ],
+  "dissent": "This seat treats the genomics and immunotherapy asks as low-yield for current treatment. A neuropathologist may accept the WHO 2021 grade 4 call on TERT alone yet still want chromosome 7 and 10 or methylation data for grade-3-looking tissue. No source here has outcome data for that subgroup, so the family should hear it as a question, not a finding."
+ }
+}

@@ -12,3 +12,6 @@ __pycache__/
 *.egg-info/
 .venv/
 .DS_Store
+
+# Fetched evidence sources (re-fetched by scripts/second_look_evidence.py)
+.cache/

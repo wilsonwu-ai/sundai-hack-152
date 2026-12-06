@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%230A2942'/%3E%3C/svg%3E">
+<title>Second Look: a free AI tumor board for families facing glioblastoma</title>
+<meta name="description" content="Drop in scanned brain tumor reports. Second Look reads them in your browser, applies the WHO 2021 rules, and returns what was tested, what was missed, and cited questions for the next visit. Built at Sundai Hack 152.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="../wilson.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="sl">
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="pages" aria-label="Pages from this hack"><a href="../index.html">Hack overview</a> <a href="../mixcheck.html">MixCheck: Dan's tumor</a> <a href="../john.html">John's genome check</a> <a href="../gbm-review.html">Glioblastoma review prep</a> <a href="./" aria-current="page">Second Look: case 3</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="kicker">Sundai Hack 152 &middot; Case 3</p>
+    <h1>Second Look: an AI tumor board for families who do not have one</h1>
+    <p class="standfirst">Drop in the scanned reports. Get back what the tumor is, what was never tested, whether any gene in it can be targeted, and a short list of cited questions for the next visit. No doctor reviews these results: they are questions to bring to yours.</p>
+    <p class="cta"><a class="btn" href="#results">See Case 3</a> <a class="btn ghost" href="#try">Read my reports</a></p>
+    <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg> Your files never leave your browser. No account, no upload. Not medical advice: bring it to your care team.</p>
+  </div>
+  <figure class="hero-loop">
+    <div id="loop" class="loop"><img src="img/sl-loop.svg" alt="Scanned report pages slide into a checklist, the untested rows pulse, and a quote-checked seal stamps an answer card." width="480" height="300"></div>
+    <button type="button" class="btn small ghost" id="loop-toggle" aria-pressed="false">Pause the animation</button>
+  </figure>
+</header>
+
+<nav class="jump" aria-label="On this page"><a href="#pictures">In pictures</a> <a href="#story">The story</a> <a href="#how">How it works</a> <a href="#try">Try it</a> <a href="#results">Results</a> <a href="#evidence">Evidence</a> <button type="button" id="bigger" class="btn small ghost" aria-pressed="false">Larger text</button></nav>
+
+<main id="main">
+<section id="pictures" class="wide" aria-labelledby="pictures-h">
+  <h2 id="pictures-h">Second Look in four pictures</h2>
+  <div class="pics">
+    <figure><img src="img/sl-pic-1-pile.svg" alt="Six scanned report pages from two labs, skewed and stamped." width="640" height="360"><figcaption>A family holds a pile of scanned reports.</figcaption></figure>
+    <figure><img src="img/sl-pic-2-blanks.svg" alt="A checklist: five markers with results, five rows marked not tested." width="640" height="360"><figcaption>The reader lists what was tested, and the blanks.</figcaption></figure>
+    <figure><img src="img/sl-pic-3-checked.svg" alt="An answer card joined to its source quote, with a quote-checked seal." width="640" height="360"><figcaption>Every answer is tied to a quote that code checked.</figcaption></figure>
+    <figure><img src="img/sl-pic-4-questions.svg" alt="A patient hands a printed question sheet to a doctor across a desk." width="640" height="360"><figcaption>The family walks in with the right questions.</figcaption></figure>
+  </div>
+</section>
+
+<section id="story" aria-labelledby="story-h">
+  <h2 id="story-h">The story, in four parts</h2>
+  <div class="star"><p class="star-l" aria-hidden="true">S</p><div><h3>Situation</h3>
+    <p>Glioblastoma is the most common malignant brain tumor, and most families meet it with a pile of scanned reports. Case 3 is one of them: six reports from two labs, a tumor in the parietal lobe, radiation and temozolomide under way, and a review coming up. Her family found that pasting everything into one chat window produced long, generic answers a doctor would not act on.</p>
+    <p>So the first problem is reading. The reports are scans. Second Look reads the text layer of each PDF in the browser, falls back to OCR for pages that are only images, and keeps the exact line behind every marker it pulls.</p></div></div>
+  <div class="star"><p class="star-l" aria-hidden="true">T</p><div><h3>Task</h3>
+    <ol><li>Find any gene the tumor has switched on that a drug can target.</li><li>Decide whether immunotherapy is worth pursuing, and what it would take to know.</li><li>Make it general purpose: any family, any reports, no login, nothing uploaded, realistic about what doctors will do and what costs money.</li></ol></div></div>
+  <div class="star"><p class="star-l" aria-hidden="true">A</p><div><h3>Action</h3>
+    <p>We split the work across specialists instead of one chat window, and kept judgment away from anything code can do exactly.</p>
+    <ul><li><strong>Code</strong> reads the reports and applies the WHO 2021 rules. No AI guesses the diagnosis.</li>
+    <li><strong>Five research agents</strong>, each with one narrow brief (genomics, immunotherapy, treatment, living well, trials and access), pulled evidence with exact quotes.</li>
+    <li><strong>Code then fetched every source</strong> and checked every quote word for word. Two review agents then read every claim against its source, their fixes were checked in code too, and a skeptic seat names the weakest advice.</li>
+    <li><strong>Every recommendation carries a realism tag</strong>: standard care, worth asking, ask about cost, trial only, tested and did not help, or unproven.</li></ul>
+    <p>Why not one chat window? In a 2023 test, four chatbots' cancer treatment suggestions overlapped little with an expert's list, and on neuro-oncology board cases ChatGPT-4 matched the board's radiotherapy call 76% of the time but leaned toward overtreatment. Narrow seats, the quote check, claim review and realism tags are the answer to that. <a href="#row-acc-llm-precision-onc">Source</a>, <a href="#row-acc-llm-overtreatment">source</a>.</p></div></div>
+  <div class="star"><p class="star-l" aria-hidden="true">R</p><div><h3>Result</h3>
+    <ul class="stats"><li><strong>14 of 14</strong> markers read correctly from her six full reports, with the one disagreement between them (her age) flagged. That test runs only on this machine because the reports are private; the public tests use made-up reports.</li>
+    <li><strong><span id="stat-checked">62</span> of <span id="stat-rows">62</span></strong> evidence quotes found word for word in their sources, checked in code.</li>
+    <li><strong>14 test results</strong> on file settled the diagnosis and the temozolomide question. Only one looked for a drug target.</li></ul>
+    <p>For Case 3 the answer to tasks 1 and 2 is <strong>not yet</strong>: her reports cannot show a drug target or a case for immunotherapy, because the tests that would show one were never run. A broad sequencing panel and a mismatch-repair stain, both on tissue already stored, would show whether a target or a biomarker exists. They may find nothing, and even a positive result may not change treatment now. The results below walk through it step by step.</p></div></div>
+</section>
+
+<section id="how" class="wide" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <figure class="pipeline"><img src="img/sl-pipeline.svg" alt="Seven steps: read the reports, pull the markers, apply the WHO 2021 rules, match the cited evidence, an AI tumor board of five seats feeding one skeptic, code checks every quote, then plain answers and questions to bring." width="1080" height="420"></figure>
+  <p class="narrow">Steps 1 to 4 and 6 are code. Step 5 is the only place a language model works, and its output is limited to evidence rows that code then checks. The rules, the evidence table and the reader are plain files in the <a href="https://github.com/wilsonwu-ai/sundai-hack-152/tree/main/docs/second-look">repository</a>, with a <a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/docs/second-look/PRD.md">one-page product brief</a>.</p>
+</section>
+
+<section id="try" class="wide" aria-labelledby="try-h">
+  <h2 id="try-h">Try it</h2>
+  <div class="tabs" role="tablist" aria-label="Choose an input">
+    <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Case 3</button>
+    <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">Read my reports</button>
+    <button role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="false" tabindex="-1">Paste text</button>
+    <button role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1">Fill a form</button>
+  </div>
+  <div class="panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case">
+    <p>Case 3 is a woman of 64 with a parietal tumor, partway through radiation and temozolomide. Her family shared a de-identified excerpt of the result lines from her six reports for this demo.</p>
+    <p><button type="button" class="btn" id="run-case3">Show Case 3</button></p>
+  </div>
+  <div class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+    <p>Pick report PDFs or photos. They are read here, in this browser tab. Scanned pages are read with OCR, which takes longer.</p>
+    <p><label class="file"><span class="btn">Choose files</span><input type="file" id="files" accept="application/pdf,image/*,.txt" multiple></label></p>
+    <p id="read-status" class="mini" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+    <label for="paste">Paste the text of one or more reports</label>
+    <textarea id="paste" rows="8" spellcheck="false"></textarea>
+    <p><button type="button" class="btn" id="run-paste">Read this text</button> <button type="button" class="btn ghost" id="sample">Load a sample report</button></p>
+  </div>
+  <div class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form" hidden>
+    <p>No reports at hand? Pick the results you know and leave the rest as not known. After a run, this form holds what was read, so a misread value can be fixed here.</p>
+    <div id="form-fields" class="form-grid"></div>
+    <p><button type="button" class="btn" id="run-form">Use these results</button> <button type="button" class="btn ghost" id="clear-form">Clear the form</button></p>
+  </div>
+</section>
+
+<section id="results" class="wide results" aria-live="polite"><p class="muted">Loading the evidence table&hellip;</p></section>
+
+<section id="evidence" class="wide" aria-labelledby="evidence-h">
+  <h2 id="evidence-h">The evidence table</h2>
+  <p>Every row is one claim, one source and one exact quote. The seal means code found the quote, word for word, in the source. It does not mean the claim fits every patient: two review agents also read each claim against its source, and the fixes they found were checked in code.</p>
+  <div class="filters">
+    <label>Grade <select id="f-grade"><option value="">All grades</option><option value="approved">FDA approved</option><option value="guideline">Guideline</option><option value="rct-positive">Randomized trial, positive</option><option value="rct-negative">Randomized trial, negative</option><option value="single-arm">Single-arm trial</option><option value="early-phase">Early-phase trial</option><option value="observational">Observational study</option><option value="review">Review</option><option value="registry">Registry</option></select></label>
+    <label class="check"><input type="checkbox" id="f-applies"> Applies to these results</label>
+    <label class="check"><input type="checkbox" id="f-checked"> Checked quotes only</label>
+    <label>Search <input type="search" id="f-search" placeholder="drug, gene, author"></label>
+    <span id="ev-count" class="mini muted" role="status"></span>
+  </div>
+  <details><summary>Show the full table</summary>
+  <div class="tbl-wrap"><table class="evidence"><thead><tr><th scope="col">Grade</th><th scope="col">Claim</th><th scope="col">Quote</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead><tbody id="ev-body"></tbody></table></div>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <p><strong>Not medical advice.</strong> Second Look organizes published evidence and your own reports into questions for your care team. It does not diagnose or treat, and it can be wrong.</p>
+  <p>Built in one day at <a href="https://www.sundai.club/">Sundai</a> Hack 152. Code, rules and evidence: <a href="https://github.com/wilsonwu-ai/sundai-hack-152">github.com/wilsonwu-ai/sundai-hack-152</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

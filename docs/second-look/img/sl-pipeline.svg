@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="slp-title slp-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="slp-title">How Second Look works</title>
+<desc id="slp-desc">Follow the numbers across the top row, then back along the bottom. 1 Read the reports (PDF text, OCR for scans). 2 Pull the markers (each with its source line). 3 Apply the WHO 2021 rules. 4 Match the cited evidence. 5 AI tumor board: Genomics, Immunotherapy, Treatment, Supportive care, and Trials and access feed one Skeptic. 6 Code checks every quote against its source. 7 Plain answers and questions to bring.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<rect x="0" y="0" width="1080" height="420" rx="0" fill="#E6ECF3" stroke="none" />
+<path d="M254 82H284" stroke="#0A2942" fill="none" /><path d="M277 75L284 82L277 89" stroke="#0A2942" fill="none" />
+<path d="M520 82H550" stroke="#0A2942" fill="none" /><path d="M543 75L550 82L543 89" stroke="#0A2942" fill="none" />
+<path d="M786 82H816" stroke="#0A2942" fill="none" /><path d="M809 75L816 82L809 89" stroke="#0A2942" fill="none" />
+<g >
+<rect x="18" y="24" width="238" height="112" rx="10" fill="white" stroke="#0A2942" />
+<circle cx="44" cy="24" r="17" fill="#A8481B" stroke="none"/><text x="44" y="31" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >1</text>
+<path d="M219 39H231L236 44V58H219ZM230 39V45H236M223 50H232M223 54H229" stroke="#0A2942" fill="none" />
+<text x="33" y="82" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >Read the reports</text>
+<text x="33" y="106" font-size="21" font-weight="500" fill="#4C5A6B">PDF text, <tspan x="33" dy="22">OCR for scans</tspan></text>
+</g>
+<g >
+<rect x="284" y="24" width="238" height="112" rx="10" fill="white" stroke="#0A2942" />
+<circle cx="310" cy="24" r="17" fill="#A8481B" stroke="none"/><text x="310" y="31" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >2</text>
+<path d="M480 41L483 44L489 37M494 41H504M480 53L483 56L489 49M494 53H504" stroke="#0A2942" fill="none" />
+<text x="299" y="82" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >Pull the markers</text>
+<text x="299" y="106" font-size="21" font-weight="500" fill="#4C5A6B">Each with its <tspan x="299" dy="22">source line</tspan></text>
+</g>
+<g >
+<rect x="550" y="24" width="238" height="112" rx="10" fill="white" stroke="#0A2942" />
+<circle cx="576" cy="24" r="17" fill="#A8481B" stroke="none"/><text x="576" y="31" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >3</text>
+<g transform="translate(745 40)">
+<path d="M0 0Q7 -2 12 2Q18 -2 25 0V14Q18 12 12 16Q7 12 0 14ZM12 2V16" stroke="#0A2942" fill="none" />
+</g>
+<text x="565" y="82" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >Apply the WHO</text>
+<text x="565" y="110" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >2021 rules</text>
+</g>
+<g >
+<rect x="816" y="24" width="238" height="112" rx="10" fill="white" stroke="#0A2942" />
+<circle cx="842" cy="24" r="17" fill="#A8481B" stroke="none"/><text x="842" y="31" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >4</text>
+<path d="M1011 41H1029V53H1020L1015 57V53H1011ZM1016 46H1024" stroke="#0A2942" fill="none" />
+<text x="831" y="82" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >Match the cited</text>
+<text x="831" y="110" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >evidence</text>
+</g>
+<path d="M935 136V162" stroke="#0A2942" fill="none" /><path d="M928 154L935 162L942 154" stroke="#0A2942" fill="none" />
+<rect x="512" y="162" width="542" height="244" rx="10" fill="white" stroke="#0A2942" />
+<circle cx="538" cy="162" r="17" fill="#A8481B" stroke="none"/><text x="538" y="169" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="565" y="195" font-size="27" font-weight="700" fill="#0A2942" text-anchor="start" >AI tumor board</text>
+<path d="M588 330Q588 366 716 368M656 286Q662 325 731 352M786 243V346M921 286Q917 324 843 353M978 345Q978 366 854 368" stroke="#0A2942" fill="none" />
+<path d="M710 364L716 368L710 372M724 346L731 352L722 353M781 339L786 346L791 339M852 346L843 353L852 354M861 364L854 368L861 372" stroke="#0A2942" fill="none" />
+<g >
+<rect x="534" y="297" width="108" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
+<rect x="527" y="301" width="122" height="36" rx="7" fill="#FFFFFF" stroke="#0A2942" />
+<text x="588" y="326" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Genomics</text>
+</g>
+<g transform="translate(0 18)">
+<rect x="556.5" y="230" width="189" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
+<rect x="549.5" y="234" width="203" height="36" rx="7" fill="#FFFFFF" stroke="#0A2942" />
+<text x="651" y="259" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Immunotherapy</text>
+</g>
+<g transform="translate(0 5)">
+<rect x="728.5" y="197" width="115" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
+<rect x="721.5" y="201" width="129" height="36" rx="7" fill="#FFFFFF" stroke="#0A2942" />
+<text x="786" y="226" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Treatment</text>
+</g>
+<g transform="translate(0 17)">
+<rect x="841.5" y="231" width="159" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
+<rect x="834.5" y="235" width="173" height="36" rx="7" fill="#FFFFFF" stroke="#0A2942" />
+<text x="921" y="260" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Supportive care</text>
+</g>
+<g transform="translate(0 9)">
+<rect x="911" y="286" width="132" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
+<rect x="904" y="290" width="146" height="58" rx="7" fill="#FFFFFF" stroke="#0A2942" />
+<text x="977" y="316" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Trials and</text>
+<text x="977" y="337" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >access</text>
+</g>
+<rect x="716" y="346" width="139" height="42" rx="8" fill="#FFFFFF" stroke="#0F6F72" />
+<text x="785.5" y="375" font-size="25" font-weight="700" fill="#0F6F72" text-anchor="middle" >Skeptic</text>
+<path d="M512 300H478" stroke="#0A2942" fill="none" /><path d="M485 293L478 300L485 307" stroke="#0A2942" fill="none" />
+<rect x="244" y="241" width="234" height="118" rx="6" fill="#0A2942" stroke="#0A2942" />
+<circle cx="265" cy="241" r="17" fill="#A8481B" stroke="none"/><text x="265" y="248" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="261" y="278" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="start" >Code checks</text>
+<text x="261" y="308" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="start" >every quote</text>
+<text x="261" y="337" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="start" >against its source</text>
+<path d="M244 300H214" stroke="#0A2942" fill="none" /><path d="M221 293L214 300L221 307" stroke="#0A2942" fill="none" />
+<rect x="18" y="241" width="196" height="118" rx="8" fill="white" stroke="#0A2942" />
+<circle cx="40" cy="241" r="17" fill="#A8481B" stroke="none"/><text x="40" y="248" font-size="21" font-weight="750" fill="#FFFFFF" text-anchor="middle" >7</text>
+<text x="33" y="278" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >Plain answers</text>
+<text x="33" y="308" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >and questions</text>
+<text x="33" y="337" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >to bring</text>
+</svg>
