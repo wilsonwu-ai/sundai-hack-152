@@ -3,6 +3,7 @@
 import { FIELDS, TESTS, GRADE_WEIGHT, PROFILE_ORDER, evaluate, questions, autoSeatNote } from "./engine.js";
 import { extractProfile } from "./extract.js";
 import { testsOnFile, purpose, notDone, realResults } from "./pathology.js";
+import { askContext, specificAsk, sheetItems, groupTitle, GROUPS } from "./asks.js";
 
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
@@ -164,6 +165,8 @@ const chip = (cls, icon, label) => `<span class="chip ${cls}"><span aria-hidden=
 const realismChip = (r) => (REALISM[r] ? chip("r-" + r, REALISM[r].icon, REALISM[r].label) : "");
 const statusChip = (s) => chip("s-" + s, STATUS[s].icon, STATUS[s].label);
 const rowById = (id) => state.result.rows.find((r) => r.id === id);
+// A row's question, rewritten with what these reports say when asks.js can (see its header).
+const askText = (r) => (state.ctx && specificAsk(r, state.ctx)?.q) || r.ask;
 function shortCite(id) {
   const r = rowById(id);
   if (!r) return id;
@@ -189,7 +192,7 @@ function card(r, opts = {}) {
     <h4>${esc(r.title)}</h4>
     <p>${esc(r.claim)}</p>${tests}
     ${r.time_sensitive && r.status !== "not-applicable" ? `<p class="urgent"><strong>Timing:</strong> ${esc(r.time_sensitive)}</p>` : ""}
-    ${r.ask && !opts.noAsk && r.status !== "not-applicable" ? `<p class="ask"><strong>Ask:</strong> ${esc(r.ask)}</p>` : ""}
+    ${r.ask && !opts.noAsk && r.status !== "not-applicable" ? `<p class="ask"><strong>Ask:</strong> ${esc(askText(r))}</p>` : ""}
     <details><summary>Why, and the source</summary><blockquote>“${esc(r.quote)}”</blockquote><p class="src">${cite(r)} ${seal(r)}</p></details>
   </article>`;
 }
@@ -240,11 +243,17 @@ function topThree(res, missing) {
     .sort((a, b) => (GRADE_WEIGHT[b.grade] ?? 1) - (GRADE_WEIGHT[a.grade] ?? 1))[0];
   if (target) push({ key: target.id, title: target.title, why: target.claim, realism: target.realism, ask: target.ask, rows: [target.id] });
   const tests = missing.filter((m) => m.weight > 0);
-  const toTest = (m) => m && { key: m.test, title: `Ask for: ${m.name}`, why: m.rows.length ? `${m.detail} It would settle ${m.rows.length} open question${m.rows.length === 1 ? "" : "s"} on this page.` : m.detail, realism: m.test === "panel" || m.test === "array" ? "cost" : "ask", rows: m.rows.slice(0, 4) };
+  const ROW_FOR = { panel: "gen-fda-panel-324", mmr: "imm-touat-hypermutation", germline: "imm-bouffet-germline-mmr", array: "path-methylation-capper" };
+  const said = (id) => { const r = id && rowById(id); const a = r && specificAsk(r, state.ctx); return a && a.from; };
+  const toTest = (m) => {
+    if (!m) return null;
+    const base = said(ROW_FOR[m.test]) || m.detail;
+    return { key: m.test, title: `Ask for: ${m.name}`, why: m.rows.length ? `${base} It would settle ${m.rows.length} open question${m.rows.length === 1 ? "" : "s"} on this page.` : base, realism: m.test === "panel" || m.test === "array" ? "cost" : "ask", rows: m.rows.slice(0, 4) };
+  };
   push(toTest(tests[0]));
   const urgent = res.rows.filter((r) => r.status === "applies" && r.time_sensitive && !["standard", "caution"].includes(r.realism) && ["time-sensitive", "standard-care", "recurrence", "targeted", "immunotherapy"].includes(r.topic))
     .sort((a, b) => (GRADE_WEIGHT[b.grade] ?? 1) - (GRADE_WEIGHT[a.grade] ?? 1))[0];
-  if (urgent) push({ key: urgent.id, title: urgent.title, why: urgent.time_sensitive, realism: urgent.realism, ask: urgent.ask, rows: [urgent.id] });
+  if (urgent) push({ key: urgent.id, title: urgent.title, why: said(urgent.id) || urgent.time_sensitive, realism: urgent.realism, ask: urgent.ask, rows: [urgent.id] });
   for (const m of tests.slice(1)) push(toTest(m));
   return items;
 }
@@ -272,6 +281,20 @@ function questionList(res, missing, cap = 12) {
   }
   return out;
 }
+// The sheet: specific questions first, in visit order, then any general ones they did not cover.
+function sheetList(res, missing, max = 15) {
+  const spec = sheetItems(res.rows, state.ctx, max);
+  const covered = new Set(res.rows.flatMap((r) => { const a = specificAsk(r, state.ctx); return a ? [a.id, ...a.rows] : []; }));
+  const more = questionList(res, missing).filter((q) => !covered.has(q.id)).map((q) => ({ id: q.id, rows: [q.id], group: "more", q: q.text, soon: q.urgent }));
+  return [...spec, ...more].slice(0, max);
+}
+function sheetHTML(items) {
+  return GROUPS.map(([k]) => [k, items.filter((i) => i.group === k)]).filter(([, xs]) => xs.length).map(([k, xs]) =>
+    `<h5 class="qg">${esc(groupTitle(k, state.ctx))}</h5><ul class="checks">${xs.map((it) => {
+      const src = it.rows && it.rows.length ? ` <a class="qsrc" href="#ev-${esc(it.rows[0])}">Source</a>` : "";
+      return `<li><span class="box" aria-hidden="true"></span><span class="qa"><span class="q">${esc(it.q)}${it.soon && it.group !== "soon" ? ' <strong class="soon">Soon</strong>' : ""}</span>${it.from ? `<span class="from">${esc(it.from)}${src}</span>` : src}</span></li>`;
+    }).join("")}</ul>`).join("");
+}
 function enoughToDecide(res, missing) {
   const p = res.profile;
   const open = missing.filter((m) => ["panel", "mmr", "germline"].includes(m.test));
@@ -287,10 +310,11 @@ function render() {
   const onFile = testsOnFile(text, state.found, res.profile);
   const missing = notDone(res);
   const d = res.diagnosis;
+  state.ctx = askContext({ text, profile: res.profile, onFile, missing, diagnosis: d, caseData: state.source === "case3" ? state.case3 : null, changed: state.changed, gaps: res.gaps.filter((g) => g.kind === "ask").map((g) => g.test) });
   const by = (pred) => res.rows.filter(pred);
   const isCase = state.source === "case3" && !state.changed.length;
   const top = topThree(res, missing);
-  const qs = questionList(res, missing);
+  const qs = sheetList(res, missing);
   const dec = enoughToDecide(res, missing);
   const markers = PROFILE_ORDER.filter((f) => res.profile[f] !== undefined && res.profile[f] !== "unknown").length;
 
@@ -332,7 +356,7 @@ function render() {
   const s7 = step(7, "visit", "The plan for the next visit", "Everything above, distilled: three things in order, then the questions to bring.",
     `<ol class="top3">${top.map((t, i) => `<li><div class="chips">${realismChip(t.realism)}</div><h4>${esc(t.title)}</h4><p>${esc(t.why)}</p>${DOCTOR[t.key] ? `<p class="doc"><strong>The doctor may say:</strong> “${esc(DOCTOR[t.key].says)}” <strong>A fair answer:</strong> ${esc(DOCTOR[t.key].answer)}</p>` : ""}</li>`).join("")}</ol>
      <p class="mini">Paying for it: prices vary by lab and country and change often. Ask for a written quote, and ask whether a trial, a research program or the lab offers financial help.</p>
-     <div class="sheet" id="sheet"><h4>Questions to bring</h4><p class="mini muted">${isCase ? "Jyothi's case" : "Your reports"}: ${esc(d.label)}</p><p class="mini">Research aid, not medical advice. The treating team decides.</p><ul class="checks">${qs.map((q) => `<li><span class="box" aria-hidden="true"></span><span>${esc(q.text)}${q.urgent ? ' <strong class="soon">Soon</strong>' : ""}</span></li>`).join("")}</ul></div>
+     <div class="sheet" id="sheet"><h4>Questions to bring</h4><p class="mini muted">${isCase ? "Jyothi's case" : "Your reports"}: ${esc(d.label)}</p><p class="mini">Research aid, not medical advice. The treating team decides.</p>${sheetHTML(qs)}</div>
      <p><button type="button" class="btn" id="print-sheet">Print the questions</button></p>`);
 
   const glance = SEATS.map(([k, name, kind]) => [k, name, kind, seatNote(k, res, onFile, missing)]).filter((x) => x[3]);
