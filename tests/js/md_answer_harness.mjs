@@ -74,6 +74,16 @@ const data = { version: 1, retrieved: "2026-12-06", source: "test", items: [
   { id: "d", question: "Wildtype and unmethylated", when: { idh: ["wildtype"], mgmt: ["unmethylated"] }, papers: [] },
   { id: "e", question: "Unknown field", when: { braf_other: ["yes"] }, papers: [] },
 ] };
+// The shipped Consensus file against IDH-mutant cases (synthetic profiles; no patient data).
+const real = json("docs/md/data/consensus.json");
+const ids = (p) => O.consensusFor(p, real, 6).map((i) => i.id);
+out.consensusReal = {
+  demo: ids(base.result.profile),
+  astro3: ids({ idh: "mutant", codel_1p19q: "no", grade: 3, mgmt: "methylated" }),
+  astro2: ids({ idh: "mutant", codel_1p19q: "no", grade: 2 }),
+  oligo3: ids({ idh: "mutant", codel_1p19q: "yes", grade: 3 }),
+  idhOnly: ids({ idh: "mutant" }),
+};
 out.consensus = {
   demo: O.consensusFor(base.result.profile, data).map((i) => i.id),
   unmeth: O.consensusFor(child.result.profile, data).map((i) => i.id),
