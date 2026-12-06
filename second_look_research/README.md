@@ -11,29 +11,25 @@ credential and the research notebook stay on the machine running the server.
 ```
 python3 -m venv .venv && .venv/bin/pip install -r second_look_research/requirements.txt
 export ANTHROPIC_API_KEY=...                    # or: ant auth login
-.venv/bin/python -m second_look_research serve  # http://127.0.0.1:8765/second-look/research.html
+.venv/bin/python -m second_look_research serve  # http://127.0.0.1:8781/second-look/research.html
 ```
 
 Other commands: `python -m second_look_research context` prints exactly what is sent to the model;
 `python -m second_look_research ask "question" --yes` runs one investigation in the terminal.
 Tests (offline, scripted model): `python -m pytest -q tests/test_research.py`.
 
-## Hosting it so the GitHub Pages link works
+## Using it from the GitHub Pages link
 
-The page on GitHub Pages calls the hosted server named in `research.html` (`window.SLR_API_URL`). `render.yaml` defines
-it as the `second-look-research` service. To deploy:
+On github.io the research page calls the server named in `window.SLR_API_URL` in `research.html`:
+`http://127.0.0.1:8781`, the server on the presenter's own computer. Start it there (above), then open the GitHub
+Pages link; the model key never leaves that computer. Chrome may ask once whether the site may access apps on this
+device: choose Allow. The server answers the browser's local-network check, and accepts browser calls only from
+`SLR_ALLOWED_ORIGINS` (default: the project's GitHub Pages site).
 
-1. In Render, choose New > Blueprint and select this repository. Render reads `render.yaml`.
-2. When asked, set `ANTHROPIC_API_KEY` (a key you can revoke, with a spend limit set in the Claude Console) and
-   `SLR_ACCESS_CODE` (any passphrase; give it to whoever runs the demo).
-3. Check the service URL. If it is not `https://second-look-research.onrender.com`, put the real one in
-   `window.SLR_API_URL` in `docs/second-look/research.html`.
-
-What protects the key: every API call except `/api/status` needs the access code, at most `SLR_MAX_RUNS_PER_DAY`
-investigations run per UTC day (15 in `render.yaml`), only one runs at a time, and browsers may call the API only from
-`SLR_ALLOWED_ORIGINS`. The server refuses to listen beyond 127.0.0.1 without an access code. On Render's free plan the
-server sleeps after about 15 idle minutes (the first request then takes up to a minute) and its disk is not kept, so
-the notebook, map and agenda start fresh after it sleeps or redeploys.
+To host the server instead, deploy the `second-look-research` service in `render.yaml`, set `ANTHROPIC_API_KEY` and
+`SLR_ACCESS_CODE`, and put its URL in `window.SLR_API_URL`. Hosted, every API call except `/api/status` needs the
+access code, at most `SLR_MAX_RUNS_PER_DAY` investigations run per UTC day, and the server refuses to listen beyond
+127.0.0.1 without a code. Render's free plan sleeps after about 15 idle minutes and does not keep its disk.
 
 ## How one investigation runs
 
