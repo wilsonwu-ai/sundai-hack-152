@@ -1,17 +1,25 @@
-"""Local server for the Research workspace: serves docs/ and the research API on 127.0.0.1 only.
+"""Server for the Research workspace: serves docs/ and the research API. By default it listens on 127.0.0.1 only.
+
+Hosted (for example on Render, see render.yaml) it is meant to sit behind three settings:
+  SLR_ACCESS_CODE        every /api call except /api/status needs this code in the X-Access-Code header
+  SLR_MAX_RUNS_PER_DAY   investigations allowed per UTC day (0 or unset: no limit)
+  SLR_ALLOWED_ORIGINS    sites allowed to call the API from a browser (default: the project's GitHub Pages site)
 
 The model credential stays in this process (ANTHROPIC_API_KEY or an `ant auth login` profile). Nothing is sent to the
 model provider until the browser posts a question with explicit consent, and the run refuses without it.
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import threading
+import time
 from pathlib import Path
 
-from fastapi import Body, FastAPI, HTTPException
-from fastapi.responses import RedirectResponse, StreamingResponse
+from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import ROOT, agent, context, tools
@@ -41,6 +49,25 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
     dossier = Dossier(nb)
     dossier.seed()
     app = FastAPI(title="Second Look Research", docs_url=None, redoc_url=None)
+    access_code = os.environ.get("SLR_ACCESS_CODE", "")
+    max_runs = int(os.environ.get("SLR_MAX_RUNS_PER_DAY", "0") or 0)
+
+    @app.middleware("http")
+    async def require_code(request: Request, call_next):
+        p = request.url.path
+        if (access_code and p.startswith("/api/") and p != "/api/status" and request.method != "OPTIONS"
+                and not hmac.compare_digest(request.headers.get("x-access-code", ""), access_code)):
+            return JSONResponse({"detail": "Access code required."}, status_code=401)
+        return await call_next(request)
+
+    origins = [o.strip() for o in os.environ.get("SLR_ALLOWED_ORIGINS", "https://wilsonwu-ai.github.io").split(",") if o.strip()]
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST", "DELETE"],
+                       allow_headers=["content-type", "x-access-code"])
+
+    def runs_today() -> int:
+        day0 = time.time() - time.time() % 86400
+        with nb._c() as c:
+            return c.execute("select count(*) from runs where created >= ?", (day0,)).fetchone()[0]
 
     def user_notes():
         return {k: v for k, v in nb.settings().items() if k in SETTING_KEYS}
@@ -62,7 +89,8 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
     def status():
         return {"server": True, "credentials": _has_credentials(), "model": agent.MODEL, "effort": agent.EFFORT,
                 "modes": {k: {"max_tool_calls": v[1], "effort": v[2]} for k, v in agent.MODES.items()},
-                "busy": _busy.locked(), "max_tool_calls": agent.MAX_TOOL_CALLS,
+                "busy": _busy.locked(), "max_tool_calls": agent.MAX_TOOL_CALLS, "access_code": bool(access_code),
+                "runs_left_today": max(0, max_runs - runs_today()) if max_runs else None,
                 "sources": sorted(set(tools.SOURCE_LABEL.values()))}
 
     @app.get("/api/context")
@@ -129,6 +157,8 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
             raise HTTPException(400, str(e).replace("Query", "Question")) from None
         if not model_factory and not _has_credentials():
             raise HTTPException(503, "No model credential on the server. Set ANTHROPIC_API_KEY or run `ant auth login`, then restart.")
+        if max_runs and runs_today() >= max_runs:
+            raise HTTPException(429, f"This server's limit of {max_runs} investigations a day is used up. It resets at 00:00 UTC.")
         if not _busy.acquire(blocking=False):
             raise HTTPException(409, "An investigation is already running. Wait for it to finish.")
         rid = nb.new_run(q, {**consent, "mode": mode, "parent": parent, "agenda_id": agenda_id})
@@ -212,7 +242,9 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
     return app
 
 
-def main(port: int = 8765):
+def main(port: int = 8765, host: str = "127.0.0.1"):
     import uvicorn
-    print(f"Second Look Research on http://127.0.0.1:{port}/second-look/research.html")
-    uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
+    if host != "127.0.0.1" and not os.environ.get("SLR_ACCESS_CODE"):
+        raise SystemExit("Refusing to listen beyond this machine without SLR_ACCESS_CODE set.")
+    print(f"Second Look Research on http://{host}:{port}/second-look/research.html")
+    uvicorn.run(create_app(), host=host, port=port, log_level="warning", proxy_headers=True)

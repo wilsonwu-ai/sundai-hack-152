@@ -11,6 +11,7 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve", help="run the local research workspace")
     s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to serve beyond this machine (needs SLR_ACCESS_CODE)")
     a = sub.add_parser("ask", help="run one investigation in the terminal (sends case facts to the model provider)")
     a.add_argument("question")
     a.add_argument("--yes", action="store_true", help="confirm sending the case facts to the model provider")
@@ -18,7 +19,7 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
 
     if args.cmd == "serve":
-        server.main(args.port)
+        server.main(args.port, args.host)
     elif args.cmd == "context":
         print(context.for_model(context.build()))
     elif args.cmd == "ask":

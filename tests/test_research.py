@@ -387,3 +387,30 @@ def test_rate_limited_request_is_retried(monkeypatch, tmp_path):
     monkeypatch.setattr(tools.httpx, "Client", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
     monkeypatch.setattr(tools, "CACHE", tmp_path)
     assert tools._get("https://example.org/x?retry-test") == b"ok" and len(calls) == 2
+
+
+def test_hosted_server_needs_the_access_code_and_caps_runs(offline, tmp_path, monkeypatch):
+    monkeypatch.setenv("SLR_ACCESS_CODE", "demo-code")
+    monkeypatch.setenv("SLR_MAX_RUNS_PER_DAY", "1")
+    c, nb = _client(tmp_path)
+    st = c.get("/api/status").json()  # open, so the page can ask for the code
+    assert st["access_code"] is True and st["runs_left_today"] == 1
+    assert c.get("/api/context").status_code == 401
+    assert c.get("/api/context", headers={"x-access-code": "wrong"}).status_code == 401
+    h = {"x-access-code": "demo-code"}
+    assert c.get("/api/context", headers=h).status_code == 200
+    body = {"question": "What about NF1 and MEK?", "consent": {"send_case_facts": True}}
+    assert c.post("/api/research", json=body).status_code == 401
+    assert _events(c.post("/api/research", json=body, headers=h))[-1]["type"] == "done"
+    assert c.post("/api/research", json=body, headers=h).status_code == 429
+    pre = c.options("/api/context", headers={"Origin": "https://wilsonwu-ai.github.io", "Access-Control-Request-Method": "GET",
+                                             "Access-Control-Request-Headers": "x-access-code"})
+    assert pre.status_code == 200 and pre.headers["access-control-allow-origin"] == "https://wilsonwu-ai.github.io"
+    assert c.get("/api/status", headers={"Origin": "https://evil.example"}).headers.get("access-control-allow-origin") is None
+
+
+def test_serving_beyond_localhost_requires_a_code(monkeypatch):
+    from second_look_research import server
+    monkeypatch.delenv("SLR_ACCESS_CODE", raising=False)
+    with pytest.raises(SystemExit):
+        server.main(8799, "0.0.0.0")

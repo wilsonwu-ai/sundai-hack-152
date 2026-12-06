@@ -30,10 +30,32 @@ const NODE_GROUPS = [["finding", "Findings"], ["entity", "Genes, pathways, thera
 const RELNAME = { produced: "produced", supported_by: "supported by", contradicted_by: "contradicted by", depends_on: "depends on her fact",
   about: "is about", found_trial: "found trial", raised: "raised", concerns: "concerns her fact", follows_up: "follows up on" };
 
-async function api(path, opts) {
-  const r = await fetch(path, opts);
+// On GitHub Pages the page talks to the hosted research server named in research.html; served by a research server
+// itself (local or hosted), it talks to that same server.
+const API = location.hostname.endsWith("github.io") ? String(window.SLR_API_URL || "").replace(/\/$/, "") : "";
+let code = sessionStorage.getItem("slr-code") || "";
+const hdrs = (h = {}) => (code ? { ...h, "x-access-code": code } : h);
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: hdrs(opts.headers) });
+  if (r.status === 401) { code = ""; sessionStorage.removeItem("slr-code"); renderUnlock("Enter the access code to continue."); }
   if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch {} throw new Error(m); }
   return r.json();
+}
+async function loadAll() {
+  await Promise.all([loadContext(), loadSettings(), loadHistory(), loadSaved(), loadMap(), loadAgenda()]).catch(() => {});
+}
+function renderUnlock(msg = "") {
+  $("#unlock")?.remove();
+  $("#status").insertAdjacentHTML("beforeend", `<form id="unlock" class="r-unlock"><label for="code">Access code for this research server</label>
+    <div><input id="code" type="password" autocomplete="off" required> <button class="btn small" type="submit">Unlock</button></div>
+    <p class="mini muted" id="unlock-msg">${esc(msg || "Ask the person running this demo for the code.")}</p></form>`);
+  $("#unlock").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    code = $("#code").value.trim();
+    try { await api("/api/context"); sessionStorage.setItem("slr-code", code); $("#unlock").remove(); await loadAll(); refreshRun(); }
+    catch (err) { $("#unlock-msg").textContent = err.message; }
+  });
 }
 
 // ---------- tabs ----------
@@ -68,16 +90,21 @@ document.addEventListener("click", (e) => {
 
 // ---------- status, context, notes ----------
 async function loadStatus() {
-  try { server = await api("/api/status"); } catch { server = null; }
   const el = $("#status");
+  if (API) el.innerHTML = `<p><span class="dot"></span><strong>Connecting to the research server&hellip;</strong></p><p class="mini muted">It sleeps when nobody is using it and can take up to a minute to wake.</p>`;
+  try { server = await api("/api/status"); } catch { server = null; }
   if (!server) {
-    el.innerHTML = `<p><span class="dot bad"></span><strong>Local server not running</strong></p><p class="mini muted">This page needs the research server on this machine.</p>`;
-    $("#offline").hidden = false; $("#ask").hidden = true;
+    el.innerHTML = API
+      ? `<p><span class="dot bad"></span><strong>The research server is not answering</strong></p><p class="mini muted">It may still be waking up. Reload this page in a minute.</p>`
+      : `<p><span class="dot bad"></span><strong>Local server not running</strong></p><p class="mini muted">This page needs the research server on this machine.</p>`;
+    $("#offline").hidden = !!API; $("#ask").hidden = true;
     return;
   }
   el.innerHTML = `<p><span class="dot ${server.credentials ? "ok" : "bad"}"></span><strong>${server.credentials ? "Research server ready" : "No model credential"}</strong></p>
     <p class="mini muted">Model ${esc(server.model)}</p>
-    <p class="mini muted">Live sources: ${server.sources.map(esc).join(", ")}</p>`;
+    <p class="mini muted">Live sources: ${server.sources.map(esc).join(", ")}</p>
+    ${server.runs_left_today != null ? `<p class="mini muted">Investigations left today on this server: ${esc(server.runs_left_today)}</p>` : ""}`;
+  if (server.access_code && !code) renderUnlock();
   if (!server.credentials) $("#run-note").textContent = "Set ANTHROPIC_API_KEY (or run `ant auth login`) where the server runs, then restart it.";
   refreshRun();
 }
@@ -147,8 +174,9 @@ async function investigate(req) {
   setPhase(null);
   $("#progress").scrollIntoView({ behavior: "smooth", block: "start" });
   try {
-    const r = await fetch("/api/research", { method: "POST", headers: { "content-type": "application/json" },
+    const r = await fetch(API + "/api/research", { method: "POST", headers: hdrs({ "content-type": "application/json" }),
       body: JSON.stringify({ ...req, question: req.question || "", consent: { send_case_facts: true, at: new Date().toString() } }) });
+    if (r.status === 401) { code = ""; sessionStorage.removeItem("slr-code"); renderUnlock("Enter the access code to continue."); }
     if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail; } catch {} throw new Error(m); }
     const reader = r.body.getReader(), dec = new TextDecoder();
     let buf = "";
@@ -433,7 +461,7 @@ $("#appt-print").addEventListener("click", () => {
 
 (async () => {
   await loadStatus();
-  if (server) { await Promise.all([loadContext(), loadSettings(), loadHistory(), loadSaved(), loadMap(), loadAgenda()]); }
+  if (server && (!server.access_code || code)) await loadAll();
   const start = location.hash.slice(1);
   if (["map", "agenda", "appointment"].includes(start)) showTab(start);
 })();

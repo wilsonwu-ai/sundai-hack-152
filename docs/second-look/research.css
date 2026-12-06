@@ -168,3 +168,6 @@ textarea, input { font: 400 1rem/1.45 var(--w-font); color: var(--w-ink); backgr
 .r-consent.flash { outline: 3px solid var(--w-accent); outline-offset: 4px; border-radius: 6px; }
 .r-sub { font-size: 1rem; margin: 18px 0 6px; }
 .block { display: block; }
+.r-unlock { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--w-line); }
+.r-unlock label { display: block; font-weight: 700; margin: 0 0 6px; }
+.r-unlock input { width: min(220px, 60%); }
