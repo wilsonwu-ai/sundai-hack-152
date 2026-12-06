@@ -1,0 +1,150 @@
+{
+ "note": "Generic clinical questions behind the Second Look MD branches. No patient data. Run: python3 scripts/consensus_cli.py batch scripts/consensus_questions.json --out docs/md/data/consensus.json Six questions (molecular grading, temozolomide duration, late changes after protons, lymphopenia, regorafenib, antiseizure choice) were added from the team's review rehearsal.",
+ "items": [
+  {
+   "id": "molecular-gbm-grading",
+   "question": "How should an IDH-wildtype glioma that looks lower grade under the microscope but carries a TERT promoter mutation be graded and confirmed?",
+   "query": "IDH-wildtype diffuse astrocytoma TERT promoter mutation lower grade histology molecular glioblastoma outcome",
+   "when": {
+    "idh": [
+     "wildtype"
+    ],
+    "tert": [
+     "mutant"
+    ],
+    "gbm_histology": [
+     "no"
+    ]
+   }
+  },
+  {
+   "id": "mgmt-unmethylated",
+   "question": "How much does temozolomide help when the MGMT promoter is unmethylated?",
+   "query": "temozolomide benefit MGMT unmethylated glioblastoma survival",
+   "when": {
+    "mgmt": [
+     "unmethylated"
+    ]
+   }
+  },
+  {
+   "id": "mgmt-methylated",
+   "question": "How does MGMT promoter methylation change survival with temozolomide?",
+   "query": "MGMT promoter methylation temozolomide survival glioblastoma",
+   "when": {
+    "mgmt": [
+     "methylated"
+    ]
+   }
+  },
+  {
+   "id": "hypermutation",
+   "question": "Do immune checkpoint inhibitors work in hypermutated glioblastoma?",
+   "query": "immune checkpoint inhibitors hypermutated mismatch repair deficient glioblastoma response",
+   "when": {
+    "tmb_high": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "braf",
+   "question": "Do BRAF and MEK inhibitors work in BRAF V600E glioma?",
+   "query": "dabrafenib trametinib BRAF V600E high grade glioma response",
+   "when": {
+    "braf_v600e": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "temozolomide-duration",
+   "question": "Does continuing temozolomide beyond six maintenance cycles improve survival in glioblastoma?",
+   "query": "extended adjuvant temozolomide beyond six cycles glioblastoma overall survival",
+   "when": {
+    "setting": [
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "proton-late-changes",
+   "question": "How often do new MRI changes appear months after proton therapy for glioma, and how are they told apart from tumor growth?",
+   "query": "late contrast enhancing brain lesions after proton therapy glioma",
+   "when": {
+    "setting": [
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "proton",
+   "question": "Does proton radiation cause fewer side effects than photon radiation for glioblastoma?",
+   "query": "proton versus photon radiotherapy glioblastoma toxicity cognition",
+   "when": {
+    "setting": [
+     "chemoradiation"
+    ]
+   }
+  },
+  {
+   "id": "recurrent",
+   "question": "Which treatments help at glioblastoma recurrence: lomustine, bevacizumab, repeat surgery or re-irradiation?",
+   "query": "recurrent glioblastoma treatment lomustine bevacizumab re-resection re-irradiation survival",
+   "when": {
+    "setting": [
+     "recurrent"
+    ]
+   }
+  },
+  {
+   "id": "regorafenib-recurrence",
+   "question": "Does regorafenib improve survival at glioblastoma recurrence?",
+   "query": "regorafenib recurrent glioblastoma randomized trial overall survival",
+   "when": {
+    "setting": [
+     "recurrent"
+    ]
+   }
+  },
+  {
+   "id": "pseudoprogression",
+   "question": "How do doctors tell pseudoprogression from true progression after chemoradiation for glioblastoma?",
+   "query": "distinguishing pseudoprogression from true progression after chemoradiation glioblastoma",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "ttfields",
+   "question": "Do tumor treating fields improve survival in newly diagnosed glioblastoma?",
+   "query": "tumor treating fields newly diagnosed glioblastoma overall survival",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "lymphopenia",
+   "question": "Does a low lymphocyte count during chemoradiation predict shorter survival in glioblastoma, and does proton therapy lower that risk?",
+   "query": "radiation induced lymphopenia glioblastoma survival proton versus photon",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "antiseizure-choice",
+   "question": "Which antiseizure medicine is preferred for seizures in glioblastoma, and does the choice change survival?",
+   "query": "antiseizure medication glioblastoma levetiracetam seizure control survival",
+   "when": {}
+  }
+ ]
+}
