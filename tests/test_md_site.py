@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PAGES = {"index.html": "md/", "mixcheck.html": "md/", "john.html": "md/", "gbm-review.html": "md/", "second-look/index.html": "../md/"}
 CONSENSUS = DOCS / "md" / "data" / "consensus.json"
-EMDASH = "—"
+EMDASH = "\u2014"
 
 
 def first_name():
