@@ -215,7 +215,7 @@ def test_hub_has_one_button_per_case():
 def test_every_page_links_second_look(page):
     s = (ROOT / "docs" / page).read_text(encoding="utf-8")
     nav = re.search(r'<nav class="pages"[^>]*>(.*?)</nav>', s, re.S).group(1)
-    assert "Second Look: case 3" in nav
+    assert "Second Look: Case 3" in nav
 
 
 # ---------- the claim review's fixes stay fixed ----------
