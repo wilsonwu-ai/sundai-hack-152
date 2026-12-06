@@ -18,6 +18,38 @@ At Sundai Hack 152 (Harvard i-lab, December 6, 2026), people who share their own
 - **Every claim sourced.** Numbers on the pages link to their papers, guidelines or registries.
 - **Real data breaks things.** The first real files exposed two input bugs, a log-scaled column read as linear and spreadsheet-formatted numbers dropped. Both were fixed and covered by tests before any result was read.
 
+## MRI import and review summary
+
+`scripts/mri_pipeline.py` is a minimal, conservative importer for Jyothi's MRI review workflow. It accepts local DICOM/NIfTI files and radiology reports, or a Google Drive file/folder ID with a short-lived OAuth access token. It writes `summary.json` and a browser-openable `summary.html`; it does not diagnose from image pixels or send raw scans to a language model.
+
+Install optional imaging support and run locally:
+
+```bash
+pip install -e '.[imaging]'
+python scripts/mri_pipeline.py --input /path/to/study /path/to/report.pdf --out out/mri-review
+open out/mri-review/summary.html
+```
+
+For a Drive selection, the token must have read access to the selected file/folder:
+
+```bash
+GOOGLE_DRIVE_ACCESS_TOKEN='...' \
+python scripts/mri_pipeline.py --drive-id DRIVE_FILE_OR_FOLDER_ID --out out/mri-review
+```
+
+The output contains DICOM metadata (with patient fields omitted), NIfTI dimensions/orientation/voxel sizes, report excerpts, import errors, and explicit clinical limitations. A production deployment should put this command behind an authenticated job worker, encrypted temporary storage, retention/deletion controls, and a clinician review step.
+
+### Browser upload and background jobs
+
+The **Scans** tab on `docs/second-look/` submits selected files to `scripts/mri_server.py`, polls the job in the background, and reveals an **Open MRI summary report** link when processing finishes. Start the minimal service from the repository root:
+
+```bash
+pip install -e '.[imaging,web]'
+python3 scripts/mri_server.py
+```
+
+Then open `http://127.0.0.1:8000/second-look/` from a static server serving `docs/`, or set `window.MRI_API_URL` to the deployed API base URL. The service is intentionally a small prototype: add authentication, HTTPS, encrypted storage, retention limits, and an approved cloud deployment before using real patient scans.
+
 ---
 
 ## MixCheck: Dan's case
