@@ -62,7 +62,8 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
 
     origins = [o.strip() for o in os.environ.get("SLR_ALLOWED_ORIGINS", "https://wilsonwu-ai.github.io").split(",") if o.strip()]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST", "DELETE"],
-                       allow_headers=["content-type", "x-access-code"])
+                       allow_headers=["content-type", "x-access-code"],
+                       allow_private_network=True)  # lets the GitHub Pages page reach this server on 127.0.0.1
 
     def runs_today() -> int:
         day0 = time.time() - time.time() % 86400
@@ -242,7 +243,7 @@ def create_app(nb: Notebook | None = None, model_factory=None) -> FastAPI:
     return app
 
 
-def main(port: int = 8765, host: str = "127.0.0.1"):
+def main(port: int = 8781, host: str = "127.0.0.1"):
     import uvicorn
     if host != "127.0.0.1" and not os.environ.get("SLR_ACCESS_CODE"):
         raise SystemExit("Refusing to listen beyond this machine without SLR_ACCESS_CODE set.")
