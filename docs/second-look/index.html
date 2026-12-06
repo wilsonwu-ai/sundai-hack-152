@@ -19,7 +19,7 @@
     <p class="kicker">Sundai Hack 152 &middot; Jyothi's case</p>
     <h1>Second Look: an AI tumor board for families who do not have one</h1>
     <p class="standfirst">Drop in the scanned reports. Get back what the tumor is, what was never tested, whether any gene in it can be targeted, and a short list of cited questions for the next visit. No doctor reviews these results: they are questions to bring to yours.</p>
-    <p class="cta"><a class="btn" href="#results">See Jyothi's case</a> <a class="btn ghost" href="#try">Read my reports</a></p>
+    <p class="cta"><a class="btn" href="#results">See Jyothi's case</a> <a class="btn ghost" href="#try" data-open-tab="tab-pdf">Read my reports</a></p>
     <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg> Your files never leave your browser. No account, no upload. Not medical advice: bring it to your care team.</p>
   </div>
   <figure class="hero-loop">
@@ -153,10 +153,30 @@
     <p><button type="button" class="btn" id="run-case3">Show Jyothi's case</button></p>
   </div>
   <div class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
-    <p>Pick report PDFs or photos. They are read here, in this browser tab. Scanned pages are read with OCR, which takes longer.</p>
-    <p><label class="file"><span class="btn">Choose files</span><input type="file" id="files" accept="application/pdf,image/*,.txt" multiple></label></p>
-    <p id="read-status" class="mini" role="status" aria-live="polite"></p>
-    <section id="uploaded-reports" class="uploaded-reports" aria-labelledby="uploaded-reports-h" hidden></section>
+    <p>Add every report you have. Each file gets its own row below, so you can see what was read and what each one adds.</p>
+    <div class="dropzone" id="dropzone">
+      <svg class="dz-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h7M9 17h7"/></svg>
+      <p class="dz-title"><span class="dz-wide">Drop your reports here, or</span><span class="dz-narrow">Add your reports</span></p>
+      <label class="file"><span class="btn">Choose files</span><input type="file" id="files" accept="application/pdf,image/*,.txt,text/plain" multiple></label>
+      <p class="dz-hint">PDFs, photos (JPG or PNG) and text files. Photos and scanned pages are read with OCR (text recognition), which is slower.</p>
+      <p class="dz-privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg> Your files never leave your browser. No account, no upload.</p>
+    </div>
+    <section id="uploaded-reports" class="uploaded-reports" aria-labelledby="uploaded-reports-h" hidden>
+      <h3 id="uploaded-reports-h">Your reports</h3>
+      <p class="mini muted">These files stay in this browser. Open one in a new tab, or preview it here.</p>
+      <ul class="filelist" id="filelist"></ul>
+      <div id="uploaded-reports-preview" class="report-preview" hidden></div>
+    </section>
+    <div class="actionbar" id="actionbar" hidden>
+      <button type="button" class="btn" id="read-go">Read files</button>
+      <button type="button" class="btn ghost" id="add-more">Add more files</button>
+      <button type="button" class="btn ghost" id="clear-list">Clear list</button>
+    </div>
+    <div class="summary" id="read-summary" hidden>
+      <p class="sum-text" id="sum-text"></p>
+      <button type="button" class="btn" id="see-results">See what it found</button>
+    </div>
+    <p id="read-status" class="sr-only" role="status" aria-live="polite"></p>
   </div>
   <div class="panel" id="panel-scans" role="tabpanel" aria-labelledby="tab-scans" hidden>
     <p>Select a DICOM study folder, NIfTI file, or radiology report. The files are sent to the configured MRI review service and processed in the background.</p>
@@ -232,6 +252,7 @@
 <!-- Set this to the deployed MRI API URL, for example:
 <script>window.MRI_API_URL = "https://second-look-mri.onrender.com/api/mri";</script>
 -->
+<div id="drop-overlay" aria-hidden="true"><p>Drop to add your reports. They stay in this browser.</p></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
