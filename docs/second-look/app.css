@@ -197,7 +197,7 @@ table.evidence td:first-child { white-space: nowrap; font-weight: 600; color: va
 @media print {
   :root, html { color-scheme: light; }
   body.sl { background: #fff; color: #000; }
-  nav, .hero, #pictures, #story, #how, #try, #evidence, .foot, .btn, details { display: none !important; }
+  nav, .hero, #pictures, #story, #tumor, #how, #try, #evidence, .foot, .btn, details { display: none !important; }
   body.print-sheet .results > :not(#visit) { display: none !important; }
   body.print-sheet #visit .step-n, body.print-sheet #visit .link, body.print-sheet #visit .top3, body.print-sheet #visit > .step-body > p:not(.mini) { display: none !important; }
   .sheet { border: none; padding: 0; }
@@ -242,3 +242,16 @@ ul.meters .bv { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
 .aware { font-size: 1.0625rem; border-left: 4px solid var(--w-accent); padding: 4px 0 4px 14px; margin: 22px 0 8px; max-width: 70ch; }
 @media (max-width: 860px) { .why, .two { grid-template-columns: 1fr; } ul.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { ul.bars li { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 3.2rem; gap: 8px; font-size: .875rem; } .tv { font-size: 1.875rem; } }
+/* Questions to bring: grouped, each with what the reports say behind it */
+.sheet h5.qg { margin: 18px 0 2px; font: 700 .75rem/1.3 var(--w-font); letter-spacing: .08em; text-transform: uppercase; color: var(--w-muted); }
+.checks .qa, .checks .q, .checks .from { display: block; }
+.checks .from { font-size: .875rem; line-height: 1.45; color: var(--w-muted); margin-top: 3px; }
+.checks .qsrc { white-space: nowrap; }
+@media print {
+  .checks .qsrc { display: none; }
+  /* With the step number hidden, the body must not drop into the number's narrow grid column. */
+  body.print-sheet #visit { display: block; }
+  body.print-sheet #visit .step-body { width: auto; max-width: none; }
+  /* The brand keel is position: fixed, so print would repeat it across the first line of every page. */
+  body.print-sheet::before { display: none; }
+}
