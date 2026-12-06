@@ -583,6 +583,245 @@
    "note": "The second and third papers came from a follow-up search (lymphopenia during chemoradiation glioblastoma overall survival); results about other cancers were dropped."
   },
   {
+   "id": "idh-astro-cdkn2ab-grade",
+   "question": "In an IDH-mutant astrocytoma, how does a CDKN2A/B homozygous deletion change the grade and the outlook?",
+   "query": "CDKN2A/B homozygous deletion IDH-mutant astrocytoma grade survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "no"
+    ]
+   },
+   "papers": [
+    {
+     "title": "CDKN2A homozygous deletion is a strong adverse prognosis factor in diffuse malignant IDH-mutant gliomas",
+     "year": 2019,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/cdkn2a-homozygous-deletion-is-a-strong-adverse-prognosis-appay-dehais/w:29a865cb-bbb7-492c-98c6-e6249061bb13/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noz124",
+     "takeaway": "CDKN2A homozygous deletion is a strong adverse prognostic factor in diffuse malignant IDH-mutant gliomas, suggesting that the grading of these tumors should be refined.",
+     "study_type": "cohort study",
+     "sample_size": 951,
+     "citations": 352
+    },
+    {
+     "title": "Homozygous CDKN2A/B deletions in low- and high-grade glioma: a meta-analysis of individual patient data and predictive values of p16 immunohistochemistry testing",
+     "year": 2024,
+     "journal": "Acta Neuropathologica Communications",
+     "url": "https://consensus.app/papers/homozygous-cdkn2ab-deletions-in-low-and-highgrade-glioma-a-noack-wach/w:0f8abfdb-5467-43d1-85c6-ccb4311e4298/?utm_source=publicapi",
+     "doi": "10.1186/s40478-024-01889-7",
+     "takeaway": "Homozygous CDKN2A/B deletions in low- and high-grade gliomas are associated with shorter overall survival, and p16 immunohistochemistry testing is a cost-effective method for detecting these alterations.",
+     "study_type": "meta-analysis",
+     "citations": 26
+    },
+    {
+     "title": "Improved prognostic stratification of patients with isocitrate dehydrogenase-mutant astrocytoma",
+     "year": 2024,
+     "journal": "Acta Neuropathologica",
+     "url": "https://consensus.app/papers/improved-prognostic-stratification-of-patients-with-weller-felsberg/w:ee2c11f0-ef1b-444e-beb0-63eeb0e85b5a/?utm_source=publicapi",
+     "doi": "10.1007/s00401-023-02662-1",
+     "takeaway": "CNS WHO grade, global DNA methylation status, and CDKN2A homozygous deletion are key prognostic factors in IDH-mutant astrocytoma patients, aiding in improved prediction of outcomes.",
+     "study_type": "cohort study",
+     "sample_size": 258,
+     "citations": 65
+    }
+   ],
+   "note": "The first paper came from a follow-up search (CDKN2A homozygous deletion and the grading of IDH-mutant gliomas). A conference abstract was dropped."
+  },
+  {
+   "id": "idh-astro-adjuvant-tmz",
+   "question": "For a grade 3 IDH-mutant astrocytoma, does temozolomide after radiation improve survival?",
+   "query": "adjuvant temozolomide after radiotherapy anaplastic astrocytoma 1p/19q non-codeleted IDH mutant overall survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "no"
+    ],
+    "grade": [
+     "3"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Concurrent and adjuvant temozolomide for 1p/19q non-co-deleted anaplastic glioma (CATNON; EORTC study 26053-22054): final and exploratory analyses of a randomised, open-label, phase 3 trial",
+     "year": 2025,
+     "journal": "The Lancet Oncology",
+     "url": "https://consensus.app/papers/concurrent-and-adjuvant-temozolomide-for-1p19q-bent-ghisai/w:cde099e6-ed24-4d24-b433-824049bd7d58/?utm_source=publicapi",
+     "doi": "10.1016/s1470-2045(25)00614-x",
+     "takeaway": "Adjuvant temozolomide improves survival for individuals with aggressive IDHmt astrocytoma, while concurrent temozolomide during radiotherapy shows no significant benefit.",
+     "study_type": "rct",
+     "sample_size": 751,
+     "citations": 29
+    },
+    {
+     "title": "Comprehensive Molecular Analysis in NRG Oncology/RTOG 9813: A Phase 3 Study of Radiation and Temozolomide Versus Radiation and BCNU/CCNU in Anaplastic Astrocytoma",
+     "year": 2025,
+     "journal": "International Journal of Radiation Oncology*Biology*Physics",
+     "url": "https://consensus.app/papers/comprehensive-molecular-analysis-in-nrg-oncologyrtog-fleming-pugh/w:b4c68181-6d0a-4d81-968a-119a704e3c72/?utm_source=publicapi",
+     "doi": "10.1016/j.ijrobp.2025.03.043",
+     "takeaway": "Classifying patients according to the 2021 WHO-defined criteria improves survival outcomes, with temozolomide addition to radiation therapy benefiting certain molecular subgroups.",
+     "study_type": "cohort study",
+     "sample_size": 79,
+     "citations": 5
+    },
+    {
+     "title": "Genomic characterization of IDH-mutant astrocytoma progression to grade 4 in the treatment setting",
+     "year": 2023,
+     "journal": "Acta Neuropathologica Communications",
+     "url": "https://consensus.app/papers/genomic-characterization-of-idhmutant-astrocytoma-rautajoki-jaatinen/w:e0d4a60e-22fe-45be-9e56-94b9354d735f/?utm_source=publicapi",
+     "doi": "10.1186/s40478-023-01669-9",
+     "takeaway": "IDH-mutant astrocytomas progress to grade 4 due to genetic alterations in cell cycle, growth factor signaling, and DNA repair-related genes, with postoperative radiation and chemotherapy outperforming radiation alone.",
+     "study_type": "cohort study",
+     "sample_size": 135,
+     "citations": 23
+    }
+   ],
+   "note": "CATNON came back three times (2017 and 2021 interim analyses, 2025 final analysis); only the final analysis is kept. The third paper came from a follow-up search (IDH-mutant grade 3 astrocytoma, radiotherapy and temozolomide)."
+  },
+  {
+   "id": "oligo-rt-pcv",
+   "question": "For a 1p/19q-codeleted oligodendroglioma, how much does adding PCV chemotherapy to radiation help?",
+   "query": "radiotherapy plus PCV chemotherapy 1p/19q codeleted anaplastic oligodendroglioma long-term overall survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "yes"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Phase III Trial of Chemoradiotherapy for Anaplastic Oligodendroglioma: Long-Term Results of RTOG 9402",
+     "year": 2012,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/phase-iii-trial-of-chemoradiotherapy-for-anaplastic-cairncross-wang/w:955b85e8-8ed2-4099-b98e-3332627301a3/?utm_source=publicapi",
+     "doi": "10.1200/jco.2012.43.2674",
+     "takeaway": "PCV plus RT may be an especially effective treatment for 1p/19q codeleted anaplastic oligodendroglioma patients, prolonging overall survival.",
+     "study_type": "rct",
+     "sample_size": 291,
+     "citations": 1290
+    },
+    {
+     "title": "Adjuvant Procarbazine, Lomustine, and Vincristine Chemotherapy in Newly Diagnosed Anaplastic Oligodendroglioma: Long-Term Follow-Up of EORTC Brain Tumor Group Study 26951",
+     "year": 2012,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/adjuvant-procarbazine-lomustine-and-vincristine-bent-brandes/w:e5ddf086-edd9-4170-adca-69c46f4d7648/?utm_source=publicapi",
+     "doi": "10.1200/jco.2012.43.2229",
+     "takeaway": "Adjuvant PCV chemotherapy after 59.4 Gy of radiotherapy increases overall survival and progression-free survival in anaplastic oligodendroglial tumors, with 1p/19q-codeleted tumors benefiting more.",
+     "study_type": "rct",
+     "sample_size": 368,
+     "citations": 1358
+    },
+    {
+     "title": "Survival Outcomes Associated With First-Line Procarbazine, CCNU, and Vincristine or Temozolomide in Combination With Radiotherapy in IDH-Mutant 1p/19q-Codeleted Grade 3 Oligodendroglioma",
+     "year": 2024,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/survival-outcomes-associated-with-firstline-kacimi-dehais/w:5af1f1e3-1943-4a41-a592-e38fb64141d9/?utm_source=publicapi",
+     "doi": "10.1200/jco.24.00049",
+     "takeaway": "First-line PCV/RT is associated with better overall survival outcomes compared to TMZ/RT in newly diagnosed IDH-mutant grade 3 oligodendroglioma patients.",
+     "study_type": "cohort study",
+     "sample_size": 305,
+     "citations": 41
+    }
+   ],
+   "note": "The 2006 first report of EORTC 26951 was dropped in favor of its long-term results, and a conference abstract was dropped."
+  },
+  {
+   "id": "idh-grade2-vorasidenib",
+   "question": "After surgery alone for a grade 2 IDH-mutant glioma, does vorasidenib delay progression?",
+   "query": "vorasidenib grade 2 IDH-mutant glioma progression-free survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "grade": [
+     "2"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma",
+     "year": 2023,
+     "journal": "New England Journal of Medicine",
+     "url": "https://consensus.app/papers/vorasidenib-in-idh1-or-idh2mutant-lowgrade-glioma-mellinghoff-bent/w:12622973-22e3-4577-8de4-375045b61801/?utm_source=publicapi",
+     "doi": "10.1056/nejmoa2304194",
+     "takeaway": "Vorasidenib significantly improved progression-free survival and delayed the time to the next anticancer intervention in patients with grade 2 IDH-mutant glioma.",
+     "study_type": "rct",
+     "sample_size": 331,
+     "citations": 965
+    },
+    {
+     "title": "Vorasidenib in IDH1-mutant or IDH2-mutant low-grade glioma (INDIGO): secondary and exploratory endpoints from a randomised, double-blind, placebo-controlled, phase 3 trial",
+     "year": 2025,
+     "journal": "The Lancet Oncology",
+     "url": "https://consensus.app/papers/vorasidenib-in-idh1mutant-or-idh2mutant-lowgrade-glioma-cloughesy-bent/w:e3ba8b0f-8663-4205-be4f-96cf09b145bc/?utm_source=publicapi",
+     "doi": "10.1016/s1470-2045(25)00472-3",
+     "takeaway": "Vorasidenib reduced tumor growth rate and improved seizure control in patients with grade 2 IDH1/2-mutant diffuse glioma, with no negative effects on health-related quality of life or neurocognition.",
+     "study_type": "rct",
+     "sample_size": 331,
+     "citations": 68
+    },
+    {
+     "title": "FDA Approval Summary: Vorasidenib for IDH -Mutant Grade 2 Astrocytoma or Oligodendroglioma Following Surgery",
+     "year": 2025,
+     "journal": "Clinical Cancer Research",
+     "url": "https://consensus.app/papers/fda-approval-summary-vorasidenib-for-idh-mutant-grade-2-barbato-barone/w:4a10a6e9-2e95-4061-b7ac-9ead523231f9/?utm_source=publicapi",
+     "doi": "10.1158/1078-0432.ccr-25-1333",
+     "takeaway": "Vorasidenib is the first FDA-approved targeted therapy for IDH-mutant grade 2 gliomas, improving progression-free survival in patients after surgery.",
+     "study_type": "rct",
+     "sample_size": 331,
+     "citations": 37
+    }
+   ]
+  },
+  {
+   "id": "idh-glioma-guideline",
+   "question": "What do current guidelines recommend for adults with an IDH-mutant glioma?",
+   "query": "guideline therapy diffuse astrocytic and oligodendroglial tumors in adults",
+   "when": {
+    "idh": [
+     "mutant"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Therapy for Diffuse Astrocytic and Oligodendroglial Tumors in Adults: ASCO-SNO Guideline",
+     "year": 2021,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/therapy-for-diffuse-astrocytic-and-oligodendroglial-mohile-messersmith/w:461d7000-9e9d-4073-950b-f1e749ab50a7/?utm_source=publicapi",
+     "doi": "10.1200/jco.21.02036",
+     "takeaway": "Radiation therapy and chemotherapy are recommended for newly diagnosed diffuse astrocytic and oligodendroglial tumors in adults, with temozolomide as a reasonable alternative for patients not tolerating PCV.",
+     "study_type": "systematic review",
+     "citations": 248
+    },
+    {
+     "title": "Therapy for Diffuse Astrocytic and Oligodendroglial Tumors in Adults: ASCO-SNO Guideline Rapid Recommendation Update",
+     "year": 2025,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/therapy-for-diffuse-astrocytic-and-oligodendroglial-blakeley-mohile/w:e4c5c99d-b307-465f-82f6-066297299316/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noaf072",
+     "takeaway": "The updated ASCO-SNO guideline recommends that initial radiation therapy and chemotherapy may be deferred in select patients with IDH-mutant WHO CNS grade 2 oligodendroglioma and astrocytoma, with vorasidenib as a potential alternative treatment.",
+     "study_type": "systematic review",
+     "citations": 17
+    },
+    {
+     "title": "Radiation Therapy for IDH-Mutant Grade 2 and Grade 3 Diffuse Glioma: An ASTRO Clinical Practice Guideline",
+     "year": 2022,
+     "journal": "Practical Radiation Oncology",
+     "url": "https://consensus.app/papers/radiation-therapy-for-idhmutant-grade-2-and-grade-3-diffuse-halasz-attia/w:a0f4e914-17b6-4ed3-a887-24e22a71200f/?utm_source=publicapi",
+     "doi": "10.1016/j.prro.2022.05.004",
+     "takeaway": "This guideline recommends close surveillance and advanced radiation techniques for adults with IDH-mutant grade 2 and grade 3 diffuse glioma, based on histology and grade, with a focus on toxicity management.",
+     "study_type": "systematic review",
+     "citations": 60
+    }
+   ]
+  },
+  {
    "id": "antiseizure-choice",
    "question": "Which antiseizure medicine is preferred for seizures in glioblastoma, and does the choice change survival?",
    "query": "antiseizure medication glioblastoma levetiracetam seizure control survival",
