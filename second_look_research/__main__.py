@@ -1,4 +1,4 @@
-"""python -m second_look_research serve [--port 8765]   |   python -m second_look_research ask "question"   |   ... context"""
+"""python -m second_look_research serve [--port 8781]   |   python -m second_look_research ask "question"   |   ... context"""
 import argparse
 import json
 import sys
@@ -10,7 +10,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="second_look_research")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve", help="run the local research workspace")
-    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--port", type=int, default=8781)
     s.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to serve beyond this machine (needs SLR_ACCESS_CODE)")
     a = sub.add_parser("ask", help="run one investigation in the terminal (sends case facts to the model provider)")
     a.add_argument("question")
