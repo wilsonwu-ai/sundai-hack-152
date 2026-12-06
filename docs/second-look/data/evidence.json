@@ -1,0 +1,1985 @@
+{
+ "version": 1,
+ "rows": [
+  {
+   "id": "gen-fda-panel-324",
+   "topic": "testing",
+   "title": "FDA-approved panel reads 324 genes",
+   "claim": "One FDA-approved tumor-tissue test, FoundationOne CDx, reads changes in 324 genes from stored tumor DNA and also reports tumor mutational burden and microsatellite instability. A handful of single-gene tests covers a small fraction of that.",
+   "grade": "approved",
+   "applies": {
+    "f": "ngs_panel_done",
+    "in": [
+     "no"
+    ]
+   },
+   "ask": "Can the stored tumor tissue be sent for a broad DNA and RNA panel, and which genes, fusions, tumor mutational burden and MSI would it report?",
+   "time_sensitive": "Tissue already exists, so the panel can run while treatment continues; results take weeks.",
+   "source": {
+    "cite": "FDA. FoundationOne CDx, PMA P170019, Summary of Safety and Effectiveness Data. Approved Nov 30 2017",
+    "pmid": "",
+    "doi": "",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170019B.pdf",
+    "type": "fda"
+   },
+   "quote": "detection of substitutions, insertion and deletion alterations (indels) and copy number alterations (CNAs) in 324 genes and select gene rearrangements",
+   "seat": "genomics",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text: https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170019B.pdf",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "gen-ret-selpercatinib",
+   "topic": "targeted",
+   "title": "Selpercatinib: RET fusion approval, any solid tumor",
+   "claim": "The FDA approved selpercatinib for adults with advanced solid tumors, whatever the organ, that carry a RET gene fusion (two genes joined abnormally). Only a panel that reads RNA or fusion regions can find this change. It is an accelerated approval for tumors that have progressed on or after prior systemic treatment, or that have no satisfactory alternative.",
+   "grade": "approved",
+   "applies": {
+    "f": "ret_fusion",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "Would the panel you order look for RET and other gene fusions, using RNA sequencing or fusion-capable DNA probes?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "FDA. FDA approves selpercatinib for locally advanced or metastatic RET fusion-positive solid tumors. Sept 21 2022",
+    "pmid": "",
+    "doi": "",
+    "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-selpercatinib-locally-advanced-or-metastatic-ret-fusion-positive-solid-tumors",
+    "type": "fda"
+   },
+   "quote": "adult patients with locally advanced or metastatic solid tumors with a rearranged during transfection (RET) gene fusion",
+   "seat": "genomics",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text: https://www.fda.gov/drugs/cancer-approvals/fda-approves-selpercatinib-locally-advanced-or-metastatic-ret-fusion-positive-solid-tumors",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-checkmate548",
+   "topic": "immunotherapy",
+   "title": "Adding nivolumab to chemoradiation did not help",
+   "claim": "In newly diagnosed glioblastoma with a methylated or indeterminate MGMT promoter (a marker linked to better response to temozolomide), adding the immunotherapy drug nivolumab to radiation plus temozolomide did not improve survival. No new safety signals appeared.",
+   "grade": "rct-negative",
+   "applies": {
+    "all": [
+     {
+      "f": "mgmt",
+      "in": [
+       "methylated"
+      ]
+     },
+     {
+      "f": "setting",
+      "in": [
+       "pre-rt",
+       "chemoradiation",
+       "maintenance"
+      ]
+     }
+    ]
+   },
+   "ask": "My MGMT result is methylated. Is there any reason to add immunotherapy to standard radiation and temozolomide, or is a trial the only route?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Lim M et al. Neuro Oncol 2022;24(11):1935-1949",
+    "pmid": "35511454",
+    "doi": "10.1093/neuonc/noac116",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35511454/",
+    "type": "pubmed",
+    "title": "Phase III trial of chemoradiotherapy with temozolomide plus nivolumab or placebo for newly diagnosed glioblastoma with methylated MGMT promoter"
+   },
+   "quote": "NIVO added to RT + TMZ did not improve survival in patients with newly diagnosed glioblastoma with methylated or indeterminate MGMT promoter.",
+   "seat": "immunotherapy",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 35511454 (Lim 2022, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-checkmate498",
+   "topic": "immunotherapy",
+   "title": "Nivolumab did not beat temozolomide when MGMT unmethylated",
+   "claim": "In newly diagnosed glioblastoma with an unmethylated MGMT promoter, radiation plus nivolumab did not beat radiation plus temozolomide. The temozolomide group had the longer median overall survival.",
+   "grade": "rct-negative",
+   "applies": {
+    "all": [
+     {
+      "f": "mgmt",
+      "in": [
+       "unmethylated"
+      ]
+     },
+     {
+      "f": "setting",
+      "in": [
+       "pre-rt",
+       "chemoradiation",
+       "maintenance"
+      ]
+     }
+    ]
+   },
+   "ask": "Since my MGMT is unmethylated, what do the trials say about nivolumab in place of temozolomide, and which trials are open for this group?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Omuro A et al. Neuro Oncol 2023;25(1):123-134",
+    "pmid": "35419607",
+    "doi": "10.1093/neuonc/noac099",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35419607/",
+    "type": "pubmed",
+    "title": "Radiotherapy combined with nivolumab or temozolomide for newly diagnosed glioblastoma with unmethylated MGMT promoter: An international randomized phase III trial"
+   },
+   "quote": "The study did not meet the primary endpoint of improved OS; TMZ + RT demonstrated a longer mOS than NIVO + RT.",
+   "seat": "immunotherapy",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 35419607 (Omuro 2023, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-checkmate143",
+   "topic": "recurrence",
+   "title": "At recurrence, nivolumab matched bevacizumab, no better",
+   "claim": "In recurrent glioblastoma, the immunotherapy drug nivolumab and the anti-blood-vessel drug bevacizumab gave comparable median overall survival. The trial's main goal, showing nivolumab was better, was not met.",
+   "grade": "rct-negative",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "If the tumor returns, what do the trials say about nivolumab versus bevacizumab, and should testing for hypermutation be done first?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Reardon DA et al. JAMA Oncol 2020;6(7):1003-1010",
+    "pmid": "32437507",
+    "doi": "10.1001/jamaoncol.2020.1024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32437507/",
+    "type": "pubmed",
+    "title": "Effect of Nivolumab vs Bevacizumab in Patients With Recurrent Glioblastoma: The CheckMate 143 Phase 3 Randomized Clinical Trial"
+   },
+   "quote": "mOS was comparable between nivolumab and bevacizumab in the overall patient population with recurrent glioblastoma.",
+   "seat": "immunotherapy",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 32437507 (Reardon 2020, JAMA Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-cloughesy-neoadjuvant",
+   "topic": "recurrence",
+   "title": "Immunotherapy before surgery: small randomized pilot",
+   "claim": "In a small randomized pilot in recurrent, operable glioblastoma, pembrolizumab (a PD-1 immunotherapy) started before surgery produced stronger immune changes in the tumor and blood than the same drug started only after surgery. Early evidence, not a standard.",
+   "grade": "early-phase",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "If the tumor returns and surgery is possible, are there trials giving immunotherapy before the operation?",
+   "time_sensitive": "Before-surgery treatment only exists if the drug is given before the operation, so ask before surgery is scheduled.",
+   "source": {
+    "cite": "Cloughesy TF et al. Nat Med 2019;25(3):477-486",
+    "pmid": "30742122",
+    "doi": "10.1038/s41591-018-0337-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30742122/",
+    "type": "pubmed",
+    "title": "Neoadjuvant anti-PD-1 immunotherapy promotes a survival benefit with intratumoral and systemic immune responses in recurrent glioblastoma"
+   },
+   "quote": "These findings suggest that the neoadjuvant administration of PD-1 blockade enhances both the local and systemic antitumor immune response",
+   "seat": "immunotherapy",
+   "realism": "trial",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30742122 (Cloughesy 2019, Nat Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-touat-hypermutation",
+   "topic": "testing",
+   "title": "Chemotherapy-made hypermutation does not mean immunotherapy works",
+   "claim": "Temozolomide can leave glioma cells with very high mutation counts (hypermutation) without making them respond to PD-1 immunotherapy. The authors back testing mutational burden and signatures, not assuming a response.",
+   "grade": "observational",
+   "applies": {
+    "any": [
+     {
+      "f": "mmr_deficient",
+      "in": [
+       "yes"
+      ]
+     },
+     {
+      "f": "tmb_high",
+      "in": [
+       "yes"
+      ]
+     }
+    ]
+   },
+   "ask": "Can mismatch-repair staining and mutational burden be tested on the surgery tissue, and does the lab need the original tumor sample kept?",
+   "time_sensitive": "Temozolomide can add mutations over time, so testing the pre-treatment surgery tissue is the cleaner read.",
+   "source": {
+    "cite": "Touat M et al. Nature 2020;580(7804):517-523",
+    "pmid": "32322066",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32322066/",
+    "type": "pubmed",
+    "title": "Mechanisms and therapeutic implications of hypermutation in gliomas"
+   },
+   "quote": "These results show that chemotherapy can drive the acquisition of hypermutated populations without promoting a response to PD-1 blockade",
+   "seat": "immunotherapy",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 32322066 (Touat 2020, Nature)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-zhao-correlates",
+   "topic": "testing",
+   "title": "PTEN and MAPK changes were linked to response to PD-1 drugs in one cohort",
+   "claim": "In glioblastoma patients given PD-1 immunotherapy, non-responders were enriched for PTEN mutations. Responders were enriched for MAPK pathway changes (PTPN11, BRAF). Small study, so these are clues, not treatment rules.",
+   "grade": "observational",
+   "applies": {
+    "any": [
+     {
+      "f": "pten_mut",
+      "in": [
+       "yes"
+      ]
+     },
+     {
+      "f": "mapk_alt",
+      "in": [
+       "yes"
+      ]
+     }
+    ]
+   },
+   "ask": "If a broad DNA panel is done, can PTEN, PTPN11 and BRAF be included, and would results change any trial choice?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Zhao J et al. Nat Med 2019;25(3):462-469",
+    "pmid": "30742119",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30742119/",
+    "type": "pubmed",
+    "title": "Immune and genomic correlates of response to anti-PD-1 immunotherapy in glioblastoma"
+   },
+   "quote": "significant enrichment of PTEN mutations associated with immunosuppressive expression signatures in non-responders, and an enrichment of MAPK pathway alterations (PTPN11, BRAF) in responders",
+   "seat": "immunotherapy",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30742119 (Zhao 2019, Nat Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-iorgulescu-dexamethasone",
+   "topic": "immunotherapy",
+   "title": "Steroids may blunt checkpoint immunotherapy",
+   "claim": "In a retrospective study of IDH-wildtype glioblastoma patients given checkpoint-blocking immunotherapy, starting dexamethasone (a steroid) predicted poorer survival. The authors say concurrent dexamethasone may be detrimental to immunotherapy.",
+   "grade": "observational",
+   "applies": {
+    "f": "steroids",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "What is the lowest steroid dose that controls swelling, and would the dose matter if an immunotherapy trial were ever considered?",
+   "time_sensitive": "Trial screening often looks at the current steroid dose, so tell the team early.",
+   "source": {
+    "cite": "Iorgulescu JB et al. Clin Cancer Res 2021;27(1):276-287",
+    "pmid": "33239433",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33239433/",
+    "type": "pubmed",
+    "title": "Concurrent Dexamethasone Limits the Clinical Benefit of Immune Checkpoint Blockade in Glioblastoma"
+   },
+   "quote": "Our preclinical and clinical data indicate that concurrent dexamethasone therapy may be detrimental to immunotherapeutic approaches for patients with GBM.",
+   "seat": "immunotherapy",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 33239433 (Iorgulescu 2021, Clin Cancer Res)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-bouffet-germline-mmr",
+   "topic": "testing",
+   "title": "Inherited mismatch-repair defect: striking responses in two siblings",
+   "claim": "Two siblings with recurrent multifocal glioblastoma caused by inherited biallelic mismatch-repair deficiency (a childhood cancer syndrome) had clinically significant responses to nivolumab. It is a report of two patients with a very rare hypermutant tumor, not proof for typical adult glioblastoma.",
+   "grade": "observational",
+   "applies": {
+    "any": [
+     {
+      "f": "mmr_deficient",
+      "in": [
+       "yes"
+      ]
+     },
+     {
+      "f": "germline_mmr_pole",
+      "in": [
+       "yes"
+      ]
+     }
+    ]
+   },
+   "ask": "If mismatch-repair staining is abnormal, should we ask about inherited (germline) testing and genetic counseling for the family?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Bouffet E et al. J Clin Oncol 2016;34(19):2206-11",
+    "pmid": "27001570",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27001570/",
+    "type": "pubmed",
+    "title": "Immune Checkpoint Inhibition for Hypermutant Glioblastoma Multiforme Resulting From Germline Biallelic Mismatch Repair Deficiency"
+   },
+   "quote": "we treated two bMMRD siblings with recurrent multifocal GBM with the anti-programmed death-1 inhibitor nivolumab, which resulted in clinically significant responses",
+   "seat": "immunotherapy",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 27001570 (Bouffet 2016, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-car-t-choi",
+   "topic": "recurrence",
+   "title": "CAR-T cells into the brain fluid: fast but short",
+   "claim": "In a very small early trial in recurrent glioblastoma, CAR-T cells (a patient's own immune cells engineered to attack the tumor) were infused into the brain's fluid spaces. Tumors shrank rapidly in three people, but in two of the three it was transient. Trial only.",
+   "grade": "early-phase",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "Are any CAR-T trials for recurrent glioblastoma open within reach, and what tumor markers or travel do they require?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Choi BD et al. N Engl J Med 2024;390(14):1290-1298",
+    "pmid": "38477966",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38477966/",
+    "type": "pubmed",
+    "title": "Intraventricular CARv3-TEAM-E T Cells in Recurrent Glioblastoma"
+   },
+   "quote": "occurring within days after receipt of a single intraventricular infusion, but the responses were transient in two of the three participants",
+   "seat": "immunotherapy",
+   "realism": "trial",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 38477966 (Choi 2024, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-dcvax-l",
+   "topic": "immunotherapy",
+   "title": "DCVax-L vaccine: survival gain versus outside controls",
+   "claim": "DCVax-L, a vaccine made from a patient's own tumor and immune cells, was reported to extend survival compared with matched outside controls given standard care. Controls were external, not randomized, which is weaker evidence. Not an approved treatment. Newly diagnosed patients given DCVax-L had a median survival of 19.3 months from randomization, versus 16.5 months in the outside controls.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is any tumor-lysate or dendritic-cell vaccine available to me through a trial, and how was the comparison group chosen?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Liau LM et al. JAMA Oncol 2023;9(1):112-121",
+    "pmid": "36394838",
+    "doi": "10.1001/jamaoncol.2022.5370",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36394838/",
+    "type": "pubmed",
+    "title": "Association of Autologous Tumor Lysate-Loaded Dendritic Cell Vaccination With Extension of Survival Among Patients With Newly Diagnosed and Recurrent Glioblastoma: A Phase 3 Prospective Externally Controlled Cohort Trial"
+   },
+   "quote": "extension of survival for patients with both nGBM and rGBM compared with contemporaneous, matched external controls who received SOC alone",
+   "seat": "immunotherapy",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 36394838 (Liau 2023, JAMA Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-rindopepimut-act4",
+   "topic": "immunotherapy",
+   "title": "Rindopepimut vaccine failed, and only fits EGFRvIII",
+   "claim": "Rindopepimut, a vaccine aimed at a tumor change called EGFRvIII, did not increase survival in a large randomized trial of newly diagnosed glioblastoma. It was tested only in tumors with EGFRvIII.",
+   "grade": "rct-negative",
+   "applies": {
+    "f": "egfrviii",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "Has my tumor been tested for EGFRvIII, and does a result change any trial option?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Weller M et al. Lancet Oncol 2017;18(10):1373-1385",
+    "pmid": "28844499",
+    "doi": "10.1016/S1470-2045(17)30517-X",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28844499/",
+    "type": "pubmed",
+    "title": "Rindopepimut with temozolomide for patients with newly diagnosed, EGFRvIII-expressing glioblastoma (ACT IV): a randomised, double-blind, international phase 3 trial"
+   },
+   "quote": "Rindopepimut did not increase survival in patients with newly diagnosed glioblastoma. Combination approaches potentially including rindopepimut might be required",
+   "seat": "immunotherapy",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 28844499 (Weller 2017, Lancet Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "imm-g47delta-teserpaturev",
+   "topic": "recurrence",
+   "title": "Oncolytic herpes virus G47 delta: approved in Japan",
+   "claim": "Teserpaturev (G47 delta) is a modified herpes virus injected into the tumor. A small Japanese single-arm trial in residual or recurrent glioblastoma reported 84.2% (16 of 19) surviving at one year. It is approved in Japan, not a global standard.",
+   "grade": "single-arm",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "Is any oncolytic virus therapy available in my region or through a trial, and does it have access limits?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Todo T et al. Nat Med 2022;28(8):1630-1639",
+    "pmid": "35864254",
+    "doi": "10.1038/s41591-022-01897-x",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35864254/",
+    "type": "pubmed",
+    "title": "Intratumoral oncolytic herpes virus G47∆ for residual or recurrent glioblastoma: a phase 2 trial"
+   },
+   "quote": "was 84.2% (95% confidence interval, 60.4-96.6; 16 of 19). The prespecified endpoint was met and the trial was terminated early.",
+   "seat": "immunotherapy",
+   "realism": "trial",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 35864254 (Todo 2022, Nat Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-stupp-2005-standard",
+   "topic": "standard-care",
+   "title": "Radiation plus temozolomide is standard care",
+   "claim": "In the landmark trial, median survival was 14.6 months with radiation plus temozolomide versus 12.1 months with radiation alone, at a median follow-up of 28 months. This is the standard course for newly diagnosed glioblastoma.",
+   "grade": "rct-positive",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "pre-rt",
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "ask": "Is the full standard course planned, radiation with daily temozolomide and then maintenance temozolomide, and which blood counts or side effects would change the plan?",
+   "time_sensitive": "Temozolomide is given during radiation, so questions about dose, blood counts or schedule are best raised before the radiation course ends.",
+   "source": {
+    "cite": "Stupp R et al. N Engl J Med 2005;352(10):987-96",
+    "pmid": "15758009",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15758009/",
+    "type": "pubmed",
+    "title": "Radiotherapy plus concomitant and adjuvant temozolomide for glioblastoma"
+   },
+   "quote": "At a median follow-up of 28 months, the median survival was 14.6 months with radiotherapy plus temozolomide and 12.1 months with radiotherapy alone.",
+   "seat": "treatment",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 15758009 (Stupp 2005, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-stupp-2009-mgmt",
+   "topic": "standard-care",
+   "title": "MGMT methylation predicts benefit from temozolomide",
+   "claim": "Five-year follow-up of the same trial found that MGMT promoter methylation (a silenced DNA-repair gene in the tumor) was the strongest predictor of outcome and of benefit from temozolomide.",
+   "grade": "rct-positive",
+   "applies": {
+    "f": "mgmt",
+    "in": [
+     "methylated"
+    ]
+   },
+   "ask": "My MGMT result is methylated: how does that shape the temozolomide plan, and which lab method and cut-off were used for the result?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Stupp R et al. Lancet Oncol 2009;10(5):459-66",
+    "pmid": "19269895",
+    "doi": "10.1016/S1470-2045(09)70025-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19269895/",
+    "type": "pubmed",
+    "title": "Effects of radiotherapy with concomitant and adjuvant temozolomide versus radiotherapy alone on survival in glioblastoma in a randomised phase III study: 5-year analysis of the EORTC-NCIC trial"
+   },
+   "quote": "Methylation of the MGMT promoter was the strongest predictor for outcome and benefit from temozolomide chemotherapy.",
+   "seat": "treatment",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 19269895 (Stupp 2009, Lancet Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-pseudoprogression-first-mri",
+   "topic": "time-sensitive",
+   "title": "First MRI after radiation can mislead",
+   "claim": "In one study of patients treated with radiation plus temozolomide, the first MRI showed lesion enlargement in 50 of 103 patients. It was later classified as pseudoprogression (treatment effect that looks like growth) in 32.",
+   "grade": "observational",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "ask": "If the first scan after radiation looks bigger, how will the team tell pseudoprogression from true progression, and will a repeat scan come before any treatment change?",
+   "time_sensitive": "The first MRI after chemoradiation can look worse even when treatment works; ask about a repeat scan before changing treatment.",
+   "source": {
+    "cite": "Brandes AA et al. J Clin Oncol 2008;26(13):2192-7",
+    "pmid": "18445844",
+    "doi": "10.1200/JCO.2007.14.8163",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18445844/",
+    "type": "pubmed",
+    "title": "MGMT promoter methylation status can predict the incidence and outcome of pseudoprogression after concomitant radiochemotherapy in newly diagnosed glioblastoma patients"
+   },
+   "quote": "Lesion enlargement, evidenced at the first MRI scan in 50 of 103 patients, was subsequently classified as psPD in 32 patients",
+   "seat": "treatment",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 18445844 (Brandes 2008, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-pseudoprogression-mgmt",
+   "topic": "time-sensitive",
+   "title": "Pseudoprogression is commoner when MGMT is methylated",
+   "claim": "Among patients with early lesion enlargement, pseudoprogression was recorded in 21 (91%) of 23 with methylated MGMT versus 11 (41%) of 27 with unmethylated MGMT. A larger first scan may more often be treatment effect when MGMT is methylated. Even so, the other 2 of the 23 had true early progression, so a repeat scan is still needed.",
+   "grade": "observational",
+   "applies": {
+    "all": [
+     {
+      "f": "mgmt",
+      "in": [
+       "methylated"
+      ]
+     },
+     {
+      "f": "setting",
+      "in": [
+       "pre-rt",
+       "chemoradiation",
+       "maintenance"
+      ]
+     }
+    ]
+   },
+   "ask": "With a methylated MGMT result, is a larger first post-radiation scan more likely treatment effect, and what would prompt a biopsy or a change of therapy?",
+   "time_sensitive": "Decide the repeat-scan plan before the first post-radiation MRI, so a pseudoprogression look-alike does not trigger an early treatment switch.",
+   "source": {
+    "cite": "Brandes AA et al. J Clin Oncol 2008;26(13):2192-7",
+    "pmid": "18445844",
+    "doi": "10.1200/JCO.2007.14.8163",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18445844/",
+    "type": "pubmed",
+    "title": "MGMT promoter methylation status can predict the incidence and outcome of pseudoprogression after concomitant radiochemotherapy in newly diagnosed glioblastoma patients"
+   },
+   "quote": "PsPD was recorded in 21 (91%) of 23 methylated MGMT promoter and 11 (41%) of 27 unmethylated MGMT promoter (P = .0002) patients.",
+   "seat": "treatment",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 18445844 (Brandes 2008, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-geino-extended-tmz",
+   "topic": "standard-care",
+   "title": "Extra temozolomide cycles: no benefit in the posted results",
+   "claim": "A randomized phase IIB trial (166 patients enrolled) compared stopping temozolomide after the standard 6 maintenance cycles with continuing to 12. Posted results showed no benefit: median progression-free survival was 9.5 months with 12 cycles and 7.8 months with 6 (p=0.94), and median overall survival was 18.2 versus 23.3 months (hazard ratio 1.30, 95% CI 0.90 to 1.88). The investigators note the trial was not powered to show a difference.",
+   "grade": "rct-negative",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "maintenance"
+    ]
+   },
+   "ask": "After the standard six maintenance cycles, what is the plan and why, given that a randomized trial of continuing to 12 cycles showed no benefit?",
+   "time_sensitive": "The choice comes after the sixth maintenance cycle; the trial randomized only patients with no progression on MRI within 6 weeks of entry.",
+   "source": {
+    "cite": "GEINO 14-01, ClinicalTrials.gov NCT02209948",
+    "pmid": "",
+    "doi": "",
+    "url": "https://clinicaltrials.gov/study/NCT02209948",
+    "type": "ctgov"
+   },
+   "quote": "The purpose of this study is to show if prolonging treatment with temozolomide to 12 cycles improve progression-free survival in patients with glioblastoma",
+   "seat": "treatment",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text: https://clinicaltrials.gov/study/NCT02209948",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "trt-eortc26101-bev-recurrence",
+   "topic": "recurrence",
+   "title": "Bevacizumab added to lomustine: no survival gain",
+   "claim": "In a large randomized trial at recurrence, adding bevacizumab (an anti-blood-vessel drug) to lomustine did not extend overall survival. Progression-free survival was somewhat longer, and quality of life and thinking were not affected.",
+   "grade": "rct-negative",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "If the tumor returns, what are the options, and is bevacizumab used for swelling or symptom control different from using it to try to extend life?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Wick W et al. N Engl J Med 2017;377(20):1954-1963",
+    "pmid": "29141164",
+    "doi": "10.1056/NEJMoa1707358",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29141164/",
+    "type": "pubmed",
+    "title": "Lomustine and Bevacizumab in Progressive Glioblastoma"
+   },
+   "quote": "treatment with lomustine plus bevacizumab did not confer a survival advantage over treatment with lomustine alone in patients with progressive glioblastoma",
+   "seat": "treatment",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29141164 (Wick 2017, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-exercise-survival-recurrent-glioma",
+   "topic": "lifestyle",
+   "title": "Exercise linked to longer survival in glioma",
+   "claim": "In people with recurrent high-grade glioma, those reporting at least 9 MET-h/wk of exercise had a lower risk of death (adjusted hazard ratio 0.64, 95% CI 0.46 to 0.91). This is observational: it cannot prove exercise caused the difference. It was studied in recurrent disease, in patients with good performance status (KPS 70 or more).",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is gentle, regular exercise safe now, and can the team refer the patient to a physiotherapist who knows brain tumor patients?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Ruden E et al. J Clin Oncol 2011;29(21):2918-23",
+    "pmid": "21690470",
+    "doi": "10.1200/JCO.2011.34.9852",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21690470/",
+    "type": "pubmed",
+    "title": "Exercise behavior, functional capacity, and survival in adults with malignant recurrent glioma"
+   },
+   "quote": "the adjusted hazard ratio for mortality was 0.64 (95% CI, 0.46 to 0.91) for patients reporting ≥ 9 MET-h/wk.",
+   "seat": "supportive",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 21690470 (Ruden 2011, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-exercise-acsm-roundtable",
+   "topic": "lifestyle",
+   "title": "Cancer exercise guidelines: generally safe",
+   "claim": "An international expert roundtable on exercise for cancer survivors found that exercise training and testing were generally safe. It is a general cancer guide, not specific to brain tumors, so the care team adapts it to each person.",
+   "grade": "guideline",
+   "applies": {
+    "always": true
+   },
+   "ask": "Given the tumor location, the surgery site and any weakness or balance problems, what kind of exercise is safe, and does the patient need supervision?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Campbell KL et al. Med Sci Sports Exerc 2019;51(11):2375-2390",
+    "pmid": "31626055",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31626055/",
+    "type": "pubmed",
+    "title": "Exercise Guidelines for Cancer Survivors: Consensus Statement from International Multidisciplinary Roundtable"
+   },
+   "quote": "Overall findings retained the conclusions that exercise training and testing were generally safe for cancer survivors",
+   "seat": "supportive",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 31626055 (Campbell 2019, Med Sci Sports Exerc)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-exercise-actino-glioma-chemo",
+   "topic": "lifestyle",
+   "title": "Supervised exercise during glioma chemo: feasible",
+   "claim": "In a recent single-group study of intensive supervised exercise during chemotherapy for high-grade glioma, adherence was 85%, but 48% dropped out, mostly from disease progression or physical limits. It shows feasibility only, not survival benefit.",
+   "grade": "single-arm",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is a supervised or tailored exercise program, such as rehabilitation or physiotherapy, available during treatment, and what limits apply?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Jost-Engl J et al. Neuro Oncol 2025;27(11):2977-2990",
+    "pmid": "40726159",
+    "doi": "10.1093/neuonc/noaf176",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40726159/",
+    "type": "pubmed",
+    "title": "Enhancing cardiorespiratory fitness and quality of life in high-grade glioma through an intensive exercise intervention during chemotherapy: Proof of concept"
+   },
+   "quote": "Adherence was high (85%), though attrition was 48%, mainly due to disease progression or physical constraints.",
+   "seat": "supportive",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 40726159 (Jost-Engl 2025, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-steroids-dexamethasone-survival",
+   "topic": "lifestyle",
+   "title": "Steroids during radiation tied to shorter survival",
+   "claim": "In three groups of glioblastoma patients, steroid use (such as dexamethasone, given for brain swelling) during radiation went with shorter survival. The studies looked backward, so steroids may mark sicker patients. Never stop them without the team.",
+   "grade": "observational",
+   "applies": {
+    "f": "steroids",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "What is the current steroid dose, is it still needed, and is there a plan to use the lowest effective dose during radiation?",
+   "time_sensitive": "Steroid need is usually reviewed during radiation; a plan for the lowest effective dose is easier to set early.",
+   "source": {
+    "cite": "Pitter KL et al. Brain 2016;139(Pt 5):1458-71",
+    "pmid": "27020328",
+    "doi": "10.1093/brain/aww046",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27020328/",
+    "type": "pubmed",
+    "title": "Corticosteroids compromise survival in glioblastoma"
+   },
+   "quote": "Retrospective clinical analyses identified corticosteroid use during radiotherapy as an independent indicator of shorter survival in three independent patient cohorts.",
+   "seat": "supportive",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 27020328 (Pitter 2016, Brain)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-seizure-prophylaxis-guideline",
+   "topic": "standard-care",
+   "title": "No seizure-prevention drugs without a seizure",
+   "claim": "The SNO and EANO guideline says patients with a new brain tumor who have not had a seizure should not be given antiseizure drugs to prevent one (level A). For patients having surgery, it says the evidence is insufficient to recommend them.",
+   "grade": "guideline",
+   "applies": {
+    "always": true
+   },
+   "ask": "Has the patient ever had a seizure? If an antiseizure drug was started, is it for a seizure that happened, and which drug and why?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Walbert T et al. Neuro Oncol 2021;23(11):1835-1844",
+    "pmid": "34174071",
+    "doi": "10.1093/neuonc/noab152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34174071/",
+    "type": "pubmed",
+    "title": "SNO and EANO practice guideline update: Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors"
+   },
+   "quote": "who have not had a seizure, clinicians should not prescribe antiepileptic drugs (AEDs) to reduce the risk of seizures",
+   "seat": "supportive",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34174071 (Walbert 2021, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-ketogenic-diet-ergo2",
+   "topic": "fringe",
+   "title": "Ketogenic diet: randomized trial found no benefit",
+   "claim": "ERGO2 randomized fifty people with recurrent glioma, all receiving re-irradiation, to a calorie-restricted ketogenic diet with fasting (3 days of diet, 3 of fasting, 3 more of diet) or an unrestricted diet. Progression-free survival at 6 months (no tumor growth at the check point) was 20% with the diet and 16% without, not significantly different.",
+   "grade": "rct-negative",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is any diet change safe during chemoradiation, and can a dietitian check that weight and strength are kept up?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Voss M et al. Int J Radiat Oncol Biol Phys 2020;108(4):987-995",
+    "pmid": "32619561",
+    "doi": "10.1016/j.ijrobp.2020.06.021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32619561/",
+    "type": "pubmed",
+    "title": "ERGO2: A Prospective, Randomized Trial of Calorie-Restricted Ketogenic Diet and Fasting in Addition to Reirradiation for Malignant Glioma"
+   },
+   "quote": "PFS6 was not significantly different between the 2 groups (KD-IF: 20%; calorically unrestricted diet: 16%).",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 32619561 (Voss 2020, Int J Radiat Oncol Biol Phys)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-cannabis-nabiximols",
+   "topic": "fringe",
+   "title": "Cannabis spray: tiny trial, no proof",
+   "claim": "A small early trial added a prescription cannabis spray (nabiximols) to temozolomide in recurrent glioblastoma. One-year survival was 83% versus 44% on placebo (p = 0.042), but this was exploratory and tiny. Larger trials are needed; it is not proven. Caveats: in the randomized part, 12 patients took the spray; 33% in both groups were free of progression at 6 months; two placebo patients died within the first 40 days, which weakens the one-year comparison; and temozolomide was given dose-intense.",
+   "grade": "early-phase",
+   "applies": {
+    "always": true
+   },
+   "ask": "Are cannabis products safe with temozolomide and other medicines? Is there a trial, or is the use only for nausea or sleep?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Twelves C et al. Br J Cancer 2021;124(8):1379-1387",
+    "pmid": "33623076",
+    "doi": "10.1038/s41416-021-01259-3",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33623076/",
+    "type": "pubmed",
+    "title": "A phase 1b randomised, placebo-controlled trial of nabiximols cannabinoid oromucosal spray with temozolomide in patients with recurrent glioblastoma"
+   },
+   "quote": "Survival at 1 year was 83% for nabiximols- and 44% for placebo-treated patients (p = 0.042)",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 33623076 (Twelves 2021, Br J Cancer)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-boswellia-brain-swelling",
+   "topic": "fringe",
+   "title": "Boswellia (frankincense) for brain swelling: small trial",
+   "claim": "In a small randomized pilot trial of 44 patients with primary or secondary malignant brain tumors receiving radiation, brain swelling fell by more than 75% in 60% of those taking Boswellia versus 26% on placebo. It tested swelling, not tumor control or survival.",
+   "grade": "early-phase",
+   "applies": {
+    "always": true
+   },
+   "ask": "Could Boswellia be reasonable for brain swelling, could it interact with treatment, and who would monitor the swelling?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Kirste S et al. Cancer 2011;117(16):3788-95",
+    "pmid": "21287538",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21287538/",
+    "type": "pubmed",
+    "title": "Boswellia serrata acts on cerebral edema in patients irradiated for brain tumors: a prospective, randomized, placebo-controlled, double-blind pilot trial"
+   },
+   "quote": "a reduction of cerebral edema of >75% was found in 60% of patients receiving BS and in 26% of patients receiving placebo",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 21287538 (Kirste 2011, Cancer)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-valproic-acid-pooled",
+   "topic": "fringe",
+   "title": "Valproic acid: no survival benefit shown",
+   "claim": "Valproic acid is a seizure drug once thought to help glioblastoma survival. A pooled analysis of prospective trial data found no link between its use at the start of chemoradiation and better survival. The authors said use it for seizure control only.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "If a seizure drug is needed, which one fits best with chemotherapy and blood counts, and is it for seizures only?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Happold C et al. J Clin Oncol 2016;34(7):731-9",
+    "pmid": "26786929",
+    "doi": "10.1200/JCO.2015.63.6563",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26786929/",
+    "type": "pubmed",
+    "title": "Does Valproic Acid or Levetiracetam Improve Survival in Glioblastoma? A Pooled Analysis of Prospective Clinical Trials in Newly Diagnosed Glioblastoma"
+   },
+   "quote": "VPA use at start of chemoradiotherapy was not associated with improved PFS or OS compared with all other patients",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 26786929 (Happold 2016, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-disulfiram-copper",
+   "topic": "fringe",
+   "title": "Disulfiram plus copper: randomized trial negative",
+   "claim": "An open-label randomized trial of 88 patients with recurrent glioblastoma found that adding disulfiram and copper to alkylating chemotherapy brought no survival benefit and more serious side effects (41% vs 16%). It did not study newly diagnosed disease.",
+   "grade": "rct-negative",
+   "applies": {
+    "always": true
+   },
+   "ask": "Are there any repurposed drugs with real trial support for this situation, and which could clash with temozolomide?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Werlenius K et al. JAMA Netw Open 2023;6(3):e234149",
+    "pmid": "37000452",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37000452/",
+    "type": "pubmed",
+    "title": "Effect of Disulfiram and Copper Plus Chemotherapy vs Chemotherapy Alone on Survival in Patients With Recurrent Glioblastoma: A Randomized Clinical Trial"
+   },
+   "quote": "These findings suggest that disulfiram and copper is without benefit in patients with recurrent glioblastoma.",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37000452 (Werlenius 2023, JAMA Netw Open)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-fringe-mebendazole-phase1",
+   "topic": "fringe",
+   "title": "Mebendazole (worm drug): phase 1 safety only",
+   "claim": "Mebendazole, a deworming drug, was tested in a phase 1 trial with temozolomide after radiation in newly diagnosed high-grade glioma. Doses went up to 200 mg/kg a day; 4 of the 15 patients at that dose had grade 3 liver enzyme rises, which reversed with a lower dose or stopping. Efficacy is unproven.",
+   "grade": "early-phase",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is mebendazole available in a supervised trial, and would it need liver blood tests during temozolomide?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Gallia GL et al. Neurooncol Adv 2021;3(1):vdaa154",
+    "pmid": "33506200",
+    "doi": "10.1093/noajnl/vdaa154",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33506200/",
+    "type": "pubmed",
+    "title": "Mebendazole and temozolomide in patients with newly diagnosed high-grade gliomas: results of a phase 1 clinical trial"
+   },
+   "quote": "Mebendazole at doses up to 200 mg/kg demonstrated long-term safety and acceptable toxicity. Further studies are needed",
+   "seat": "supportive",
+   "realism": "caution",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 33506200 (Gallia 2021, Neurooncol Adv)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "sup-harms-supplement-interactions",
+   "topic": "lifestyle",
+   "title": "Herbs can change how medicines work",
+   "claim": "A review of St John's wort found it can lower the blood levels or effect of other medicines by speeding up liver enzymes. This is not specific to temozolomide, but it is why the team needs a full list of herbs and supplements.",
+   "grade": "review",
+   "applies": {
+    "always": true
+   },
+   "ask": "Can we give the team a full list of herbs and supplements, and which are unsafe during temozolomide and radiation?",
+   "time_sensitive": "Supplements are best reviewed before they are started, while chemoradiation is under way.",
+   "source": {
+    "cite": "Henderson L et al. Br J Clin Pharmacol 2002;54(4):349-56",
+    "pmid": "12392581",
+    "doi": "10.1046/j.1365-2125.2002.01683.x",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12392581/",
+    "type": "pubmed",
+    "title": "St John's wort (Hypericum perforatum): drug interactions and clinical outcomes"
+   },
+   "quote": "These interactions are probably due to the induction of cytochrome P450 isoenzymes CYP3A4, CYP2C9, CYP1A2 and",
+   "seat": "supportive",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 12392581 (Henderson 2002, Br J Clin Pharmacol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-cbtrus-gbm-common",
+   "topic": "access",
+   "title": "Glioblastoma is the most common malignant brain tumor",
+   "claim": "In a 2024 US registry report covering 2017 to 2021, glioblastoma was the most common malignant brain or central nervous system tumor: 13.9% of all tumors and 51.5% of all malignant tumors.",
+   "grade": "registry",
+   "applies": {
+    "always": true
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Price M et al. Neuro Oncol 2024;26(Suppl 6):vi1-vi85",
+    "pmid": "39371035",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39371035/",
+    "type": "pubmed",
+    "title": "CBTRUS Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2017-2021"
+   },
+   "quote": "The most commonly occurring malignant brain and other CNS histopathology was glioblastoma (13.9% of all tumors and 51.5% of all malignant tumors)",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 39371035 (Price 2024, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-trial-enrollment",
+   "topic": "access",
+   "title": "Few glioblastoma patients join trials",
+   "claim": "A review of ClinicalTrials.gov trials started between 2005 and 2016 estimated that only about 8% to 11% of patients with newly diagnosed glioblastoma enroll in clinical trials.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is there a clinical trial I could be screened for now, and who at this hospital can check?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Vanderbeek AM et al. Neuro Oncol 2018;20(8):1034-1043",
+    "pmid": "29518210",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29518210/",
+    "type": "pubmed",
+    "title": "The clinical trials landscape for glioblastoma: is it adequate to develop new treatments?"
+   },
+   "quote": "Only approximately 8%-11% of patients with newly diagnosed GBM enroll on clinical trials with a similar estimate for all patients with GBM.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29518210 (Vanderbeek 2018, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-trial-barriers",
+   "topic": "access",
+   "title": "Doctors often do not raise trials",
+   "claim": "A review by brain tumor specialists says surveys of patients and neuro-oncology providers suggest that clinicians do a poor job of discussing clinical trials and referring patients to them. It adds that most eligible patients who are asked to enroll agree.",
+   "grade": "review",
+   "applies": {
+    "always": true
+   },
+   "ask": "Has the team checked trials for me, and if none are open here, can you refer me to a center that has one?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Lee EQ et al. Neuro Oncol 2019;21(9):1100-1117",
+    "pmid": "31175826",
+    "doi": "10.1093/neuonc/noz104",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31175826/",
+    "type": "pubmed",
+    "title": "Barriers to accrual and enrollment in brain tumor trials"
+   },
+   "quote": "suggest that clinicians do a poor job of discussing clinical trials with patients and referring patients for clinical trials.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 31175826 (Lee 2019, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-travel-volume",
+   "topic": "access",
+   "title": "Care at high-volume centers linked to better outcomes",
+   "claim": "In a US cancer database study, glioblastoma patients who traveled farther to high-volume hospitals had better outcomes than those treated locally at low-volume hospitals. It is observational, so other differences between patients may play a part.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is a second opinion at a high-volume brain tumor center possible, in person or remotely, without changing our current treatment plan?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Lopez Ramos C et al. J Neurooncol 2019;141(1):159-166",
+    "pmid": "30460629",
+    "doi": "10.1007/s11060-018-03022-w",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30460629/",
+    "type": "pubmed",
+    "title": "The impact of traveling distance and hospital volume on post-surgical outcomes for patients with glioblastoma"
+   },
+   "quote": "Glioblastoma patients who travel farther to high-volume centers have superior post-operative outcomes compared to patients who receive treatment locally at low-volume centers.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30460629 (Lopez Ramos 2019, J Neurooncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-older-undertreated",
+   "topic": "access",
+   "title": "Older patients are often undertreated",
+   "claim": "A US cancer database study of glioblastoma concluded that older patients are greatly undertreated: many get no treatment or much less than standard care. Families of older patients can ask why a standard step was left out.",
+   "grade": "observational",
+   "applies": {
+    "f": "age",
+    "gte": 65
+   },
+   "ask": "If a standard step was left out because of age, what exactly is the reason, and is a gentler version possible?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Dressler EV et al. Neurooncol Pract 2019;6(1):37-46",
+    "pmid": "30740232",
+    "doi": "10.1093/nop/npy014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30740232/",
+    "type": "pubmed",
+    "title": "Patterns and disparities of care in glioblastoma"
+   },
+   "quote": "The elderly are greatly undertreated, as many elderly patients receive no treatment or significantly less than standard of care.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30740232 (Dressler 2019, Neurooncol Pract)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-virtual-board",
+   "topic": "board",
+   "title": "Virtual tumor boards can refine diagnoses remotely",
+   "claim": "A virtual tumor board run by NIH neuro-oncology experts let outside doctors present cases remotely. In 21% of cases the diagnosis was changed or refined after molecular profiling. It was a small retrospective review.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "Can our doctor present this case to a virtual or multi-center tumor board at a specialized center?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Rogers JL et al. J Neurooncol 2024;167(2):349-359",
+    "pmid": "38427131",
+    "doi": "10.1007/s11060-024-04613-6",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38427131/",
+    "type": "pubmed",
+    "title": "Virtual multi-institutional tumor board: a strategy for personalized diagnoses and management of rare CNS tumors"
+   },
+   "quote": "In 21% (n = 9) the diagnosis was changed or refined based on molecular profiling obtained at the NIH",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 38427131 (Rogers 2024, J Neurooncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-llm-precision-onc",
+   "topic": "board",
+   "title": "Four AI chatbots fell short of an expert physician's list",
+   "claim": "In a 2023 test, four AI chatbots proposed cancer treatments for 10 fictional patients. Their overlap with one expert physician's list was low: F1 scores, an overlap measure where higher is better, of 0.04, 0.17, 0.14 and 0.19. Tumor board members who rated the answers still found some helpful ideas.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "If an AI tool is used to read our reports, can the team check every suggested drug against guidelines or trials?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Benary M et al. JAMA Netw Open 2023;6(11):e2343689",
+    "pmid": "37976064",
+    "doi": "10.1001/jamanetworkopen.2023.43689",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37976064/",
+    "type": "pubmed",
+    "title": "Leveraging Large Language Models for Decision Support in Personalized Oncology"
+   },
+   "quote": "LLM-proposed treatment options reached F1 scores of 0.04, 0.17, 0.14, and 0.19 across all patients combined.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37976064 (Benary 2023, JAMA Netw Open)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "acc-llm-sarcoma-board",
+   "topic": "board",
+   "title": "AI chatbots often disagree with human tumor boards",
+   "claim": "In a 2025 test on five soft tissue sarcoma cases (not brain tumors), leading chatbots matched human board consensus in only 20-60% of cases and sometimes suggested harmful information. The authors say referral to high-volume centers stays essential.",
+   "grade": "observational",
+   "applies": {
+    "always": true
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Li CP et al. J Cancer Res Clin Oncol 2025;151(9):248",
+    "pmid": "40926110",
+    "doi": "10.1007/s00432-025-06304-9",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40926110/",
+    "type": "pubmed",
+    "title": "The imitation game: large language models versus multidisciplinary tumor boards: benchmarking AI against 21 sarcoma centers from the ring trial"
+   },
+   "quote": "LLMs demonstrated high inter-model and intra-model consistency in only 20% of cases, and their recommendations aligned with human consensus in only 20-60% of cases.",
+   "seat": "access",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 40926110 (Li 2025, J Cancer Res Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-who2021-molecular",
+   "topic": "testing",
+   "grade": "guideline",
+   "title": "WHO 2021: molecular tests carry more weight",
+   "claim": "The 2021 WHO classification gives molecular tests a larger role in diagnosis while keeping the microscope and staining, and it emphasizes integrated diagnoses and layered reports.",
+   "applies": {
+    "always": true
+   },
+   "ask": "What is the full integrated diagnosis under the WHO 2021 rules, written as one line?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Louis DN et al. Neuro Oncol 2021;23(8):1231-1251",
+    "pmid": "34185076",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34185076/",
+    "type": "pubmed",
+    "title": "The 2021 WHO Classification of Tumors of the Central Nervous System: a summary"
+   },
+   "quote": "the 2021 fifth edition introduces major changes that advance the role of molecular diagnostics in CNS tumor classification",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34185076 (Louis 2021, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-cimpact3-criteria",
+   "topic": "testing",
+   "grade": "guideline",
+   "title": "Grade 4 can be set by molecular features alone",
+   "claim": "The cIMPACT-NOW update 3 paper recommends diagnostic criteria for 'Diffuse astrocytic glioma, IDH-wildtype, with molecular features of glioblastoma, WHO grade IV'. WHO 2021 adopted these criteria.",
+   "applies": {
+    "f": "idh",
+    "in": [
+     "wildtype"
+    ]
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Brat DJ et al. Acta Neuropathol 2018;136(5):805-810",
+    "pmid": "30259105",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30259105/",
+    "type": "pubmed",
+    "title": "cIMPACT-NOW update 3: recommended diagnostic criteria for \"Diffuse astrocytic glioma, IDH-wildtype, with molecular features of glioblastoma, WHO grade IV\""
+   },
+   "quote": "recommended diagnostic criteria for Diffuse astrocytic glioma, IDH-wildtype, with molecular features of glioblastoma, WHO grade IV",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30259105 (Brat 2018, Acta Neuropathol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-cimpact3-markers",
+   "topic": "testing",
+   "grade": "observational",
+   "title": "Any one of TERT, EGFR or chromosome 7 and 10 changes marked most IDH-wildtype cases",
+   "claim": "In a single-center series of 313 diffuse astrocytic tumors, the cIMPACT-NOW 3 markers (changes in the TERT promoter, EGFR, and/or chromosomes 7 and 10) were found in 96.4% of IDH-wildtype cases, and also in 48.5% of IDH-mutant cases.",
+   "applies": {
+    "f": "idh",
+    "in": [
+     "wildtype"
+    ]
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Molica C et al. Sci Rep 2023;13(1):20101",
+    "pmid": "37973912",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37973912/",
+    "type": "pubmed",
+    "title": "Optimizing the risk stratification of astrocytic tumors by applying the cIMPACT-NOW Update 3 signature: real-word single center experience"
+   },
+   "quote": "The cIMPACT-NOW Update 3 (cIMPACT-NOW 3) markers, i.e., alterations of TERT promoter, EGFR, and/or chromosome 7 and 10, characterized 96.4% of IDHwt cases",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37973912 (Molica 2023, Sci Rep)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-mgmt-hegi2005",
+   "topic": "testing",
+   "grade": "rct-positive",
+   "title": "Methylated MGMT predicts benefit from temozolomide",
+   "claim": "In the trial that set today's standard, patients whose tumor had a methylated MGMT promoter lived a median 21.7 months with temozolomide plus radiation versus 15.3 months with radiation alone. Without methylation the gap was smaller and not significant.",
+   "applies": {
+    "f": "mgmt",
+    "in": [
+     "methylated"
+    ]
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Hegi ME et al. N Engl J Med 2005;352(10):997-1003",
+    "pmid": "15758010",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15758010/",
+    "type": "pubmed",
+    "title": "MGMT gene silencing and benefit from temozolomide in glioblastoma"
+   },
+   "quote": "a survival benefit was observed in patients treated with temozolomide and radiotherapy; their median survival was 21.7 months",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 15758010 (Hegi 2005, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-methylation-capper",
+   "topic": "testing",
+   "grade": "observational",
+   "title": "Methylation profiling changed the diagnosis in up to 12% of cases",
+   "claim": "A tumor classifier that reads DNA methylation patterns changed the diagnosis in up to 12% of prospective cases compared with standard methods. It runs on the stored tumor block.",
+   "applies": {
+    "f": "methylation_array_done",
+    "in": [
+     "no"
+    ]
+   },
+   "ask": "The tissue looked grade 3 but the molecular result says grade 4. Would DNA methylation profiling of the stored block add certainty?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Capper D et al. Nature 2018;555(7697):469-474",
+    "pmid": "29539639",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29539639/",
+    "type": "pubmed",
+    "title": "DNA methylation-based classification of central nervous system tumours"
+   },
+   "quote": "resulting in a change of diagnosis in up to 12% of prospective cases",
+   "realism": "cost",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29539639 (Capper 2018, Nature)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "pathology",
+   "id": "path-eano-testing",
+   "topic": "testing",
+   "grade": "guideline",
+   "title": "European guidance covers panels, methylation profiling and staining",
+   "claim": "European neuro-oncology guidance (EANO) on molecular testing covers broad DNA and RNA sequencing, methylation profiling, and single-target tests including staining.",
+   "applies": {
+    "always": true
+   },
+   "ask": "Which of the tests in this guideline (DNA and RNA sequencing, methylation profiling) were done, and which would the team add?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Sahm F et al. Neuro Oncol 2023;25(10):1731-1749",
+    "pmid": "37279174",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37279174/",
+    "type": "pubmed",
+    "title": "Molecular diagnostic tools for the World Health Organization (WHO) 2021 classification of gliomas, glioneuronal and neuronal tumors; an EANO guideline"
+   },
+   "quote": "The recommendations cover DNA and RNA next-generation-sequencing, methylome profiling, and select assays for single/limited target analyses, including immunohistochemistry",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37279174 (Sahm 2023, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "genomics",
+   "id": "gen-braf-roar",
+   "topic": "targeted",
+   "grade": "single-arm",
+   "title": "When the target is there, a matched pill can work",
+   "claim": "In a basket trial of adults with recurrent BRAF V600E-mutant high-grade glioma, the pill combination dabrafenib plus trametinib shrank tumors in 15 of 45 patients (33%).",
+   "applies": {
+    "f": "braf_v600e",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "If a BRAF V600E change is found, is dabrafenib plus trametinib an option, and when?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Wen PY et al. Lancet Oncol 2022;23(1):53-64",
+    "pmid": "34838156",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34838156/",
+    "type": "pubmed",
+    "title": "Dabrafenib plus trametinib in patients with BRAF(V600E)-mutant low-grade and high-grade glioma (ROAR): a multicentre, open-label, single-arm, phase 2, basket trial"
+   },
+   "quote": "15 (33%; 95% CI 20-49) of 45 patients had an objective response by investigator assessment",
+   "realism": "trial",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34838156 (Wen 2022, Lancet Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "genomics",
+   "id": "gen-ntrk-larotrectinib",
+   "topic": "targeted",
+   "grade": "approved",
+   "title": "NTRK fusion: approved for any solid tumor",
+   "claim": "The FDA approved larotrectinib for adults and children whose solid tumor carries an NTRK gene fusion, whatever the organ. Labs find the fusion by sequencing or FISH. The approval covers tumors that are metastatic or where surgery would likely cause severe harm, and that have no satisfactory alternative or have progressed after treatment.",
+   "applies": {
+    "f": "ntrk_fusion",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "Did any test look for NTRK fusions, and would a panel with RNA fusion testing cover them?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "US FDA. FDA approves larotrectinib for solid tumors with NTRK gene fusions.",
+    "pmid": "",
+    "doi": "",
+    "url": "https://www.fda.gov/drugs/fda-approves-larotrectinib-solid-tumors-ntrk-gene-fusions-0",
+    "type": "fda"
+   },
+   "quote": "for adult and pediatric patients with solid tumors that have a neurotrophic receptor tyrosine kinase (NTRK) gene fusion without a known acquired resistance mutation",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text: https://www.fda.gov/drugs/fda-approves-larotrectinib-solid-tumors-ntrk-gene-fusions-0",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "genomics",
+   "id": "gen-bbb-delivery",
+   "topic": "targeted",
+   "grade": "review",
+   "title": "A matched drug still has to reach the brain",
+   "claim": "Every glioblastoma has regions where the blood-brain barrier is intact, so a drug that cannot cross the barrier will not reach those tumor cells. Ask how well any proposed drug gets into the brain.",
+   "applies": {
+    "always": true
+   },
+   "ask": "Does this drug reach the brain, and how well does it cross the blood-brain barrier?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Sarkaria JN et al. Neuro Oncol 2018;20(2):184-191",
+    "pmid": "29016900",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29016900/",
+    "type": "pubmed",
+    "title": "Is the blood-brain barrier really disrupted in all glioblastomas? A critical assessment of existing clinical data"
+   },
+   "quote": "there is little doubt that drugs with poor BBB permeability do not provide therapeutically effective drug exposures to this fraction of tumor cells",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29016900 (Sarkaria 2018, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "genomics",
+   "id": "gen-wgs-research",
+   "topic": "testing",
+   "grade": "observational",
+   "title": "Whole genome sequencing: a research map of glioma",
+   "claim": "Whole genome sequencing of 403 adult gliomas (256 glioblastomas) built a catalogue of mutations, structural changes and mutational signatures and identified drug targets. The authors see it improving how established targeted drugs are allocated.",
+   "applies": {
+    "always": true
+   },
+   "ask": "Is whole genome sequencing available through a research program, and what would it add beyond a broad panel?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Kinnersley B et al. Nat Commun 2025;16(1):4233",
+    "pmid": "40335506",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40335506/",
+    "type": "pubmed",
+    "title": "Genomic landscape of diffuse glioma revealed by whole genome sequencing"
+   },
+   "quote": "As well as identifying drug targets for treatment of glioma our findings offer the prospect of improving treatment allocation with established targeted therapies",
+   "realism": "cost",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 40335506 (Kinnersley 2025, Nat Commun)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "immunotherapy",
+   "id": "imm-pembro-msi-approval",
+   "topic": "immunotherapy",
+   "grade": "approved",
+   "title": "Mismatch-repair deficient tumors: an approved immunotherapy",
+   "claim": "Pembrolizumab, a PD-1 immunotherapy, is FDA approved for solid tumors with mismatch-repair deficiency or high microsatellite instability. In the approval data, 39.6% of 149 patients across 15 tumor types responded. The approval covers tumors that have progressed after prior treatment and have no satisfactory alternative treatment.",
+   "applies": {
+    "f": "mmr_deficient",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "If mismatch-repair staining is abnormal, does the tumor-agnostic pembrolizumab approval apply here?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Marcus L et al. Clin Cancer Res 2019;25(13):3753-3758",
+    "pmid": "30787022",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30787022/",
+    "type": "pubmed",
+    "title": "FDA Approval Summary: Pembrolizumab for the Treatment of Microsatellite Instability-High Solid Tumors"
+   },
+   "quote": "The ORR was 39.6% among 149 patients with 15 different tumor types",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30787022 (Marcus 2019, Clin Cancer Res)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "immunotherapy",
+   "id": "imm-pembro-tmb-approval",
+   "topic": "immunotherapy",
+   "grade": "approved",
+   "title": "High mutation burden: approved, with a glioma caution",
+   "claim": "The FDA approved pembrolizumab in June 2020 for advanced solid tumors with high tumor mutational burden. In glioma, hypermutation caused by temozolomide did not predict response (see the Touat row). High mutational burden here means at least 10 mutations per megabase on an FDA-approved test, and the approval covers tumors that have progressed after prior treatment with no satisfactory alternative.",
+   "applies": {
+    "f": "tmb_high",
+    "in": [
+     "yes"
+    ]
+   },
+   "ask": "If the panel reports high mutational burden, was it present before temozolomide, and does it change any option?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Marcus L et al. Clin Cancer Res 2021;27(17):4685-4689",
+    "pmid": "34083238",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34083238/",
+    "type": "pubmed",
+    "title": "FDA Approval Summary: Pembrolizumab for the Treatment of Tumor Mutational Burden-High Solid Tumors"
+   },
+   "quote": "The FDA approved pembrolizumab on June 16, 2020, for the treatment of adult and pediatric patients with unresectable or metastatic tumor mutational burden-high",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34083238 (Marcus 2021, Clin Cancer Res)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-ef14-ttfields",
+   "topic": "time-sensitive",
+   "grade": "rct-positive",
+   "title": "Tumor Treating Fields after chemoradiation",
+   "claim": "In a randomized trial of 695 patients who had finished chemoradiation, adding Tumor Treating Fields (a device worn on the head) to maintenance temozolomide raised median survival to 20.9 from 16.0 months. The trial was open label, the device is worn at least 18 hours a day, and 52% of patients had mild to moderate skin reactions under the arrays.",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "ask": "Is Tumor Treating Fields available to us after chemoradiation, and what would it cost and require day to day?",
+   "time_sensitive": "In the trial it started after chemoradiation, with maintenance temozolomide. Ask before chemoradiation ends.",
+   "source": {
+    "cite": "Stupp R et al. JAMA 2017;318(23):2306-2316",
+    "pmid": "29260225",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29260225/",
+    "type": "pubmed",
+    "title": "Effect of Tumor-Treating Fields Plus Maintenance Temozolomide vs Maintenance Temozolomide Alone on Survival in Patients With Glioblastoma: A Randomized Clinical Trial"
+   },
+   "quote": "Median overall survival was 20.9 months in the TTFields-temozolomide group vs 16.0 months in the temozolomide-alone group",
+   "realism": "cost",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29260225 (Stupp 2017, JAMA)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-cetec-lomustine",
+   "topic": "standard-care",
+   "grade": "rct-positive",
+   "title": "Methylated MGMT: lomustine plus temozolomide (CeTeG)",
+   "claim": "In a randomized trial of newly diagnosed glioblastoma with methylated MGMT, lomustine plus temozolomide with radiation gave median survival of 48.1 months versus 31.4 months with temozolomide. It is one trial; it is decided before radiation starts. The authors say the findings should be interpreted with caution because the trial was small (141 patients) and open label. The hazard ratio was 0.60 (95% CI 0.35 to 1.03), and serious side effects (grade 3 or higher) occurred in 59% of patients on the combination versus 51% on temozolomide.",
+   "applies": {
+    "all": [
+     {
+      "f": "mgmt",
+      "in": [
+       "methylated"
+      ]
+     },
+     {
+      "f": "setting",
+      "in": [
+       "pre-rt"
+      ]
+     }
+    ]
+   },
+   "ask": "Before radiation starts: is lomustine plus temozolomide an option for a methylated tumor?",
+   "time_sensitive": "Only before chemoradiation begins.",
+   "source": {
+    "cite": "Herrlinger U et al. Lancet 2019;393(10172):678-688",
+    "pmid": "30782343",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30782343/",
+    "type": "pubmed",
+    "title": "Lomustine-temozolomide combination therapy versus standard temozolomide therapy in patients with newly diagnosed glioblastoma with methylated MGMT promoter (CeTeG/NOA-09): a randomised, open-label, phase 3 trial"
+   },
+   "quote": "Median overall survival was improved from 31.4 months (95% CI 27.7-47.1) with temozolomide to 48.1 months",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30782343 (Herrlinger 2019, Lancet)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-perry-elderly",
+   "topic": "standard-care",
+   "grade": "rct-positive",
+   "title": "Age 65 or older: short-course radiation with temozolomide",
+   "claim": "In a randomized trial of patients 65 or older, short-course radiation plus temozolomide beat short-course radiation alone; with methylated MGMT, median survival was 13.5 versus 7.7 months. Across all patients, median survival was 9.3 versus 7.6 months; with unmethylated MGMT the gain was smaller (10.0 versus 7.9 months, P=0.055).",
+   "applies": {
+    "f": "age",
+    "gte": 65
+   },
+   "ask": "Is a shorter radiation course with temozolomide suitable, given age?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Perry JR et al. N Engl J Med 2017;376(11):1027-1037",
+    "pmid": "28296618",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28296618/",
+    "type": "pubmed",
+    "title": "Short-Course Radiation plus Temozolomide in Elderly Patients with Glioblastoma"
+   },
+   "quote": "the median overall survival was 13.5 months with radiotherapy plus temozolomide and 7.7 months with radiotherapy alone",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 28296618 (Perry 2017, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-rano2-pseudoprogression",
+   "topic": "time-sensitive",
+   "grade": "guideline",
+   "title": "The first scans after radiation can mislead",
+   "claim": "Updated response rules for clinical trials (RANO 2.0) say pseudoprogression is common in the 12 weeks after radiation, so apparent growth in that window needs a repeat MRI or tissue to confirm progression. For newly diagnosed disease, the post-radiation MRI, not the post-surgery MRI, is the baseline for later scans.",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "ask": "If the first scan after radiation looks worse, will we confirm with a repeat MRI before changing treatment?",
+   "time_sensitive": "Matters for the first scans after radiation ends.",
+   "source": {
+    "cite": "Wen PY et al. J Clin Oncol 2023;41(33):5187-5199",
+    "pmid": "37774317",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37774317/",
+    "type": "pubmed",
+    "title": "RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults"
+   },
+   "quote": "the incidence of pseudoprogression is high in the 12 weeks after radiotherapy",
+   "realism": "standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37774317 (Wen 2023, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-proton-brown",
+   "topic": "standard-care",
+   "grade": "rct-negative",
+   "title": "Proton versus photon radiation: fewer side effects, same thinking",
+   "claim": "In a randomized phase 2 trial, proton radiation did not delay decline in thinking compared with standard photon radiation (IMRT), but it reduced side effects and fatigue. It was a small, unblinded, signal-seeking trial (90 patients enrolled, 67 evaluable), and the fatigue difference (24% vs 58%, P = .05) was borderline.",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "pre-rt",
+     "chemoradiation"
+    ]
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Brown PD et al. Neuro Oncol 2021;23(8):1337-1347",
+    "pmid": "33647972",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33647972/",
+    "type": "pubmed",
+    "title": "A prospective phase II randomized trial of proton radiotherapy vs intensity-modulated radiotherapy for patients with newly diagnosed glioblastoma"
+   },
+   "quote": "PT was not associated with a delay in time to cognitive failure but did reduce toxicity and patient-reported fatigue",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 33647972 (Brown 2021, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-regoma-recurrence",
+   "topic": "recurrence",
+   "grade": "rct-positive",
+   "title": "At recurrence: regorafenib in a randomized phase 2",
+   "claim": "At first recurrence, a randomized phase 2 trial (REGOMA) found longer median survival with regorafenib than with lomustine: 7.4 versus 5.6 months.",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "If the tumor returns, is regorafenib an option here?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Lombardi G et al. Lancet Oncol 2019;20(1):110-119",
+    "pmid": "30522967",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30522967/",
+    "type": "pubmed",
+    "title": "Regorafenib compared with lomustine in patients with relapsed glioblastoma (REGOMA): a multicentre, open-label, randomised, controlled, phase 2 trial"
+   },
+   "quote": "with a median overall survival of 7.4 months (95% CI 5.8-12.0) in the regorafenib group and 5.6 months (4.7-7.3) in the lomustine group",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30522967 (Lombardi 2019, Lancet Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "treatment",
+   "id": "trt-rtog1205-reirradiation",
+   "topic": "recurrence",
+   "grade": "rct-negative",
+   "title": "At recurrence: a second course of radiation with bevacizumab delayed progression but did not improve survival",
+   "claim": "In a randomized phase II trial of patients whose glioblastoma returned at least 6 months after chemoradiation, adding a second course of radiation (35 Gy in 10 fractions) to bevacizumab raised the 6-month progression-free rate from 29.1% to 54.3% (median 7.1 vs 3.8 months). Median overall survival was 10.1 vs 9.7 months, so survival did not improve.",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "recurrent"
+    ]
+   },
+   "ask": "If the tumor returns, would a second course of radiation be an option, given that a randomized trial found it delayed progression but did not extend survival?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Tsien CI et al. J Clin Oncol 2023;41(6):1285-1295",
+    "pmid": "36260832",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36260832/",
+    "type": "pubmed",
+    "title": "NRG Oncology/RTOG1205: A Randomized Phase II Trial of Concurrent Bevacizumab and Reirradiation Versus Bevacizumab Alone as Treatment for Recurrent Glioblastoma"
+   },
+   "quote": "BEV + RT demonstrated a clinically meaningful improvement in PFS, specifically the 6-month PFS rate but no difference in OS",
+   "realism": "not-standard",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 36260832 (Tsien 2023, J Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "access",
+   "id": "acc-mtb-outcomes",
+   "topic": "board",
+   "grade": "review",
+   "title": "Molecular tumor boards appear to help",
+   "claim": "A systematic review of studies covering 3,328 patients with many cancer types concluded that molecular tumor boards appear to improve outcomes. The authors say data quality is limited by a lack of prospective randomized trials, and the review was not specific to glioma.",
+   "applies": {
+    "always": true
+   },
+   "ask": "Once a broad panel is done, can a molecular tumor board review the results?",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Larson KL et al. JCO Precis Oncol 2021;5",
+    "pmid": "34632252",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34632252/",
+    "type": "pubmed",
+    "title": "Clinical Outcomes of Molecular Tumor Boards: A Systematic Review"
+   },
+   "quote": "Although data quality is limited by a lack of prospective randomized controlled trials, MTBs appear to improve clinical outcomes for patients with cancer",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34632252 (Larson 2021, JCO Precis Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "access",
+   "id": "acc-llm-overtreatment",
+   "topic": "board",
+   "grade": "observational",
+   "title": "A general chatbot leaned toward overtreatment",
+   "claim": "Tested on neuro-oncology board cases, ChatGPT-4 matched the board's radiotherapy recommendation in 76% of cases but leaned toward overtreatment, recommending radiation where the human experts chose observation.",
+   "applies": {
+    "always": true
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Tini P et al. J Neurooncol 2025;176(1):13",
+    "pmid": "41091229",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41091229/",
+    "type": "pubmed",
+    "title": "Assessing ChatGPT-4 as a clinical decision support tool in neuro-oncology radiotherapy: a prospective comparative study"
+   },
+   "quote": "Overall, ChatGPT-4 showed an overtreatment bias, more often recommending radiotherapy when the human experts chose observation",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 41091229 (Tini 2025, J Neurooncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "seat": "access",
+   "id": "acc-llm-glioma-typing",
+   "topic": "board",
+   "grade": "observational",
+   "title": "A general chatbot classified gliomas poorly",
+   "claim": "In a test on 10 glioma patients, ChatGPT 3.5 classified glioma types poorly (experts' median rating 3 out of 10), while its treatment suggestions were rated good (median 7). The authors say it lacks the precision to replace expert opinion.",
+   "applies": {
+    "always": true
+   },
+   "ask": "",
+   "time_sensitive": "",
+   "source": {
+    "cite": "Haemmerli J et al. BMJ Health Care Inform 2023;30(1)",
+    "pmid": "37399360",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37399360/",
+    "type": "pubmed",
+    "title": "ChatGPT in glioma adjuvant therapy decision making: ready to assume the role of a doctor in the tumour board?"
+   },
+   "quote": "ChatGPT performed poorly in classifying glioma types but was good for adjuvant treatment recommendations as evaluated by CNS TB experts",
+   "realism": "ask",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 37399360 (Haemmerli 2023, BMJ Health Care Inform)",
+    "on": "2026-12-06"
+   }
+  }
+ ]
+}

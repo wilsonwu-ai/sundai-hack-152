@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-labelledby="sll-title sll-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="sll-title">From scans to a checked answer</title>
+<desc id="sll-desc">Scans slide into a marker checklist. Its two untested rows pulse once, then a seal stamps the answer card. The completed frame holds for two seconds.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}
+.sll-pages{opacity:0;animation:sll-file 9s linear infinite}
+.sll-list{animation:sll-list-in 9s linear infinite}
+.sll-blanks{animation:sll-pulse 9s ease-in-out infinite}
+.sll-seal{animation:sll-stamp 9s linear infinite;transform-origin:411px 211px}
+@keyframes sll-file{
+  0%,10%{opacity:1;transform:translate(-6px,12px) rotate(-3deg)}
+  28%{opacity:1;transform:translate(17px,-4px) rotate(0deg)}
+  34%,100%{opacity:0;transform:translate(25px,-7px) scale(.96)}
+}
+@keyframes sll-list-in{
+  0%,18%{opacity:0;transform:translateY(8px)}
+  34%,100%{opacity:1;transform:translateY(0)}
+}
+@keyframes sll-pulse{
+  0%,36%,57%,100%{opacity:1}
+  46%{opacity:.35}
+}
+@keyframes sll-stamp{
+  0%,60%{opacity:0;transform:translateY(-14px) scale(1.24) rotate(-8deg)}
+  69%{opacity:1;transform:translateY(-5px) scale(1.10) rotate(-3deg)}
+  74%{opacity:1;transform:scale(.96) rotate(1deg)}
+  77.777778%,100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+}
+.sll-paused .sll-anim{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0" y="0" width="480" height="300" rx="0" fill="#E6ECF3" stroke="none" />
+<path d="M203 145H266M249 137L257 145L249 153" stroke="#0A2942" fill="none" />
+<g class="sll-list sll-anim">
+<rect x="22" y="42" width="186" height="210" rx="8" fill="white" stroke="#0A2942" />
+<text x="39" y="79" font-size="26" font-weight="700" fill="#0A2942" text-anchor="start" >Checklist</text>
+<path d="M39 93H190" stroke="#D5DCE5" fill="none" />
+<rect x="40" y="107" width="16" height="16" rx="2" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M43 114L47 119L53 110" stroke="#FFFFFF" fill="none" />
+<text x="67" y="122" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >TERT mutant</text>
+<g class="sll-blanks sll-anim">
+<rect x="39" y="144" width="151" height="34" rx="5" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="114.5" y="168" font-size="19" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<rect x="39" y="188" width="151" height="34" rx="5" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="114.5" y="212" font-size="19" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+</g>
+</g>
+<g class="sll-pages sll-anim">
+<g transform="rotate(-9 105 151)">
+<rect x="27" y="61" width="146" height="161" rx="2" fill="white" stroke="#0A2942" />
+<path d="M40 80H155M40 90H129" stroke="#4C5A6B" fill="none" />
+</g>
+<g transform="rotate(5 110 150)">
+<rect x="37" y="67" width="147" height="161" rx="2" fill="white" stroke="#0A2942" />
+<path d="M53 85H168" stroke="#4C5A6B" fill="none" />
+</g>
+<rect x="42" y="77" width="152" height="154" rx="2" fill="white" stroke="#0A2942" />
+<text x="55" y="109" font-size="22" font-weight="700" fill="#0A2942" text-anchor="start" >Lab report</text>
+<path d="M55 122H177M55 140H166M55 152H139M55 178H175M55 190H156M55 202H164" stroke="#4C5A6B" fill="none" />
+</g>
+<rect x="263" y="59" width="186" height="169" rx="8" fill="white" stroke="#0A2942" />
+<text x="280" y="96" font-size="24" font-weight="700" fill="#0A2942" text-anchor="start" >Answer</text>
+<path d="M280 110H432" stroke="#D5DCE5" fill="none" />
+<text x="280" y="148" font-size="29" font-weight="700" fill="#0A2942" text-anchor="start" >Grade 4</text>
+<g class="sll-seal sll-anim">
+<circle cx="411" cy="211" r="48" fill="#FFFFFF" stroke="#0F6F72"/>
+<circle cx="411" cy="211" r="42" fill="none" stroke="#0F6F72"/>
+<path d="M401 188l7 7 14-15" stroke="#0F6F72" fill="none" stroke-width="4"/>
+<text x="411" y="216" font-size="18" font-weight="700" text-anchor="middle" fill="#0F6F72" aria-label="quote checked"><tspan x="411">quote</tspan> <tspan x="411" dy="19">checked</tspan></text>
+</g>
+</svg>
