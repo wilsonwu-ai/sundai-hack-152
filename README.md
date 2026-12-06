@@ -1,6 +1,80 @@
 # MixCheck
 
-Single-sample bulk-RNA deconvolution against the same tumor's own single-cell reference, with mRNA-content correction (an answer in cells, not RNA), bootstrap intervals, and two direct checks that do not depend on the fit.
+**How many immune cells are really in Dan's brain tumor?** His tumor's bulk RNA puts natural killer (NK) cells at 7.7% of its cells. Its single-cell RNA finds T and NK cells together at 0.3%. MixCheck un-blends the bulk RNA using the tumor's own single cells as the reference, with mRNA-content correction (an answer in cells, not RNA), bootstrap intervals, and two direct checks that do not depend on the fit.
+
+Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wilsonwu-ai.github.io/sundai-hack-152/
+
+![A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.](docs/img/mixcheck-loop.svg)
+
+<sub>The MixCheck numbers in this loop come from a synthetic test with a known answer. Results from Dan's own data are not posted here.</sub>
+
+## Explain it like I'm five
+
+![A tumor is a crowd of many kinds of cells: mostly tumor cells, some microglia (the brain's cleanup cells) and a few immune guards, the NK and T cells.](docs/img/eli5-1-crowd.svg)
+
+![Two ways of counting the guards disagree. Blend it all (bulk RNA): 7.7% NK cells. Count one by one (single-cell RNA): 0.3% T and NK cells together. 25 times apart.](docs/img/eli5-2-two-counts.svg)
+
+![MixCheck un-blends the smoothie with this tumor's own recipes: tumor, cleanup and guard recipe cards, each times an unknown amount, add up to the bulk RNA smoothie. The guard amount is the unknown we want.](docs/img/eli5-3-unblend.svg)
+
+![Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%.](docs/img/eli5-4-checks.svg)
+
+## The story: situation, task, action, result
+
+### Situation: two patients, one day
+
+Sundai Hack 152 worked on two real patients who share their own medical data for research, together with Harvard Medical School researcher [Mahdi Moqri](https://moqri-lab.org) and the nonprofit Research to the People.
+
+| | John | Dan (our pick) |
+| --- | --- | --- |
+| Condition | Ehlers-Danlos syndrome and possibly other undiagnosed conditions | Grade 4 IDH-mutant astrocytoma, a brain tumor, diagnosed in December 2023 |
+| What he shares | Clinical and genomic data, including a near telomere-to-telomere genome: more than 7 TB | Tumor DNA and RNA, 60,575 single cells, serial liquid biopsies, vaccine immune monitoring, two-plus years of MRI |
+| The open problem | A diagnosis | Seven questions his family posts at [openastrocytoma.com](https://openastrocytoma.com) |
+
+**We chose Dan, and his family's question 07.** Bulk RNA puts NK cells at 7.7% of the tumor, but single-cell RNA finds T and NK cells together at 0.3%. Four reasons:
+
+1. **It can be settled in a day, and checked.** Two numbers from one tumor, more than 25-fold apart. A third, independent estimate with an honest range can say which one the data supports.
+2. **The family named the method.** Their site says deconvolution against the sample's own single-cell reference could settle it. MixCheck is that method, built so anyone can rerun it.
+3. **It feeds a question they care about.** Their question 03 asks why the tumor is immune-cold. NK cells at 7.7% and T plus NK cells at 0.3% tell opposite stories about a tumor treated with checkpoint immunotherapy and a personal vaccine.
+4. **The data exists and fits on a laptop.** Bulk RNA and single-cell RNA from the same tumor are both in the shared data.
+
+John's case was the close second. It is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything: work a one-day build can start but not finish. It continues as an open volunteer project on [AIdoGood](https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1), a directory of AI-for-good projects mentored by Mahdi Moqri.
+
+### Task: settle 7.7% against 0.3%
+
+Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA, and say which published number the data supports. Done means:
+
+- **An answer in cells, not RNA,** since the 0.3% is a count of cells.
+- **A 95% range,** so a number can be ruled out rather than argued about.
+- **Checks that do not trust the fit.**
+- **Proof on synthetic data with a known answer** before any patient data.
+- **Runs offline on a laptop,** with no patient data in this repository.
+
+### Action: what we built, and why this method
+
+![How MixCheck works: single-cell RNA from the same tumor becomes reference profiles; the bulk RNA is un-blended against them, turned into cell shares with a 95% range and written to a one-page report; two checks read the raw bulk and the reference and never use the fit.](docs/img/method.svg)
+
+1. **Use the tumor's own cells as the reference.** Bulk deconvolution compares the blend with reference profiles of each cell type, often built from other people's blood cells. In a brain tumor, a gene that a generic panel treats as an NK marker may be made by tumor cells or microglia, which would inflate the NK estimate. Profiles built from this tumor's own single cells remove that mismatch.
+2. **Fit the blend robustly.** Non-negative least squares (no cell type below zero), weighted so the most abundant genes do not dominate, with Huber weights and trimming so genes that bulk and single-cell platforms measure differently cannot drag the fit. The trimming threshold is loose on purpose (tau = 3, genes more than about 8-fold off the fit): in a synthetic power check, a strict threshold deleted the rare type's own marker genes and turned a true 0.3% into as much as 7.9%.
+3. **Convert RNA shares into cell shares.** A large cell puts more RNA into the blend than a small one. Dividing by each type's RNA per cell, measured in the single-cell data, gives shares of cells, the unit of the 0.3% count.
+4. **Put a range on it.** Resampling genes 500 times gives a 95% interval. A range can rule a number out; a point estimate only adds a third opinion.
+5. **Check without trusting the fit.** First, which cells make each "NK" marker gene in this tumor: a gene made mostly by tumor cells cannot count NK cells. Second, would 7.7% leave a trace: compare the bulk RNA at NK marker genes with what 7.7% would predict. A ratio far below 1 rules the claim out.
+6. **Prove it on synthetic data first.** 31 tests with fixed seeds, a power check over 16 synthetic worlds, and a stability line in every report: the estimate across trimming settings, and how many of the target's own marker genes the fit kept.
+
+**Why not simply trust the single-cell count?** Taking tissue apart into single cells can lose fragile cells, so single-cell counts can undercount immune cells. MixCheck treats 0.3% as a claim to test, the same as 7.7%.
+
+### Result
+
+**On synthetic data, where the answer is known (0.3%), with a 7.7% claim:**
+
+- MixCheck estimates **0% of cells (95% range 0 to 1.5%)**, so it rules out 7.7%.
+- At the NK marker genes, the bulk holds about **0.17** of the RNA that 7.7% would need, against 1.15 for MixCheck's estimate and 0.95 for the single-cell count (1 means a fit).
+- Across 16 synthetic worlds and three noise conditions, the default's 95% range excluded the wrong answer in every run, whether the truth was 0.3% or 7.7%. The ranges held the truth 81 to 94% of the time, so read them as roughly 90%. Full table in `docs/METHOD.md`.
+
+![SYNTHETIC demo: the estimate and its 95% interval sit near the single-cell count, far below the 7.7% claim](docs/demo-SYNTHETIC.png)
+
+Full synthetic report, the page every run writes: https://wilsonwu-ai.github.io/sundai-hack-152/report.html
+
+**On Dan's data:** pending. The run happens at the event. Results derived from patient data stay out of this repository under the event's data rules; they are shown live at the demo.
 
 ## Install and run
 
@@ -12,7 +86,7 @@ python -m mixcheck demo --out out/demo-SYNTHETIC
 
 `demo` runs the whole pipeline on a synthetic world. Every title and file says SYNTHETIC. It writes `results.json`, `summary.md`, `figure.png`, `figure.svg` and `report.html`.
 
-Every run also writes `report.html`: one self-contained page (no scripts, nothing loaded from the network) with the headline, the stability check, the figure, the claim check and which cells make the listed genes. Open it in any browser. Live synthetic example: https://wilsonwu-ai.github.io/sundai-hack-152/
+Every run also writes `report.html`: one self-contained page (no scripts, nothing loaded from the network) with the headline, the stability check, the figure, the claim check and which cells make the listed genes. Open it in any browser. Live synthetic example: https://wilsonwu-ai.github.io/sundai-hack-152/report.html
 
 ```
 python -m mixcheck run \
@@ -41,7 +115,7 @@ Run `python -m mixcheck run --help` for every option. The method is in `docs/MET
 python -m pytest -q tests
 ```
 
-All tests use synthetic data generated in code with fixed seeds.
+Every test runs offline. The method's tests use synthetic data generated in code with fixed seeds.
 
 ```
 python scripts/power_check.py --out out/power-SYNTHETIC-1 --tau 3
@@ -49,15 +123,11 @@ python scripts/power_check.py --out out/power-SYNTHETIC-1 --tau 3
 
 The power check asks whether the estimate tells a true 0.3% from a true 7.7% across 16 synthetic worlds and three levels of platform noise. At the default it did in every run (table in `docs/METHOD.md`).
 
+The graphics in `docs/img/` are drawn by `scripts/make_visuals.py` (standard library only); a test checks that the committed files match it.
+
 ## Data
 
 Put input files in `data/`. That directory is gitignored, as is `out/` apart from its placeholder. Patient data, and any result derived from it, never enter this repository. See `data/README.md` for the expected files.
-
-## Results
-
-Pending the data (Dec 6). Until then, this is the synthetic demo ([full report](https://wilsonwu-ai.github.io/sundai-hack-152/)): the reference holds the small type at 0.3%, a bulk method claims 7.7%, and the bulk truly holds 0.3%.
-
-![SYNTHETIC demo: the estimate and its 95% interval sit near the single-cell count, far below the 7.7% claim](docs/demo-SYNTHETIC.png)
 
 ## License
 

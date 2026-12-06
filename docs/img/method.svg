@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" width="960" height="556" role="img" aria-labelledby="md-title md-desc">
+<title id="md-title">How MixCheck works</title>
+<desc id="md-desc">Flowchart: the tumor's own single-cell RNA becomes reference profiles; the bulk RNA is un-blended against them, converted from RNA shares to cell shares with a 95% range, and written to a one-page report, while two checks read the bulk and the reference directly and never use the fit.</desc>
+<style>.md-name{font:600 16px/1 "Benton Sans", "BentonSans", "Public Sans", "Helvetica Neue", Arial, sans-serif;fill:#14212F}.md-sub{font:400 12px/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;fill:#4C5A6B}.md-eyebrow{font:600 12px/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;fill:#4C5A6B;letter-spacing:.08em}.md-lbl{font:500 12px/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;fill:#4C5A6B;letter-spacing:.06em}.md-leg{font:400 12px/1 "Benton Sans", "BentonSans", "Public Sans", "Helvetica Neue", Arial, sans-serif;fill:#4C5A6B}</style>
+<rect width="960" height="556" fill="#F5F7FA"/>
+<defs><marker id="md-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4C5A6B"/></marker></defs>
+<rect x="360" y="40" width="528" height="112" rx="8" fill="none" stroke="#77859A" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="376" y="64" class="md-eyebrow">TWO CHECKS THAT NEVER USE THE FIT</text>
+<path d="M312,224L359,224" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M480,256L480,295" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M480,192L480,153" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M312,328L359,328" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M72,328L64,328Q56,328 56,320L56,104Q56,96 64,96L359,96" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M600,328L647,328" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M768,360L768,399" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<path d="M888,96L904,96Q912,96 912,104L912,424Q912,432 904,432L889,432" fill="none" stroke="#4C5A6B" stroke-width="1.2" marker-end="url(#md-arrow)"/>
+<rect x="164" y="72" width="72" height="16" fill="#F5F7FA"/>
+<text x="200" y="84" class="md-lbl" text-anchor="middle">RAW BULK</text>
+<rect x="376" y="76" width="240" height="64" rx="6" fill="#FFFFFF" stroke="#14212F" stroke-width="1.2"/><text x="496" y="104" class="md-name" text-anchor="middle">Who makes each marker?</text><text x="496" y="124" class="md-sub" text-anchor="middle">share by source cell type</text>
+<rect x="632" y="76" width="240" height="64" rx="6" fill="#FFFFFF" stroke="#14212F" stroke-width="1.2"/><text x="752" y="104" class="md-name" text-anchor="middle">Would the claim show?</text><text x="752" y="124" class="md-sub" text-anchor="middle">observed ÷ expected</text>
+<rect x="72" y="192" width="240" height="64" rx="6" fill="#F5F7FA"/><rect x="72" y="192" width="240" height="64" rx="6" fill="#4C5A6B" fill-opacity=".10" stroke="#77859A" stroke-width="1.2"/><text x="192" y="220" class="md-name" text-anchor="middle">Single-cell RNA</text><text x="192" y="240" class="md-sub" text-anchor="middle">same tumor, labeled cells</text>
+<rect x="360" y="192" width="240" height="64" rx="6" fill="#FFFFFF" stroke="#14212F" stroke-width="1.2"/><text x="480" y="220" class="md-name" text-anchor="middle">Reference profiles</text><text x="480" y="240" class="md-sub" text-anchor="middle">genes + RNA per cell, by type</text>
+<rect x="72" y="296" width="240" height="64" rx="6" fill="#F5F7FA"/><rect x="72" y="296" width="240" height="64" rx="6" fill="#4C5A6B" fill-opacity=".10" stroke="#77859A" stroke-width="1.2"/><text x="192" y="324" class="md-name" text-anchor="middle">Bulk RNA</text><text x="192" y="344" class="md-sub" text-anchor="middle">one blended sample</text>
+<rect x="360" y="296" width="240" height="64" rx="6" fill="#FBEEE3" stroke="#A8481B" stroke-width="1.6"/><text x="480" y="324" class="md-name" text-anchor="middle">Un-blend the bulk</text><text x="480" y="344" class="md-sub" text-anchor="middle">robust NNLS, trim at tau 3</text>
+<rect x="648" y="296" width="240" height="64" rx="6" fill="#FFFFFF" stroke="#14212F" stroke-width="1.2"/><text x="768" y="324" class="md-name" text-anchor="middle">Cell shares, 95% range</text><text x="768" y="344" class="md-sub" text-anchor="middle">÷ RNA per cell, bootstrap</text>
+<rect x="648" y="400" width="240" height="64" rx="6" fill="#E6ECF3" stroke="#0A2942" stroke-width="1.2"/><text x="768" y="428" class="md-name" text-anchor="middle">One-page report</text><text x="768" y="448" class="md-sub" text-anchor="middle">report.html, works offline</text>
+<path d="M40,488L920,488" stroke="#D5DCE5" stroke-width="1"/>
+<text x="40" y="524" class="md-eyebrow">LEGEND</text>
+<rect x="136" y="512" width="28" height="16" rx="3" fill="#4C5A6B" fill-opacity=".10" stroke="#77859A" stroke-width="1.2"/><text x="172" y="524" class="md-leg">Input</text>
+<rect x="236" y="512" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#14212F" stroke-width="1.2"/><text x="272" y="524" class="md-leg">Step</text>
+<rect x="336" y="512" width="28" height="16" rx="3" fill="#FBEEE3" stroke="#A8481B" stroke-width="1.6"/><text x="372" y="524" class="md-leg">Core step</text>
+<rect x="476" y="512" width="28" height="16" rx="3" fill="#E6ECF3" stroke="#0A2942" stroke-width="1.2"/><text x="512" y="524" class="md-leg">Output</text>
+<rect x="596" y="512" width="28" height="16" rx="3" fill="none" stroke="#77859A" stroke-width="1.2" stroke-dasharray="4 4"/><text x="632" y="524" class="md-leg">Checks that never use the fit</text>
+</svg>
