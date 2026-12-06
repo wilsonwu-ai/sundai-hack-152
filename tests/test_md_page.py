@@ -90,3 +90,13 @@ def test_reduced_motion_and_focus_rules_in_css():
     assert ":focus-visible" in CSS
     assert "100dvh" in CSS
     assert "272px minmax(440px, 1fr) 480px" in CSS
+
+
+def test_source_popup_is_a_native_dialog_with_an_esc_guard():
+    assert re.search(r'<dialog id="src-dialog"[^>]*aria-labelledby="src-title"', HTML)
+    for id_ in ("src-title", "src-sub", "src-body", "src-close"):
+        assert f'id="{id_}"' in HTML, id_
+    assert "showModal()" in JS and 'data-act="src-open"' in JS
+    assert 'document.querySelector("dialog[open]")' in JS, "Esc must not also leave preview while the popup is open"
+    assert 'target="_blank" rel="noopener noreferrer"' in JS
+    assert ".src-dialog::backdrop" in CSS and ".f-open:focus-visible" in CSS
