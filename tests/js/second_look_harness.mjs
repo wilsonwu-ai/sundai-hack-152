@@ -19,7 +19,7 @@ function full(text, overrides = {}) {
   return {
     profile: res.profile, found: Object.fromEntries(Object.entries(x.found).map(([k, v]) => [k, v.value])), conflicts: x.conflicts,
     diagnosis: res.diagnosis, status, gaps: res.gaps.map((g) => g.test),
-    onFile: onFile.map((t) => ({ key: t.key, reading: t.reading, target: t.target })), purpose: P.purpose(onFile),
+    onFile: onFile.map((t) => ({ key: t.key, name: t.name, group: t.group, reading: t.reading, target: t.target })), purpose: P.purpose(onFile),
     notDone: P.notDone(res).map((n) => n.test), questions: E.questions(res, 10).map((q) => q.id),
   };
 }
@@ -42,6 +42,31 @@ Result: Tumor is 1p and 19q non-codeleted.
 H3 K27M - negative
 Specimen: thalamus`;
 
+// Negated lines a lab report really carries, with the runs of spaces a PDF text layer adds.
+const NEGATED = [
+  "EGFR:   not   amplified",
+  "TERT promoter: C228T not detected",
+  "BRAF V600E: no mutation detected",
+  "CDKN2A/B: no homozygous deletion",
+  "MSI-H: negative",
+  "MLH1, MSH2, MSH6 and PMS2: no loss of expression",
+  "No necrosis is seen.",
+  "Specimen: left frontal lobe; no midline shift",
+  "Next-generation  sequencing was not performed.",
+  "Methylation profiling is recommended.",
+].join("\n");
+// The same markers stated as present, so the guard cannot pass by reading nothing.
+const POSITIVE = [
+  "EGFR amplification is detected by FISH",
+  "TERT promoter C228T mutation detected",
+  "Next-generation  sequencing panel:  BRAF V600E mutation  detected.",
+  "CDKN2A/B homozygous deletion",
+  "MLH1 and PMS2: loss of nuclear expression; MSH2 and MSH6: retained",
+  "Necrosis is present.",
+  "Specimen: thalamus, stereotactic biopsy",
+].join("\n");
+const RETAINED = "MLH1, MSH2, MSH6 and PMS2: retained (intact nuclear expression)";
+
 const out = {
   lint: ev.rows.flatMap((r) => E.lintCond(r.applies).map((p) => `${r.id}: ${p}`)),
   fields: Object.keys(E.FIELDS),
@@ -53,5 +78,8 @@ const out = {
   form_idh_intact: full("", { idh: "mutant", codel_1p19q: "no" }),
   form_midline: full("", { idh: "wildtype", h3k27m: "yes", location: "midline" }),
   form_empty: full(""),
+  negated: full(NEGATED),
+  positive: full(POSITIVE),
+  retained: full(RETAINED),
 };
 process.stdout.write(JSON.stringify(out));

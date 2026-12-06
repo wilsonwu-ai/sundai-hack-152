@@ -27,6 +27,7 @@ export const CATALOG = [
     looks: "Strong p53 staining suggests a TP53 change, common in IDH-mutant astrocytoma.",
     read: (p, x, line) => (/negative/i.test(line) ? "Negative: no strong staining. This does not rule out a TP53 change." : /positive|overexpress/i.test(line) ? "Positive." : "") },
   { key: "braf_ihc", group: "Stain", name: "BRAF V600E stain", field: "braf_v600e", spot: /BRAF\s*(?:p\.)?\s*V600E/i, target: true,
+    fromDna: { group: "DNA", name: "BRAF V600E (DNA test)", looks: "One change that a drug can target, read from the tumor's DNA." },
     looks: "One change that a drug can target. A stain sees only V600E; other BRAF changes need DNA testing.",
     read: (p) => (p.braf_v600e === "no" ? "Negative: this target is absent." : p.braf_v600e === "yes" ? "Positive: a change that a drug can target." : ""),
     rows: ["gen-braf-roar"] },
@@ -80,6 +81,7 @@ export const CATALOG = [
 
 // Lines of the report that describe each catalogued test, with the reading. `found` is extractProfile().found.
 export function testsOnFile(text, found, profile) {
+  text = String(text || "").replace(/\r/g, "").replace(/[^\S\n]+/g, " ");
   const lines = text.split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
   const x = Object.fromEntries(Object.entries(found).map(([k, v]) => [k, v.value]));
   const cut = text.match(/cut ?off\s*>?\s*(\d{1,2})\s*%[^\n]*methylat/i);
@@ -97,7 +99,8 @@ export function testsOnFile(text, found, profile) {
     if (t.key === "idh_seq" && !/sequenc|wild[- ]?type|mutation is observed/i.test(line)) continue;
     const reading = t.read(profile, x, line);
     if (!reading && !t.silent) continue;
-    out.push({ key: t.key, group: t.group, name: t.name, looks: t.looks, line, reading, rows: t.rows || [], target: !!t.target });
+    const dna = t.fromDna && f && !/stain/i.test(f.how) ? t.fromDna : {};
+    out.push({ key: t.key, group: t.group, name: t.name, looks: t.looks, ...dna, line, reading, rows: t.rows || [], target: !!t.target });
   }
   return out;
 }
