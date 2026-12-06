@@ -30,7 +30,7 @@ def test_graphics_are_self_contained_and_accessible():
     for p in sorted(IMG.glob("*.svg")):
         s = p.read_text(encoding="utf-8")
         low = s.lower()
-        for bad in ("<script", "<image", "<foreignobject", "@import", 'href="http', "—"):
+        for bad in ("<script", "<image", "<foreignobject", "@import", 'href="http', "\u2014"):
             assert bad not in low, (p.name, bad)
         assert re.search(r"url\((?!#)", low) is None, p.name  # only in-file references such as url(#clip)
         assert 'role="img"' in s and s.index("<title") < s.index("<style"), p.name

@@ -60,7 +60,7 @@ def test_filters_and_ordering(tmp_path):
     assert "NCT00000003" not in text  # recurrent only
     assert "NCT00000004" not in text  # IDH-mutant only
     assert "Completion of chemoradiation" in text  # the deciding line is quoted
-    assert "—" not in text
+    assert "\u2014" not in text
 
 
 def test_key_lines_keep_only_deciding_lines():

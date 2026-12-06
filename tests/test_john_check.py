@@ -125,6 +125,6 @@ def test_end_to_end(tmp_path):
     assert len(events) == 1 and events[0]["meaning"].startswith("TNXA/TNXB fusion")
     assert res["meta"]["clinvar_date"] == "2026-11-29"
     report = (out / "report.md").read_text()
-    assert "Private." in report and "—" not in report
+    assert "Private." in report and "\u2014" not in report
     with pytest.raises(SystemExit):
         jc.main(args + ["--out", str(out)])
