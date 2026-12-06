@@ -8,6 +8,7 @@ import { askContext, specificAsk, sheetItems, groupTitle, GROUPS } from "./asks.
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+const MRI_API = window.MRI_API_URL || "/api/mri";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -50,7 +51,7 @@ const DOCTOR = {
   "gen-braf-roar": { says: "In the trial this was used when the tumor came back.", answer: "Ask when it would be used here, and whether the change was confirmed by DNA testing." },
 };
 
-const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null, transactions: [] };
+const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null, transactions: [], reportFiles: [] };
 
 // ---------- data ----------
 function logTransaction(method, url, status, detail = "") {
@@ -159,23 +160,151 @@ async function imageText(file) {
   c.getContext("2d").drawImage(bmp, 0, 0);
   return ocrCanvas(c);
 }
+function fileSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+function fileType(file) {
+  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) return "PDF";
+  if (file.type.startsWith("image/")) return "image";
+  if (file.type === "text/plain" || /\.txt$/i.test(file.name)) return "text";
+  return file.type || "file";
+}
+function reportFileHTML(file, index) {
+  const status = file.status === "error" ? `<span class="file-error">${esc(file.error)}</span>` :
+    file.status === "reading" ? `<span class="file-status">Reading…</span>` :
+    file.status === "done" ? `<span class="file-status">Read${file.characters ? ` · ${file.characters.toLocaleString()} characters` : ""}</span>` : "";
+  return `<li class="uploaded-file">
+    <div class="uploaded-file-main">
+      <a href="${esc(file.url)}" target="_blank" rel="noopener" title="Open ${esc(file.name)}">${esc(file.name)}</a>
+      <span class="file-meta">${esc(fileType(file.file))} · ${fileSize(file.file.size)}${status ? ` · ${status}` : ""}</span>
+    </div>
+    <button type="button" class="btn small ghost" data-preview-report="${index}"${file.status === "error" ? " disabled" : ""}>Preview here</button>
+  </li>`;
+}
+function uploadedReportsMarkup(prefix) {
+  return `<h3 id="${prefix}-h">Uploaded reports</h3>
+    <p class="mini muted">These files stay in this browser. Open a file in a new tab or preview it below.</p>
+    <ul class="uploaded-file-list">${state.reportFiles.map(reportFileHTML).join("")}</ul>
+    <div id="${prefix}-preview" class="report-preview" hidden></div>`;
+}
+function bindReportPreviews(container, previewId) {
+  if (!container) return;
+  $$(".uploaded-file [data-preview-report]", container).forEach((button) => {
+    button.addEventListener("click", () => previewReport(Number(button.dataset.previewReport), previewId));
+  });
+}
+function renderUploadedReports() {
+  const box = $("#uploaded-reports");
+  if (!box) return;
+  if (!state.reportFiles.length) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = uploadedReportsMarkup("uploaded-reports");
+  bindReportPreviews(box, "uploaded-reports-preview");
+}
+async function previewReport(index, previewId = "uploaded-reports-preview") {
+  const file = state.reportFiles[index];
+  const box = document.getElementById(previewId);
+  if (!file || !box) return;
+  const kind = fileType(file.file);
+  let content;
+  if (kind === "PDF") {
+    content = `<iframe src="${esc(file.url)}" title="Preview of ${esc(file.name)}"></iframe>`;
+  } else if (kind === "image") {
+    content = `<img src="${esc(file.url)}" alt="Preview of ${esc(file.name)}">`;
+  } else if (kind === "text") {
+    content = `<pre>${esc(await file.file.text())}</pre>`;
+  } else {
+    content = `<p class="muted">This file type cannot be previewed in the page. Use the file link above.</p>`;
+  }
+  box.hidden = false;
+  box.innerHTML = `<div class="report-preview-head"><strong>${esc(file.name)}</strong><button type="button" class="btn small ghost" data-close-preview>Close preview</button></div>${content}`;
+  box.querySelector("[data-close-preview]").addEventListener("click", () => {
+    box.hidden = true;
+    box.innerHTML = "";
+  });
+  box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
 async function readFiles(files) {
   const msg = $("#read-status");
   let text = "";
+  state.reportFiles = files.map((file) => ({ file, name: file.name, url: URL.createObjectURL(file), status: "queued" }));
+  renderUploadedReports();
   try {
-    for (const f of files) {
+    for (const report of state.reportFiles) {
+      const f = report.file;
+      report.status = "reading";
+      renderUploadedReports();
       msg.textContent = `Reading ${f.name}`;
       const progress = (m) => (msg.textContent = m);
-      if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) text += await pdfText(f, progress);
-      else if (f.type.startsWith("image/")) text += await imageText(f);
-      else text += await f.text();
-      text += "\n\n";
+      try {
+        let part;
+        if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) part = await pdfText(f, progress);
+        else if (f.type.startsWith("image/")) part = await imageText(f);
+        else part = await f.text();
+        report.status = "done";
+        report.characters = part.length;
+        text += `${part}\n\n`;
+      } catch (error) {
+        report.status = "error";
+        report.error = error.message || "Could not read this file";
+        console.error(`Could not read ${f.name}`, error);
+      }
+      renderUploadedReports();
     }
-    msg.textContent = `Read ${files.length} file${files.length === 1 ? "" : "s"} in this browser. Nothing was uploaded.`;
+    if (!text.trim()) throw new Error("No report text could be read from the selected files");
+
+    const failed = state.reportFiles.filter((file) => file.status === "error").length;
+    msg.textContent = `Read ${files.length - failed} of ${files.length} file${files.length === 1 ? "" : "s"} in this browser. Nothing was uploaded${failed ? `; ${failed} could not be read` : ""}.`;
     run(text, {}, "reports");
     document.getElementById("results").scrollIntoView({ behavior: "smooth" });
   } catch (e) {
     msg.textContent = `Could not read the files: ${e.message}. Try pasting the text instead.`;
+  }
+}
+
+// MRI studies are sent to the optional Python service as a background job.
+async function submitScanJob(files) {
+  const status = $("#scan-status");
+  const report = $("#scan-report");
+  const link = $("#scan-report-link");
+  report.hidden = true;
+  status.textContent = `Uploading ${files.length} file${files.length === 1 ? "" : "s"}…`;
+  const body = new FormData();
+  files.forEach((file) => body.append("files", file, file.name));
+  try {
+    const response = await fetch(`${MRI_API}/jobs`, { method: "POST", body });
+    if (!response.ok) throw new Error(`upload failed (${response.status})`);
+    const job = await response.json();
+    const statusUrl = `${MRI_API}/jobs/${job.job_id}`;
+    const reportUrl = `${MRI_API}/jobs/${job.job_id}/report`;
+    status.textContent = "Upload complete. MRI processing is running in the background…";
+    logTransaction("POST", `${MRI_API}/jobs`, response.status);
+    for (;;) {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      const currentResponse = await fetch(statusUrl);
+      if (!currentResponse.ok) throw new Error(`status check failed (${currentResponse.status})`);
+      const current = await currentResponse.json();
+      if (current.status === "complete") {
+        link.href = reportUrl;
+        report.hidden = false;
+        status.textContent = "MRI summary is ready.";
+        logTransaction("GET", statusUrl, currentResponse.status);
+        return;
+      }
+      if (current.status === "failed") throw new Error(current.error || "MRI processing failed");
+      status.textContent = current.status === "queued"
+        ? "Your MRI job is queued…"
+        : "MRI processing is running in the background…";
+    }
+  } catch (error) {
+    status.textContent = `Could not process the scans: ${error.message}`;
+    logTransaction("MRI", "ERROR", error.message);
   }
 }
 
@@ -336,6 +465,7 @@ function render() {
   const qs = sheetList(res, missing);
   const dec = enoughToDecide(res, missing);
   const markers = PROFILE_ORDER.filter((f) => res.profile[f] !== undefined && res.profile[f] !== "unknown").length;
+  const uploaded = state.reportFiles.length ? `<section class="uploaded-reports results-files" id="results-uploaded-reports" aria-labelledby="results-uploaded-reports-h">${uploadedReportsMarkup("results-uploaded-reports")}</section>` : "";
 
   const head = `<header class="res-head">
     <p class="kicker">${state.source === "case3" ? (isCase ? "Results for Case 3" : "Results for Case 3, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
@@ -382,7 +512,8 @@ function render() {
   const board = `<section class="board" aria-labelledby="board-h"><h3 id="board-h">The AI tumor board at a glance</h3><p class="mini muted">${isCase ? "Case 3 notes were written by research agents from the checked rows, then checked against the sources by two review agents and edited for accuracy and privacy." : "For your reports, each note is assembled in code from the same evidence table."}</p>
     <div class="tbl-wrap"><table class="glance"><thead><tr><th scope="col">Seat</th><th scope="col">Bottom line</th><th scope="col">Where it disagrees</th></tr></thead><tbody>${glance.map(([k, name, kind, n]) => `<tr><th scope="row">${esc(name)}<span class="muted block">${esc(kind)}</span></th><td data-l="Bottom line">${esc(n.headline)}</td><td data-l="Where it disagrees">${esc(n.dissent || "")}</td></tr>`).join("")}</tbody></table></div></section>`;
 
-  $("#results").innerHTML = head + s1 + s2 + s3 + s4 + s5 + s6 + s7 + board;
+  $("#results").innerHTML = head + uploaded + s1 + s2 + s3 + s4 + s5 + s6 + s7 + board;
+  bindReportPreviews($("#results-uploaded-reports"), "results-uploaded-reports-preview");
   $("#print-sheet").addEventListener("click", () => { document.body.classList.add("print-sheet"); window.print(); });
   renderEvidence();
 }
@@ -562,6 +693,7 @@ function wire() {
     setTimeout(() => el.classList.remove("flash"), 1800);
   });
   $("#files").addEventListener("change", (e) => e.target.files.length && readFiles([...e.target.files]));
+  $("#scan-files").addEventListener("change", (e) => e.target.files.length && submitScanJob([...e.target.files]));
   $("#sample").addEventListener("click", () => { $("#paste").value = SAMPLE; });
   $("#run-paste").addEventListener("click", () => { run($("#paste").value, {}, "reports"); $("#results").scrollIntoView({ behavior: "smooth" }); });
   $("#run-form").addEventListener("click", () => {

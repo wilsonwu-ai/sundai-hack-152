@@ -144,6 +144,7 @@
   <div class="tabs" role="tablist" aria-label="Choose an input">
     <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Case 3</button>
     <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">Read my reports</button>
+    <button role="tab" id="tab-scans" aria-controls="panel-scans" aria-selected="false" tabindex="-1">Scans</button>
     <button role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="false" tabindex="-1">Paste text</button>
     <button role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1">Fill a form</button>
   </div>
@@ -155,6 +156,14 @@
     <p>Pick report PDFs or photos. They are read here, in this browser tab. Scanned pages are read with OCR, which takes longer.</p>
     <p><label class="file"><span class="btn">Choose files</span><input type="file" id="files" accept="application/pdf,image/*,.txt" multiple></label></p>
     <p id="read-status" class="mini" role="status" aria-live="polite"></p>
+    <section id="uploaded-reports" class="uploaded-reports" aria-labelledby="uploaded-reports-h" hidden></section>
+  </div>
+  <div class="panel" id="panel-scans" role="tabpanel" aria-labelledby="tab-scans" hidden>
+    <p>Select a DICOM study folder, NIfTI file, or radiology report. The files are sent to the configured MRI review service and processed in the background.</p>
+    <p class="mini muted">The service returns metadata and report-based review notes. It does not diagnose from image pixels. Do not upload scans unless your care team has approved the workflow.</p>
+    <p><label class="file"><span class="btn">Choose scans</span><input type="file" id="scan-files" accept=".dcm,.nii,.nii.gz,application/dicom,application/gzip,application/pdf,text/plain" multiple webkitdirectory directory></label></p>
+    <p id="scan-status" class="mini" role="status" aria-live="polite"></p>
+    <p id="scan-report" class="scan-report" hidden><a class="btn" id="scan-report-link" target="_blank" rel="noopener">Open MRI summary report</a></p>
   </div>
   <div class="panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
     <label for="paste">Paste the text of one or more reports</label>
