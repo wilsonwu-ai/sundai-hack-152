@@ -1,0 +1,14 @@
+# Patient data and anything derived from it never enter the repo (event data-use terms).
+data/*
+!data/README.md
+out/*
+!out/.gitkeep
+# Private planning notes.
+notes/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.DS_Store

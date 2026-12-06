@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixcheck"
+version = "0.1.0"
+description = "Single-sample bulk-RNA deconvolution against the same tumor's own single-cell reference, with two direct checks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy", "scipy", "pandas", "h5py", "openpyxl", "matplotlib"]
+
+[project.scripts]
+mixcheck = "mixcheck.cli:main"
+
+[tool.setuptools]
+packages = ["mixcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
