@@ -1,0 +1,13 @@
+{
+  "note": "Generic clinical questions behind the Second Look MD branches. No patient data. Run: python3 scripts/consensus_cli.py batch scripts/consensus_questions.json --out docs/md/data/consensus.json",
+  "items": [
+    {"id": "pseudoprogression", "question": "How do doctors tell pseudoprogression from true progression after chemoradiation for glioblastoma?", "query": "distinguishing pseudoprogression from true progression after chemoradiation glioblastoma", "when": {"setting": ["chemoradiation", "maintenance"]}},
+    {"id": "ttfields", "question": "Do tumor treating fields improve survival in newly diagnosed glioblastoma?", "query": "tumor treating fields newly diagnosed glioblastoma overall survival", "when": {"setting": ["chemoradiation", "maintenance"]}},
+    {"id": "proton", "question": "Does proton radiation cause fewer side effects than photon radiation for glioblastoma?", "query": "proton versus photon radiotherapy glioblastoma toxicity cognition", "when": {"setting": ["chemoradiation"]}},
+    {"id": "recurrent", "question": "Which treatments help at glioblastoma recurrence: lomustine, bevacizumab, repeat surgery or re-irradiation?", "query": "recurrent glioblastoma treatment lomustine bevacizumab re-resection re-irradiation survival", "when": {"setting": ["recurrent"]}},
+    {"id": "mgmt-unmethylated", "question": "How much does temozolomide help when the MGMT promoter is unmethylated?", "query": "temozolomide benefit MGMT unmethylated glioblastoma survival", "when": {"mgmt": ["unmethylated"]}},
+    {"id": "mgmt-methylated", "question": "How does MGMT promoter methylation change survival with temozolomide?", "query": "MGMT promoter methylation temozolomide survival glioblastoma", "when": {"mgmt": ["methylated"]}},
+    {"id": "hypermutation", "question": "Do immune checkpoint inhibitors work in hypermutated glioblastoma?", "query": "immune checkpoint inhibitors hypermutated mismatch repair deficient glioblastoma response", "when": {"tmb_high": ["yes"]}},
+    {"id": "braf", "question": "Do BRAF and MEK inhibitors work in BRAF V600E glioma?", "query": "dabrafenib trametinib BRAF V600E high grade glioma response", "when": {"braf_v600e": ["yes"]}}
+  ]
+}
