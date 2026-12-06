@@ -533,6 +533,40 @@
    }
   },
   {
+   "id": "trt-stupp-2005-schedule",
+   "topic": "standard-care",
+   "title": "The standard course, step by step",
+   "claim": "In the trial that set the standard, radiation was given in daily 2 Gy doses, 5 days a week for 6 weeks (60 Gy in total), with temozolomide every day of radiation, followed by six cycles of temozolomide, each given for 5 days in a 28-day cycle.",
+   "grade": "rct-positive",
+   "applies": {
+    "f": "setting",
+    "in": [
+     "pre-rt",
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "ask": "What total radiation dose and how many sessions are planned, on what date is the last one, and when does the first maintenance cycle start, at what dose?",
+   "time_sensitive": null,
+   "source": {
+    "cite": "Stupp R et al. N Engl J Med 2005;352(10):987-96",
+    "pmid": "15758009",
+    "doi": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15758009/",
+    "type": "pubmed",
+    "title": "Radiotherapy plus concomitant and adjuvant temozolomide for glioblastoma"
+   },
+   "quote": "fractionated focal irradiation in daily fractions of 2 Gy given 5 days per week for 6 weeks, for a total of 60 Gy",
+   "realism": "standard",
+   "seat": "treatment",
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 15758009 (Stupp 2005, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
    "id": "trt-stupp-2009-mgmt",
    "topic": "standard-care",
    "title": "MGMT methylation predicts benefit from temozolomide",

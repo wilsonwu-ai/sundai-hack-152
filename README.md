@@ -183,6 +183,7 @@ Glioblastoma is the most common malignant primary brain tumor in adults, and mos
 - **Every recommendation carries a realism tag:** standard care, worth asking, ask about cost, trial only, tested and did not help, or unproven.
 - **The results read in order**, each step feeding the next: pathology (what was tested, what each test looks for, what it means), what was never tested, a drug target or a case for immunotherapy, treatment and timing, living well and fringe ideas, trials and access, then a plan for the visit with a printable question sheet.
 - **Background for awareness**: what people notice first, why the tumor causes it (a brain diagram with five numbered effects) and how common it is, from 26 facts each matched word for word against its source (`docs/second-look/data/facts.json`). A test fails if the section shows a number that no checked quote backs.
+- **Questions written from the reports**: the questions to bring quote the case's own values, tests and dates (`docs/second-look/asks.js`): the MGMT percentage and cut-off, which tests were run and which were not, when chemoradiation ends, what to settle before maintenance starts. A test fails if a question shows a number that neither the reports nor a cited, quote-checked row backs; with no timeline, a question falls back to general wording.
 
 ### Result
 
