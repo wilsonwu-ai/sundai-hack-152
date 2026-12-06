@@ -386,7 +386,7 @@ function requestedFocus(text, selected) {
   return found.size ? [...found] : ["summary"];
 }
 function orchestratorReply(text, selected) {
-  if (!state.result) return "The Case 3 results are still loading. Please try again in a moment.";
+  if (!state.result) return ["The Case 3 results are still loading.", "Your request stayed in this browser; send it again when the results section finishes loading."];
   const focus = requestedFocus(text, selected);
   const res = state.result;
   const missing = notDone(res).filter((m) => m.weight > 0);
@@ -550,7 +550,12 @@ function wire() {
     if (!text) return;
     const selected = $$('input[name="focus"]:checked', $("#chat-form")).map((el) => el.value);
     addChatMessage("user", text);
-    addChatMessage("assistant", orchestratorReply(text, selected));
+    try {
+      addChatMessage("assistant", orchestratorReply(text, selected));
+    } catch (error) {
+      console.error("Case 3 orchestrator failed", error);
+      addChatMessage("assistant", `I could not prepare that briefing: ${error.message || "an unexpected local error"}. Your reports remain in this browser; try again or use the results sections below.`);
+    }
     input.value = "";
     input.focus();
   });
