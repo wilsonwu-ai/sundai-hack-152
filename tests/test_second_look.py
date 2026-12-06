@@ -149,7 +149,7 @@ def test_form_profiles_classify(js):
 
 def test_second_look_graphics_are_self_contained_and_accessible():
     files = sorted((SL / "img").glob("*.svg"))
-    assert [p.name for p in files] == ["sl-loop.svg", "sl-pic-1-pile.svg", "sl-pic-2-blanks.svg", "sl-pic-3-checked.svg", "sl-pic-4-questions.svg", "sl-pipeline.svg"]
+    assert [p.name for p in files] == ["sl-brain-why.svg", "sl-loop.svg", "sl-pic-1-pile.svg", "sl-pic-2-blanks.svg", "sl-pic-3-checked.svg", "sl-pic-4-questions.svg", "sl-pipeline.svg"]
     for p in files:
         s = p.read_text(encoding="utf-8")
         low = s.lower()
@@ -278,3 +278,41 @@ def test_braf_from_dna_is_not_called_a_stain(js):
     names = {t["key"]: t["name"] for t in js["positive"]["onFile"]}
     assert names.get("braf_ihc") == "BRAF V600E (DNA test)"
     assert {t["key"]: t["name"] for t in js["case3"]["onFile"]}["braf_ihc"] == "BRAF V600E stain"
+
+
+# ---------- the tumor section: every number shown is a checked fact ----------
+
+FACTS = json.loads((SL / "data" / "facts.json").read_text(encoding="utf-8"))
+
+
+def _tumor_section():
+    html = (SL / "index.html").read_text(encoding="utf-8")
+    return html[html.index('<section id="tumor"'):html.index("</section>", html.index('<section id="tumor"'))]
+
+
+def test_every_fact_quote_was_checked():
+    for r in FACTS["rows"]:
+        assert r["check"]["quote"] is True, r["id"]
+        assert r["check"].get("meta") is not False, r["id"]
+        assert 6 <= len(r["quote"].split()) <= 45, r["id"]
+        assert r["source"]["link"].startswith("https://"), r["id"]
+
+
+def test_tumor_section_shows_only_checked_numbers():
+    sec = _tumor_section()
+    for r in FACTS["rows"]:
+        for shown in r["shown"]:
+            assert shown in sec, (r["id"], shown)
+        assert r["source"]["link"] in sec, r["id"]
+    text = re.sub(r"<[^>]+>", " ", re.sub(r'(?:href|src|style|title)="[^"]*"', "", sec)).replace("Case 3", "Case")
+    allowed = {x for r in FACTS["rows"] for v in r["shown"] for x in re.findall(r"\d[\d,.]*", v)}
+    allowed |= {"2005", "2009", "2016", "2017", "2019", "2021", "2022", "2024", "2026", "100,000", "100", "0", "14", "15", "39", "40", "74", "1", "8", "11"}
+    stray = sorted({n.rstrip(".,") for n in re.findall(r"\d[\d,.]*", text)} - allowed)
+    assert stray == [], stray  # a number on the page that no checked quote backs
+
+
+def test_trial_enrollment_line_points_at_its_checked_row():
+    sec = _tumor_section()
+    assert 'href="#row-acc-trial-enrollment"' in sec
+    row = {r["id"]: r for r in EV["rows"]}["acc-trial-enrollment"]
+    assert "8% to 11%" in row["claim"] and "8% to 11%" in sec

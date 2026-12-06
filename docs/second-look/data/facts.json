@@ -1,0 +1,517 @@
+{
+ "about": "Background numbers for the section on what glioblastoma does and how common it is. Every quote is checked word for word against its source with the same normalize rule as evidence.json: PubMed abstracts by scripts/second_look_evidence.py; PMC and NCBI Bookshelf pages, which answer scripted fetches with a reCAPTCHA, in a browser.",
+ "rows": [
+  {
+   "id": "fact-share-malignant",
+   "shown": [
+    "51.5%"
+   ],
+   "statement": "Glioblastoma is the most common malignant brain and central nervous system tumor in the US: 51.5% of malignant ones, 2017 to 2021.",
+   "quote": "The most commonly occurring malignant brain and other CNS histopathology was glioblastoma (13.9% of all tumors and 51.5% of all malignant tumors)",
+   "source": {
+    "pmid": "39371035",
+    "cite": "Price 2024, Neuro Oncol",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 39371035 (Price 2024, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-us-cases",
+   "shown": [
+    "13,073"
+   ],
+   "statement": "About 13,000 people in the US are diagnosed with glioblastoma each year (13,073 a year on average, 2017 to 2021).",
+   "quote": "Glioblastoma 65,365 13,073 13.9% 3.27 (3.25-3.30)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "where": "table of incidence by sex: glioblastoma row, all persons (five-year total, annual average, share of all tumors, rate)",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-us-rate",
+   "shown": [
+    "3.27"
+   ],
+   "statement": "The yearly rate is 3.27 per 100,000 people, age-adjusted.",
+   "quote": "glioblastoma (3.27 per 100,000), and nerve sheath tumors (2.02 per 100,000)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-median-age",
+   "shown": [
+    "66"
+   ],
+   "statement": "The median age at diagnosis is 66.",
+   "quote": "The most diagnosed histopathologies in older ages were glioblastoma, meningiomas, and lymphoma (median age of 66, 68, and 69 years, respectively)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-peak-age",
+   "shown": [
+    "70 to 74"
+   ],
+   "statement": "The rate is highest at ages 70 to 74.",
+   "quote": "Glioblastoma and diffuse and anaplastic astrocytoma incidence were highest among persons ages 70-74 years",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-by-sex",
+   "shown": [
+    "4.07",
+    "2.58"
+   ],
+   "statement": "It is more common in men (4.07 per 100,000) than in women (2.58).",
+   "quote": "Incidence of glioblastoma was higher in males (4.07 per 100,000) than in females (2.58 per 100,000)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-by-age",
+   "shown": [
+    "0.13",
+    "0.57",
+    "7.07"
+   ],
+   "statement": "Yearly rate per 100,000 by age group: 0.13 in children (0 to 14), 0.57 at 15 to 39, 7.07 at 40 and older.",
+   "quote": "Glioblastoma 391 78 0.13 (0.12-0.14) 3,028 606 0.57 (0.55-0.59) 61,946 12,389 7.07 (7.02-7.13)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "where": "table of incidence by NCI age group: children 0-14, AYA 15-39, older adults 40+",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-five-year",
+   "shown": [
+    "7.1%"
+   ],
+   "statement": "7.1% of people with glioblastoma are alive five years after diagnosis.",
+   "quote": "five-year survival rates were 99.2% for nerve sheath tumors and 7.1% for glioblastoma",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-median-registry",
+   "shown": [
+    "9 months"
+   ],
+   "statement": "Across all US registry patients, median survival is 9 months.",
+   "quote": "Median survival was lowest for glioblastoma (9 months)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+    "cite": "Price 2024, Neuro Oncol",
+    "checked_in": "browser",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-stupp-median",
+   "shown": [
+    "14.6",
+    "12.1"
+   ],
+   "statement": "In the trial that set today's standard treatment, median survival was 14.6 months with radiation plus temozolomide, 12.1 with radiation alone.",
+   "quote": "the median survival was 14.6 months with radiotherapy plus temozolomide and 12.1 months with radiotherapy alone",
+   "source": {
+    "pmid": "15758009",
+    "cite": "Stupp 2005, N Engl J Med",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/15758009/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 15758009 (Stupp 2005, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-stupp-two-year",
+   "shown": [
+    "26.5%",
+    "10.4%"
+   ],
+   "statement": "In that trial, 26.5% were alive at two years with radiation plus temozolomide, 10.4% with radiation alone.",
+   "quote": "The two-year survival rate was 26.5 percent with radiotherapy plus temozolomide and 10.4 percent with radiotherapy alone",
+   "source": {
+    "pmid": "15758009",
+    "cite": "Stupp 2005, N Engl J Med",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/15758009/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 15758009 (Stupp 2005, N Engl J Med)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-first-symptoms",
+   "shown": [
+    "526",
+    "29%",
+    "26%",
+    "25%",
+    "24%",
+    "22%",
+    "20%",
+    "16%",
+    "11%",
+    "10%"
+   ],
+   "statement": "The first symptoms in 526 people with IDH-wildtype glioblastoma.",
+   "quote": "Of 526 patients analyzed, initial presentations included seizure (29%), aphasia (26%), confusion (25%), headache (24%), focal weakness (22%), memory problems (20%), ataxia (16%), visual field deficits (11%), personality change (10%)",
+   "source": {
+    "pmid": "42083734",
+    "cite": "Zhou 2026, Ann Clin Transl Neurol",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/42083734/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 42083734 (Zhou 2026, Ann Clin Transl Neurol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-pressure",
+   "shown": [],
+   "statement": "Raised pressure inside the skull from the tumor and its swelling causes headache, nausea, vomiting, sleepiness and vision changes; steroids are the first treatment.",
+   "quote": "Raised intracranial pressure, as a result of tumor growth and cerebral edema, can cause headache, nausea, vomiting, somnolence, and visual disturbances. Corticosteroids are the treatment of choice.",
+   "source": {
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK469987/",
+    "cite": "Fernandes 2017, Glioblastoma (Codon Publications)",
+    "checked_in": "browser",
+    "link": "https://www.ncbi.nlm.nih.gov/books/NBK469987/"
+   },
+   "check": {
+    "quote": true,
+    "meta": null,
+    "how": "page text matched in Chrome with the checker's normalize rule; PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-edema",
+   "shown": [],
+   "statement": "Brain tumors release VEGF, which makes their blood vessels leaky; fluid seeps into the brain and causes swelling.",
+   "quote": "Most brain tumors oversecrete vascular endothelial growth factor (VEGF), which leads to an abnormally permeable tumor vasculature. This hyperpermeability allows fluid to leak from the intravascular space into the brain parenchyma, which causes vasogenic cerebral edema and increased interstitial fluid pressure",
+   "source": {
+    "pmid": "19333229",
+    "cite": "Gerstner 2009, Nat Rev Clin Oncol",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/19333229/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 19333229 (Gerstner 2009, Nat Rev Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-steroid-cost",
+   "shown": [],
+   "statement": "Swelling, and the steroids needed to control it, cause significant harm.",
+   "quote": "edema and the corticosteroids needed to control cerebral edema cause significant morbidity and mortality",
+   "source": {
+    "pmid": "19333229",
+    "cite": "Gerstner 2009, Nat Rev Clin Oncol",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/19333229/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 19333229 (Gerstner 2009, Nat Rev Clin Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-seizures-before",
+   "shown": [
+    "33%"
+   ],
+   "statement": "A third of patients in one study had a seizure before treatment.",
+   "quote": "Pretreatment seizures occurred in 33% of cases (n = 224)",
+   "source": {
+    "pmid": "30888031",
+    "cite": "Henker 2019, Neurosurgery",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/30888031/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30888031 (Henker 2019, Neurosurgery)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-seizures-range",
+   "shown": [
+    "25 to 60%"
+   ],
+   "statement": "Up to 25 to 60% of people with glioblastoma have seizures.",
+   "quote": "Up to 25 to 60% of patients with GBM have seizures",
+   "source": {
+    "pmid": "34794192",
+    "cite": "Pesce 2022, J Neurol Surg A Cent Eur Neurosurg",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34794192/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34794192 (Pesce 2022, J Neurol Surg A Cent Eur Neurosurg)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-seizures-parietal",
+   "shown": [],
+   "statement": "In one study, seizures were linked with tumors in the parietal lobe.",
+   "quote": "A statistically significant association between the location of the lesions in the parietal lobe and seizures was observed",
+   "source": {
+    "pmid": "34794192",
+    "cite": "Pesce 2022, J Neurol Surg A Cent Eur Neurosurg",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34794192/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34794192 (Pesce 2022, J Neurol Surg A Cent Eur Neurosurg)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-parietal-cohort",
+   "shown": [
+    "38"
+   ],
+   "statement": "A study tested 38 people with a glioma in the parietal lobe.",
+   "quote": "the authors recruited 38 patients with glioma confined in the parietal lobe",
+   "source": {
+    "pmid": "29726775",
+    "cite": "Liouta 2019, J Neurosurg",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/29726775/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29726775 (Liouta 2019, J Neurosurg)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-parietal-deficits",
+   "shown": [
+    "80%",
+    "50%"
+   ],
+   "statement": "80% had parietal association problems, more than had basic sensory or movement problems (50%).",
+   "quote": "Parietal association deficits were elicited in 80% of patients, thus being more common than primary deficits (50%)",
+   "source": {
+    "pmid": "29726775",
+    "cite": "Liouta 2019, J Neurosurg",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/29726775/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29726775 (Liouta 2019, J Neurosurg)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-parietal-apraxia",
+   "shown": [
+    "47.4%",
+    "34.2%"
+   ],
+   "statement": "The most common was apraxia (47.4%), then word-finding problems and parts of Gerstmann's syndrome (34.2% each).",
+   "quote": "Apraxia was the most common PAD (47.4%), followed by anomic aphasia and subcomponents of Gerstmann's syndrome (34.2% each)",
+   "source": {
+    "pmid": "29726775",
+    "cite": "Liouta 2019, J Neurosurg",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/29726775/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 29726775 (Liouta 2019, J Neurosurg)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-recurrence-cohort",
+   "shown": [
+    "68"
+   ],
+   "statement": "A study measured where glioblastoma came back in 68 patients.",
+   "quote": "68 recurrent patients with GBM were included in our study",
+   "source": {
+    "pmid": "34154559",
+    "cite": "Tu 2021, BMC Cancer",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34154559/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34154559 (Tu 2021, BMC Cancer)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-recurrence-2cm",
+   "shown": [
+    "2 cm",
+    "94.8%"
+   ],
+   "statement": "Every regrowth at the original site was within 2 cm of the first tumor's edge, and 94.8% within 1 cm.",
+   "quote": "All local recurrences occurred within 2 cm and 94.8% (55/58) occurred within 1 cm of the original GTV based on T1 enhanced imaging",
+   "source": {
+    "pmid": "34154559",
+    "cite": "Tu 2021, BMC Cancer",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34154559/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34154559 (Tu 2021, BMC Cancer)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-drugs-invasive",
+   "shown": [],
+   "statement": "Drugs often cannot reach working levels in the tumor cells that have spread beyond the main mass.",
+   "quote": "the inability of the drugs to achieve effective concentrations in the invasive regions beyond the bulk tumor",
+   "source": {
+    "pmid": "26359209",
+    "cite": "Oberoi 2016, Neuro Oncol",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/26359209/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 26359209 (Oberoi 2016, Neuro Oncol)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-seizure-why-debated",
+   "shown": [],
+   "statement": "Why some of these tumors cause seizures and others never do is still debated.",
+   "quote": "However, why some of these tumors are epileptogenic and others never trigger seizures remains controversial",
+   "source": {
+    "pmid": "30888031",
+    "cite": "Henker 2019, Neurosurgery",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/30888031/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 30888031 (Henker 2019, Neurosurgery)",
+    "on": "2026-12-06"
+   }
+  },
+  {
+   "id": "fact-recurrence-pattern",
+   "shown": [
+    "69.1%",
+    "17.7%",
+    "13.2%"
+   ],
+   "statement": "Regrowth was at the original site in 69.1% of patients, elsewhere in 17.7%, and both in 13.2%.",
+   "quote": "Recurrences were local in 47(69.1%) patients, distant in 12(17.7%) patients, and both in 9(13.2%) patients",
+   "source": {
+    "pmid": "34154559",
+    "cite": "Tu 2021, BMC Cancer",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34154559/"
+   },
+   "check": {
+    "quote": true,
+    "meta": true,
+    "how": "PubMed abstract 34154559 (Tu 2021, BMC Cancer)",
+    "on": "2026-12-06"
+   }
+  }
+ ]
+}
