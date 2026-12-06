@@ -344,6 +344,61 @@ function render() {
   renderEvidence();
 }
 
+// The static site has no model or server. This coordinator keeps chat scoped to checked,
+// local results and turns a request into a small, explainable briefing.
+const FOCUS_LABELS = { summary: "plain summary", tests: "missing tests", treatment: "treatment and timing", questions: "questions to bring", access: "trials and access", supportive: "living well" };
+function requestedFocus(text, selected) {
+  const found = new Set(selected);
+  const t = text.toLowerCase();
+  const hints = {
+    tests: /test|tested|sequenc|marker|biomarker|panel|stain|gene/,
+    treatment: /treatment|radiation|temozolomide|drug|therapy|timing|soon/,
+    questions: /question|ask|appointment|visit|doctor|prepare/,
+    access: /trial|access|second opinion|cost|available|center/,
+    supportive: /living|exercise|sleep|symptom|support|diet|well/,
+    summary: /summar|explain|overall|brief|what does this mean/,
+  };
+  for (const [key, re] of Object.entries(hints)) if (re.test(t)) found.add(key);
+  return found.size ? [...found] : ["summary"];
+}
+function orchestratorReply(text, selected) {
+  if (!state.result) return "The Case 3 results are still loading. Please try again in a moment.";
+  const focus = requestedFocus(text, selected);
+  const res = state.result;
+  const missing = notDone(res).filter((m) => m.weight > 0);
+  const dec = enoughToDecide(res, missing);
+  const qs = questionList(res, missing, 5);
+  const top = topThree(res, missing);
+  const lines = [`I focused this run on ${focus.map((f) => FOCUS_LABELS[f] || f).join(", ")}.`];
+  if (focus.includes("summary")) lines.push(`${res.diagnosis.label}. ${dec.text}`);
+  if (focus.includes("tests")) lines.push(missing.length ? `Not tested yet: ${missing.map((m) => m.name).join("; ")}.` : "The key tests for these questions are on file.");
+  if (focus.includes("treatment")) {
+    const rows = res.rows.filter((r) => r.status === "applies" && ["standard-care", "time-sensitive"].includes(r.topic)).slice(0, 3);
+    lines.push(rows.length ? `Treatment and timing to discuss: ${rows.map((r) => r.title).join("; ")}.` : "The checked evidence does not produce a treatment-timing item for this profile.");
+  }
+  if (focus.includes("questions")) lines.push(qs.length ? `Start with: ${qs.map((q) => q.text).join(" | ")}` : "No additional questions were generated from the checked rows.");
+  if (focus.includes("access")) {
+    const n = seatNote("access", res, testsOnFile(state.text, state.found, res.profile), missing);
+    lines.push(n?.headline ? `${n.headline} Use the linked trial searches below the access section; eligibility must be confirmed by the treating team.` : "Review the trials and access section with the treating team.");
+  }
+  if (focus.includes("supportive")) {
+    const n = seatNote("supportive", res, testsOnFile(state.text, state.found, res.profile), missing);
+    lines.push(n?.headline ? n.headline : "Review the Living well section for evidence-graded supportive options.");
+  }
+  if (top.length && (focus.includes("summary") || focus.includes("questions"))) lines.push(`Highest-priority next step: ${top[0].title}.`);
+  lines.push("This is a research aid, not medical advice. Bring the questions to the treating team; do not change treatment from this chat.");
+  return lines;
+}
+function addChatMessage(who, content) {
+  const log = $("#chat-log");
+  const article = document.createElement("article");
+  article.className = `chat-message ${who}`;
+  const body = Array.isArray(content) ? content.map((x) => `<p>${esc(x)}</p>`).join("") : `<p>${esc(content)}</p>`;
+  article.innerHTML = `<strong>${who === "user" ? "You" : "Orchestrator"}</strong>${body}`;
+  log.appendChild(article);
+  log.scrollTop = log.scrollHeight;
+}
+
 // ---------- evidence table ----------
 function renderEvidence() {
   const res = state.result;
@@ -464,6 +519,20 @@ function wire() {
     $("#results").scrollIntoView({ behavior: "smooth" });
   });
   $("#clear-form").addEventListener("click", () => { state.formFrom = null; fillForm({}); });
+  $("#chat-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = $("#chat-input");
+    const text = input.value.trim();
+    if (!text) return;
+    const selected = $$('input[name="focus"]:checked', $("#chat-form")).map((el) => el.value);
+    addChatMessage("user", text);
+    addChatMessage("assistant", orchestratorReply(text, selected));
+    input.value = "";
+    input.focus();
+  });
+  $("#chat-clear").addEventListener("click", () => {
+    $("#chat-log").innerHTML = `<article class="chat-message assistant"><strong>Orchestrator</strong><p>What would you like to prepare for Case 3's next visit? Choose a focus or ask in your own words.</p></article>`;
+  });
   for (const id of ["#f-grade", "#f-applies", "#f-checked", "#f-search"]) $(id).addEventListener("input", renderEvidence);
   const big = $("#bigger");
   const setBig = (on) => { document.documentElement.classList.toggle("big", on); big.setAttribute("aria-pressed", String(on)); localStorage.setItem("sl-big", on ? "1" : ""); };
