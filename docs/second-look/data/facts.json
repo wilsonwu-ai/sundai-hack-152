@@ -237,10 +237,11 @@
     "20%",
     "16%",
     "11%",
-    "10%"
+    "10%",
+    "7%"
    ],
-   "statement": "The first symptoms in 526 people with IDH-wildtype glioblastoma.",
-   "quote": "Of 526 patients analyzed, initial presentations included seizure (29%), aphasia (26%), confusion (25%), headache (24%), focal weakness (22%), memory problems (20%), ataxia (16%), visual field deficits (11%), personality change (10%)",
+   "statement": "The first symptoms in 526 people with IDH-wildtype glioblastoma, focal sensory abnormalities 7%.",
+   "quote": "Of 526 patients analyzed, initial presentations included seizure (29%), aphasia (26%), confusion (25%), headache (24%), focal weakness (22%), memory problems (20%), ataxia (16%), visual field deficits (11%), personality change (10%), and focal sensory abnormalities (7%)",
    "source": {
     "pmid": "42083734",
     "cite": "Zhou 2026, Ann Clin Transl Neurol",
