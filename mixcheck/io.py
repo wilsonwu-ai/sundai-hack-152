@@ -18,8 +18,46 @@ SYMBOL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.\-_]*$")
 NUMERIC_RE = re.compile(r"^[+-]?\d+(\.\d*)?([eE][+-]?\d+)?$")
 VERSION_RE = re.compile(r"^(ENS[A-Z]*\d+)\.\d+$")
 
-_VALUE_KEYWORDS = ("tpm", "fpkm", "expression", "value", "count")
+_VALUE_KEYWORDS = ("tpm", "transcripts per million", "fpkm", "expression", "value", "count")
 _VALUE_EXCLUDE = ("percentile", "pct", "rank")
+# "log2_tpm", "logTPM", "tpm_log10", "ln_fpkm" (but not "biological"): the method needs linear values
+_LOG_NAME_RE = re.compile(r"(?<![a-z])log|(?<![a-z])ln(?![a-z])")
+_GROUPED_RE = re.compile(r"^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$")
+
+
+def _parse_numbers(col: pd.Series) -> tuple[pd.Series, dict]:
+    """Read numbers the way spreadsheet exports write them.
+
+    Excel's comma and accounting styles pad values with spaces, group thousands with commas
+    (" 12,345 ") and show exactly zero as "-". A plain to_numeric turns all of those into NaN,
+    which silently drops both the most and the least expressed genes.
+    """
+    if pd.api.types.is_numeric_dtype(col):
+        return pd.to_numeric(col, errors="coerce"), {"thousands_separators_removed": 0, "dashes_read_as_zero": 0}
+    out = np.full(len(col), np.nan)
+    grouped = dashes = 0
+    for i, v in enumerate(col.tolist()):
+        if v is None or (isinstance(v, float) and np.isnan(v)):
+            continue
+        t = str(v).strip()
+        if t == "-":
+            out[i] = 0.0
+            dashes += 1
+            continue
+        if _GROUPED_RE.match(t):
+            t = t.replace(",", "")
+            grouped += 1
+        try:
+            out[i] = float(t)
+        except ValueError:
+            pass
+    return pd.Series(out, index=col.index), {"thousands_separators_removed": grouped, "dashes_read_as_zero": dashes}
+
+
+def _looks_log_scaled(vals: pd.Series) -> bool:
+    """Linear TPM, FPKM or counts over a whole transcriptome reach the hundreds or more; log values stay small."""
+    v = vals[np.isfinite(vals)]
+    return len(v) >= 1000 and float(v.max()) <= 25 and float(v.sum()) > 100
 
 
 def strip_version(x: str) -> str:
@@ -95,17 +133,25 @@ def load_bulk(path, gene_col=None, value_col=None, sheet=None):
     else:
         vcol = None
         eligible = [
-            c for c in cols if c != gcol and not any(x in c.lower() for x in _VALUE_EXCLUDE)
+            c for c in cols if c != gcol
+            and not any(x in c.lower() for x in _VALUE_EXCLUDE)
+            and not _LOG_NAME_RE.search(c.lower())
         ]
         for kw in _VALUE_KEYWORDS:
             vcol = next((c for c in eligible if kw in c.lower()), None)
             if vcol is not None:
                 break
         if vcol is None:
-            raise ValueError(f"no value column found (looked for {_VALUE_KEYWORDS}); columns: {cols}")
+            raise ValueError(f"no value column found (looked for {_VALUE_KEYWORDS}; log-scaled columns are "
+                             f"skipped because the method needs linear values); columns: {cols}")
 
     genes = df[gcol].astype("string").str.strip()
-    vals = pd.to_numeric(df[vcol], errors="coerce")
+    vals, number_formats = _parse_numbers(df[vcol])
+    if _looks_log_scaled(vals):
+        raise ValueError(
+            f"values in {vcol!r} look log-scaled (max {float(np.nanmax(vals)):.3g} across "
+            f"{int(np.isfinite(vals).sum())} genes); the method needs linear values such as TPM or counts. "
+            "Pass a linear column with --value-col.")
     ok = genes.notna() & (genes != "") & np.isfinite(vals) & (vals >= 0)
     dropped = int((~ok).sum())
     genes = genes[ok].astype(str)
@@ -125,6 +171,8 @@ def load_bulk(path, gene_col=None, value_col=None, sheet=None):
         "n_genes": int(len(s)),
         "gene_column": gcol,
         "value_column": vcol,
+        **number_formats,
+        "value_sum": float(s.sum()),  # TPM sums to about 1,000,000 over a full transcriptome
     }
     return s, report
 

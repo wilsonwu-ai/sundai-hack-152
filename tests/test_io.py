@@ -127,6 +127,53 @@ def test_bulk_percentile_first_and_error_lists_columns(tmp_path):
         load_bulk(q)
 
 
+def test_bulk_spelled_out_tpm_column(tmp_path):
+    p = tmp_path / "lab_export.csv"
+    pd.DataFrame({"Gene Name": ["TP53", "EGFR", "GFAP"],
+                  "Transcripts per Million": [3.0, 4.0, 5.0]}).to_csv(p, index=False)
+    s, rep = load_bulk(p)
+    assert rep["gene_column"] == "Gene Name" and rep["value_column"] == "Transcripts per Million"
+    assert s["EGFR"] == 4.0
+
+
+def test_bulk_skips_log_scaled_columns(tmp_path):
+    # Vendor export where log2(TPM + 1) sits before the linear TPM column
+    p = tmp_path / "vendor.csv"
+    pd.DataFrame({"gene": ["TP53", "EGFR", "GFAP"], "log2_tpm": [1.58, 2.32, 2.58],
+                  "tpm": [2.0, 4.0, 5.0]}).to_csv(p, index=False)
+    s, rep = load_bulk(p)
+    assert rep["value_column"] == "tpm"
+    assert s["GFAP"] == 5.0
+
+
+def test_bulk_refuses_values_that_look_log_scaled(tmp_path):
+    rng = np.random.default_rng(0)
+    n = 1500
+    p = tmp_path / "logged.csv"
+    pd.DataFrame({"Symbol": [f"G{i}" for i in range(n)],
+                  "Expression": np.round(rng.uniform(0, 14, n), 2)}).to_csv(p, index=False)
+    with pytest.raises(ValueError, match="log-scaled"):
+        load_bulk(p)
+    with pytest.raises(ValueError, match="log-scaled"):
+        load_bulk(p, value_col="Expression")
+
+
+def test_bulk_reads_spreadsheet_number_formats(tmp_path):
+    # Spreadsheet comma style: padded values, thousands separators, "-" for exactly zero
+    p = tmp_path / "lab.csv"
+    p.write_text('Gene Name,Transcripts per Million\n'
+                 'ACTB," 12,345 "\n'
+                 'GFAP," 1,234.5 "\n'
+                 'EGFR, 321 \n'
+                 'TP53, 0 \n'
+                 'MYC, - \n', encoding="utf-8")
+    s, rep = load_bulk(p)
+    assert s.to_dict() == {"ACTB": 12345.0, "GFAP": 1234.5, "EGFR": 321.0, "TP53": 0.0, "MYC": 0.0}
+    assert rep["rows_dropped"] == 0
+    assert rep["thousands_separators_removed"] == 2 and rep["dashes_read_as_zero"] == 1
+    assert rep["value_sum"] == 13900.5
+
+
 def test_bulk_xlsx_round_trip(tmp_path):
     df = pd.DataFrame({"gene_symbol": ["TP53", "EGFR", "GFAP"], "expression percentile": [90, 10, 50],
                        "TPM": [1.5, 2.5, 3.5]})
