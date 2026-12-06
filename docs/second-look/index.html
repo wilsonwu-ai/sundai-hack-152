@@ -190,6 +190,11 @@
       <p class="chat-actions"><button type="submit" class="btn">Send to orchestrator</button> <button type="button" class="btn ghost" id="chat-clear">Clear chat</button></p>
     </form>
   </div>
+  <details class="transaction-log">
+    <summary>Show browser and orchestrator transactions</summary>
+    <p class="mini">Case 3 has no REST server. The log shows the browser's real data requests and local orchestrator exchanges; reports stay in this tab.</p>
+    <pre id="transaction-log" aria-live="polite">No transactions yet.</pre>
+  </details>
 </section>
 
 <section id="results" class="wide results" aria-live="polite"><p class="muted">Loading the evidence table&hellip;</p></section>
