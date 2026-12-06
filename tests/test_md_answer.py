@@ -248,3 +248,20 @@ def test_node_syntax_check():
         pytest.skip("node is not installed")
     for f in (MD / "onepager.js", MD / "literature.js", MD / "reader.js"):
         subprocess.run([node, "--check", str(f)], check=True)
+
+
+def test_report_findings_keep_their_full_line(out):
+    """The page opens the report at the line a finding came from, so each report-read marker carries that exact line."""
+    c3 = json.loads((ROOT / "docs" / "second-look" / "data" / "case3.json").read_text(encoding="utf-8"))
+    report_lines = {l.strip() for r in c3["reports"] for l in r["lines"]}
+    found = out["demo"]["findings"]
+    idh = next(x for x in found if x["text"].startswith("IDH1 and IDH2"))
+    assert idh["line"] == "Results: Tumor is IDH-wildtype"
+    markers = [x for x in found if x["kind"] == "marker" and not x["source"].startswith("Derived")]
+    assert len(markers) >= 3
+    for x in markers:
+        assert x["line"].strip() in report_lines, x["text"]
+    for x in found:
+        if x["kind"] in ("case", "whatif") or x["source"].startswith("Case timeline"):
+            assert x["line"] == "", x["text"]
+    assert out["mgmtUnmeth"]["findingsWhatif"] and all(x["line"] == "" for x in out["mgmtUnmeth"]["findingsWhatif"])

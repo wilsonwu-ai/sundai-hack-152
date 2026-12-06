@@ -114,6 +114,15 @@
   <button type="button" role="tab" data-pane="history" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg><span>History</span></button>
 </div>
 
+<dialog id="src-dialog" class="src-dialog" aria-labelledby="src-title" aria-describedby="src-sub">
+  <div class="src-inner">
+    <header class="src-head">
+      <div class="src-meta"><h2 id="src-title" class="src-title">Report</h2><p id="src-sub" class="src-sub"></p></div>
+      <button type="button" id="src-close" class="tb-btn">Close</button>
+    </header>
+    <div id="src-body" class="src-body" tabindex="0" aria-label="Report text"></div>
+  </div>
+</dialog>
 <div id="toast" class="toast" hidden></div>
 <div id="drop-overlay" class="drop-overlay" hidden><p>Drop to attach</p></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
