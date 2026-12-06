@@ -269,7 +269,7 @@ Files are read in the browser, and the case is saved only in that browser. The o
 
 ### Consensus evidence and its command line
 
-`scripts/consensus_cli.py` searches the Consensus paper index in medical mode, limited to human, peer-reviewed studies. The key comes from `CONSENSUS_API_KEY` or `~/.config/consensus/api_key` and never enters this repository. `docs/md/data/consensus.json` holds the results for eight generic questions behind the portal's branches: pseudoprogression, Tumor Treating Fields, proton radiation, recurrence, MGMT either way, hypermutation and BRAF V600E. For each paper it keeps the title, journal, year and Consensus's one-line takeaway, shown under "Show the work" when a version matches the question.
+`scripts/consensus_cli.py` searches the Consensus paper index in medical mode, limited to human, peer-reviewed studies. The key comes from `CONSENSUS_API_KEY` or `~/.config/consensus/api_key` and never enters this repository. `docs/md/data/consensus.json` holds the results for fourteen generic questions behind the portal's branches. Eight came first: pseudoprogression, Tumor Treating Fields, proton radiation, recurrence, MGMT either way, hypermutation and BRAF V600E. Six more came from the team's review rehearsal: how to grade a tumor that looks lower grade but carries a TERT promoter mutation, temozolomide beyond six cycles, late MRI changes after protons, low lymphocyte counts during chemoradiation, regorafenib at recurrence (the GBM AGILE trial found no benefit) and the choice of antiseizure medicine. Each was searched again through the API, so every paper comes from Consensus itself rather than a copied list. For each paper the file keeps the title, journal, year and Consensus's one-line takeaway. Up to six matching questions appear under "Show the work", the most specific first.
 
 ```
 python -I scripts/consensus_cli.py search "tumor treating fields newly diagnosed glioblastoma" --n 5 --medical
@@ -277,6 +277,8 @@ python -I scripts/consensus_cli.py batch scripts/consensus_questions.json --out 
 ```
 
 OpenEvidence was the team's first choice, but its developer API has no self-serve sign-up (access is by request), so the portal uses Consensus.
+
+The team's research agents, a virtual tumor board in Claude Code that searches the literature, trials and variant databases and checks every citation, live in [akg745/sundai_hack_diagnosis](https://github.com/akg745/sundai_hack_diagnosis).
 
 ---
 

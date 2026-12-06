@@ -155,6 +155,8 @@ def test_parse_keywords(m):
     assert p["meth"]["ids"] == ["mgmt-meth"]
     assert p["progress"]["ids"] == ["progression"] and p["recur"]["ids"] == ["progression"]
     assert p["maint"]["ids"] == ["maintenance"]
+    assert p["maintFinished"]["ids"] == ["maintenance"] and p["maintCompleted"]["ids"] == ["maintenance"]
+    assert p["pseudoAfterRt"]["ids"] == [], "a pseudoprogression question is not a maintenance or progression branch"
     assert p["idhMut"]["ids"] == p["idhMut2"]["ids"] == ["idh-mut"] and p["idhWild"]["ids"] == ["idh-wt"]
     assert p["braf"]["ids"] == ["braf"] and p["tmb"]["ids"] == p["tmb2"]["ids"] == ["tmb"] and p["mmr"]["ids"] == ["mmr"]
     assert p["codel"]["ids"] == ["codel"] and p["egfr"]["ids"] == ["egfr"]

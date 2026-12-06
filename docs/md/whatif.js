@@ -50,7 +50,7 @@ export function parse(text) {
   if (/un-?methylated|not methylated/.test(t)) add("mgmt-unmeth");
   else if (/methylated/.test(t)) add("mgmt-meth");
   if (/(?<!pseudo)(?<!pseudo-)progress|recur|true progression/.test(t)) add("progression");
-  if (/maintenance|chemoradiation done|finished radiation/.test(t)) add("maintenance");
+  if (/maintenance|(chemo)?radiation (is |was |has )?(been )?(done|finished|complete|completed|over)|(finished|completed|done with) (chemo)?radiation/.test(t)) add("maintenance");
   if (/idh[\s-]*mut/.test(t)) add("idh-mut");
   if (/idh[\s-]*wild/.test(t)) add("idh-wt");
   if (/braf/.test(t)) add("braf");

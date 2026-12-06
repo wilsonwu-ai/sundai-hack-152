@@ -1,357 +1,624 @@
 {
-  "version": 1,
-  "retrieved": "2026-12-06",
-  "source": "Consensus search API (api.consensus.app/v1/search), medical mode, human studies, peer reviewed",
-  "items": [
+ "version": 1,
+ "retrieved": "2026-12-06",
+ "source": "Consensus search API (api.consensus.app/v1/search), medical mode, human studies, peer reviewed",
+ "items": [
+  {
+   "id": "molecular-gbm-grading",
+   "question": "How should an IDH-wildtype glioma that looks lower grade under the microscope but carries a TERT promoter mutation be graded and confirmed?",
+   "query": "IDH-wildtype diffuse astrocytoma TERT promoter mutation lower grade histology molecular glioblastoma outcome",
+   "when": {
+    "idh": [
+     "wildtype"
+    ],
+    "tert": [
+     "mutant"
+    ],
+    "gbm_histology": [
+     "no"
+    ]
+   },
+   "papers": [
     {
-      "id": "pseudoprogression",
-      "question": "How do doctors tell pseudoprogression from true progression after chemoradiation for glioblastoma?",
-      "query": "distinguishing pseudoprogression from true progression after chemoradiation glioblastoma",
-      "when": {
-        "setting": [
-          "chemoradiation",
-          "maintenance"
-        ]
-      },
-      "papers": [
-        {
-          "title": "Histopathology‐validated machine learning radiographic biomarker for noninvasive discrimination between true progression and pseudo‐progression in glioblastoma",
-          "year": 2020,
-          "journal": "Cancer",
-          "url": "https://consensus.app/papers/histopathologyvalidated-machine-learning-radiographic-akbari-rathore/w:ca1a3576-b733-446a-bcbf-ca2669f7da51/?utm_source=publicapi",
-          "doi": "10.1002/cncr.32790",
-          "takeaway": "Quantitative machine learning on mpMRI can accurately distinguish true progression from pseudo-progression in glioblastoma patients, improving diagnostic accuracy.",
-          "study_type": "theoretical, modeling, or simulation study",
-          "sample_size": 83,
-          "citations": 115
-        },
-        {
-          "title": "Pseudoprogression in GBM versus true progression in patients with glioblastoma: A multiapproach analysis",
-          "year": 2023,
-          "journal": "Radiotherapy and Oncology",
-          "url": "https://consensus.app/papers/pseudoprogression-in-gbm-versus-true-progression-in-sidib-tensaouti/w:edec7825-2e45-48d4-a347-64f265bf54a2/?utm_source=publicapi",
-          "doi": "10.1016/j.radonc.2023.109486",
-          "takeaway": "Three spectroscopic ratios can differentiate pseudoprogression from true progression in glioblastoma patients, with tumor volume at relapse being the most predictive factor.",
-          "study_type": "cohort study",
-          "sample_size": 180,
-          "citations": 19
-        },
-        {
-          "title": "Distinguishing Progression from Pseudoprogression in Glioblastoma Using 18 F-Fluciclovine PET",
-          "year": 2022,
-          "journal": "Journal of Nuclear Medicine",
-          "url": "https://consensus.app/papers/distinguishing-progression-from-pseudoprogression-in-nabavizadeh-bagley/w:f95c798f-0182-427a-b21e-711c2fd46b08/?utm_source=publicapi",
-          "doi": "10.2967/jnumed.122.264812",
-          "takeaway": "18F-fluciclovine PET can accurately differentiate tumor progression from pseudoprogression in glioblastoma patients, with greater accuracy when combined with multiparametric MRI.",
-          "study_type": "cross-sectional study",
-          "sample_size": 30,
-          "citations": 50
-        }
-      ]
+     "title": "TERT promoter mutation status is necessary and sufficient to diagnose IDH-wildtype diffuse astrocytic glioma with molecular features of glioblastoma",
+     "year": 2021,
+     "journal": "Acta Neuropathologica",
+     "url": "https://consensus.app/papers/tert-promoter-mutation-status-is-necessary-and-sufficient-fujimoto-arita/w:79ca2846-22c7-4dfd-8ab6-7da2c78e3ff0/?utm_source=publicapi",
+     "doi": "10.1007/s00401-021-02337-9",
+     "takeaway": "Analysis of pTERT mutation status is necessary and sufficient to diagnose IDH-wildtype diffuse astrocytic gliomas with molecular features of glioblastoma, and PDGFRA status may help further delineate these tumors.",
+     "study_type": "cohort study",
+     "sample_size": 131,
+     "citations": 114
     },
     {
-      "id": "ttfields",
-      "question": "Do tumor treating fields improve survival in newly diagnosed glioblastoma?",
-      "query": "tumor treating fields newly diagnosed glioblastoma overall survival",
-      "when": {
-        "setting": [
-          "chemoradiation",
-          "maintenance"
-        ]
-      },
-      "papers": [
-        {
-          "title": "Impact of tumor treating fields on overall and progression-free survival in newly diagnosed glioblastoma: A systematic review and meta-analysis",
-          "year": 2026,
-          "journal": "Neurosurgical Review",
-          "url": "https://consensus.app/papers/impact-of-tumor-treating-fields-on-overall-and-shah-punukollu/w:e8d71a2a-1380-4f2d-bd16-3bcb5acfde5e/?utm_source=publicapi",
-          "doi": "10.1007/s10143-026-04155-7",
-          "takeaway": "TTFields significantly improve overall and progression-free survival in newly diagnosed glioblastoma patients, supporting their adoption as a standard adjuvant to temozolomide maintenance.",
-          "study_type": "meta-analysis",
-          "citations": 4
-        },
-        {
-          "title": "Tumor Treating Fields (TTFields) for Newly Diagnosed Glioblastoma in the Real World: A Systematic Review and Survival Meta-Analysis",
-          "year": 2023,
-          "journal": "International Journal of Radiation Oncology*Biology*Physics",
-          "url": "https://consensus.app/papers/tumor-treating-fields-ttfields-for-newly-diagnosed-ballo-conlon/w:ddb3ffcd-2af7-4a25-ac21-7172b9a941b1/?utm_source=publicapi",
-          "doi": "10.1016/j.ijrobp.2023.06.837",
-          "takeaway": "TTFields therapy added to standard radiochemotherapy significantly improves overall survival in newly diagnosed glioblastoma patients, with a  75% usage rate potentially translating to clinical benefit in the real-world setting.",
-          "study_type": "meta-analysis",
-          "citations": 5
-        },
-        {
-          "title": "Tumor-Treating Fields Plus Temozolomide Versus Temozolomide Alone in Newly Diagnosed Glioblastoma: A Systematic Review and Bayesian Meta-Analysis with Meta-Regression",
-          "year": 2026,
-          "journal": "Cancers",
-          "url": "https://consensus.app/papers/tumortreating-fields-plus-temozolomide-versus-milanova-ilieva/w:5d07a417-76b2-438f-a695-56ebf32c2983/?utm_source=publicapi",
-          "doi": "10.3390/cancers18121947",
-          "takeaway": "TTFs combined with temozolomide improve overall survival and progression-free survival in newly diagnosed glioblastoma patients, but dermatologic toxicity is common.",
-          "study_type": "meta-analysis",
-          "citations": 1
-        }
-      ]
+     "title": "IDH-wildtype lower-grade diffuse gliomas: the importance of histological grade and molecular assessment for prognostic stratification",
+     "year": 2020,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/idhwildtype-lowergrade-diffuse-gliomas-the-importance-of-berzero-stefano/w:b21a1f29-4c91-4a4b-a1f4-3f85f13a85ad/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noaa258",
+     "takeaway": "Histological grading and molecular profiling are crucial for prognostic stratification of IDH-wildtype grade II gliomas, with caution when comparing them to molecular glioblastomas.",
+     "study_type": "cohort study",
+     "sample_size": 517,
+     "citations": 151
     },
     {
-      "id": "proton",
-      "question": "Does proton radiation cause fewer side effects than photon radiation for glioblastoma?",
-      "query": "proton versus photon radiotherapy glioblastoma toxicity cognition",
-      "when": {
-        "setting": [
-          "chemoradiation"
-        ]
-      },
-      "papers": [
-        {
-          "title": "A prospective phase II randomized trial of proton radiotherapy vs intensity-modulated radiotherapy for patients with newly diagnosed glioblastoma",
-          "year": 2021,
-          "journal": "Neuro-Oncology",
-          "url": "https://consensus.app/papers/a-prospective-phase-ii-randomized-trial-of-proton-brown-chung/w:a80f79ea-d5ff-4e65-9c88-3c507fc19f1e/?utm_source=publicapi",
-          "doi": "10.1093/neuonc/noab040",
-          "takeaway": "Proton radiotherapy did not delay cognitive failure in newly diagnosed glioblastoma patients, but reduced toxicity and patient-reported fatigue.",
-          "study_type": "rct",
-          "sample_size": 90,
-          "citations": 121
-        },
-        {
-          "title": "Proton or photon? Comparison of survival and toxicity of two radiotherapy modalities among pediatric brain cancer patients: A systematic review and meta-analysis",
-          "year": 2025,
-          "journal": "PLoS ONE",
-          "url": "https://consensus.app/papers/proton-or-photon-comparison-of-survival-and-toxicity-of-two-kiss-miki-obeidat/w:a303110b-638e-44c5-ac95-a0fdc04b8ad6/?utm_source=publicapi",
-          "doi": "10.1371/journal.pone.0318194",
-          "takeaway": "Proton radiotherapy can reduce most side effects in pediatric brain cancer patients without significantly decreasing survival rates, compared to photon radiotherapy.",
-          "study_type": "meta-analysis",
-          "citations": 17
-        },
-        {
-          "title": "Unique brain injury patterns after proton vs photon radiotherapy for WHO grade 2-3 gliomas",
-          "year": 2024,
-          "journal": "The Oncologist",
-          "url": "https://consensus.app/papers/unique-brain-injury-patterns-after-proton-vs-photon-winter-gardner/w:735073a7-1b62-4cac-8749-f6a7f52ea2da/?utm_source=publicapi",
-          "doi": "10.1093/oncolo/oyae195",
-          "takeaway": "Proton radiotherapy reduces brain damage in glioma patients, but photon radiotherapy causes unique spatiotemporal differences in brain injury patterns.",
-          "study_type": "cohort study",
-          "sample_size": 34,
-          "citations": 17
-        }
-      ]
-    },
-    {
-      "id": "recurrent",
-      "question": "Which treatments help at glioblastoma recurrence: lomustine, bevacizumab, repeat surgery or re-irradiation?",
-      "query": "recurrent glioblastoma treatment lomustine bevacizumab re-resection re-irradiation survival",
-      "when": {
-        "setting": [
-          "recurrent"
-        ]
-      },
-      "papers": [
-        {
-          "title": "Treatment options for progression or recurrence of glioblastoma: a network meta-analysis",
-          "year": 2020,
-          "journal": "Cochrane Database of Systematic Reviews",
-          "url": "https://consensus.app/papers/treatment-options-for-progression-or-recurrence-of-lawrie-mcbain/w:1023320b-4e7c-4e56-b31c-65961c94e467/?utm_source=publicapi",
-          "doi": "10.1002/14651858.cd013579.pub2",
-          "takeaway": "Combination treatments for first recurrence of glioblastoma did not improve overall survival compared to lomustine monotherapy and were often associated with a higher risk of severe adverse events.",
-          "study_type": "meta-analysis",
-          "citations": 196
-        },
-        {
-          "title": "Recurrent Glioblastoma: A Review of the Treatment Options",
-          "year": 2023,
-          "journal": "Cancers",
-          "url": "https://consensus.app/papers/recurrent-glioblastoma-a-review-of-the-treatment-options-salgado-villamayor/w:fc676160-a1d4-49dc-b143-41702667e010/?utm_source=publicapi",
-          "doi": "10.3390/cancers15174279",
-          "takeaway": "Relapsed glioblastoma treatment options include reoperation, reirradiation, chemotherapy, and targeted treatments, with no clear benefit demonstrated in this setting.",
-          "study_type": "literature review",
-          "citations": 215
-        },
-        {
-          "title": "How did lomustine become standard of care in recurrent glioblastoma?",
-          "year": 2020,
-          "journal": "Cancer Treatment Reviews",
-          "url": "https://consensus.app/papers/how-did-lomustine-become-standard-of-care-in-recurrent-weller-rhun/w:18395bbf-f20d-40c7-ba35-a76ffbb90219/?utm_source=publicapi",
-          "doi": "10.1016/j.ctrv.2020.102029",
-          "takeaway": "Lomustine has become standard-of-care in recurrent glioblastoma treatment, with its effectiveness limited to patients with MGMT-positive tumors and hematological toxicity.",
-          "study_type": "literature review",
-          "citations": 281
-        }
-      ]
-    },
-    {
-      "id": "mgmt-unmethylated",
-      "question": "How much does temozolomide help when the MGMT promoter is unmethylated?",
-      "query": "temozolomide benefit MGMT unmethylated glioblastoma survival",
-      "when": {
-        "mgmt": [
-          "unmethylated"
-        ]
-      },
-      "papers": [
-        {
-          "title": "No benefit from TMZ treatment in glioblastoma with truly unmethylated MGMT promoter: Reanalysis of the CE.6 and the pooled Nordic/NOA-08 trials in elderly glioblastoma patients",
-          "year": 2024,
-          "journal": "Neuro-Oncology",
-          "url": "https://consensus.app/papers/no-benefit-from-tmz-treatment-in-glioblastoma-with-truly-hegi-oppong/w:523a5479-d971-42b8-8f8d-85f3a95dadf2/?utm_source=publicapi",
-          "doi": "10.1093/neuonc/noae108",
-          "takeaway": "In elderly glioblastoma patients with truly unmethylated MGMTp, TMZ treatment provides no benefit and radiotherapy is better than TMZ, suggesting little or no benefit from TMZ treatment.",
-          "study_type": "meta-analysis",
-          "citations": 63
-        },
-        {
-          "title": "MGMT Gene Silencing and Benefit from Temozolomide in Glioblastoma",
-          "year": 2005,
-          "journal": "New England Journal of Medicine",
-          "url": "https://consensus.app/papers/mgmt-gene-silencing-and-benefit-from-temozolomide-in-hegi-diserens/w:454bb527-ef67-4935-8e15-5f01e1120216/?utm_source=publicapi",
-          "doi": "10.1056/nejmoa043331",
-          "takeaway": "Patients with glioblastoma containing a methylated MGMT promoter experienced a survival benefit from temozolomide and radiotherapy, while those without a methylated MGMT promoter did not.",
-          "study_type": "rct",
-          "sample_size": 206,
-          "citations": 8620
-        },
-        {
-          "title": "Radiotherapy combined with nivolumab or temozolomide for newly diagnosed glioblastoma with unmethylated MGMT promoter: An international randomized phase III trial",
-          "year": 2022,
-          "journal": "Neuro-Oncology",
-          "url": "https://consensus.app/papers/radiotherapy-combined-with-nivolumab-or-temozolomide-for-omuro-brandes/w:f74dccb2-7331-44fb-ad9f-f450e6b8b6e3/?utm_source=publicapi",
-          "doi": "10.1093/neuonc/noac099",
-          "takeaway": "TMZ + RT demonstrated a longer median overall survival than NIVO + RT in newly diagnosed glioblastoma with unmethylated MGMT promoter, supporting its use as the standard of care for GBM.",
-          "study_type": "rct",
-          "sample_size": 560,
-          "citations": 637
-        }
-      ]
-    },
-    {
-      "id": "mgmt-methylated",
-      "question": "How does MGMT promoter methylation change survival with temozolomide?",
-      "query": "MGMT promoter methylation temozolomide survival glioblastoma",
-      "when": {
-        "mgmt": [
-          "methylated"
-        ]
-      },
-      "papers": [
-        {
-          "title": "MGMT Gene Silencing and Benefit from Temozolomide in Glioblastoma",
-          "year": 2005,
-          "journal": "New England Journal of Medicine",
-          "url": "https://consensus.app/papers/mgmt-gene-silencing-and-benefit-from-temozolomide-in-hegi-diserens/w:454bb527-ef67-4935-8e15-5f01e1120216/?utm_source=publicapi",
-          "doi": "10.1056/nejmoa043331",
-          "takeaway": "Patients with glioblastoma containing a methylated MGMT promoter experienced a survival benefit from temozolomide and radiotherapy, while those without a methylated MGMT promoter did not.",
-          "study_type": "rct",
-          "sample_size": 206,
-          "citations": 8620
-        },
-        {
-          "title": "MGMT promoter methylation testing to predict overall survival in people with glioblastoma treated with temozolomide: a comprehensive meta-analysis based on a Cochrane Systematic Review",
-          "year": 2021,
-          "journal": "Neuro-Oncology",
-          "url": "https://consensus.app/papers/mgmt-promoter-methylation-testing-to-predict-overall-brandner-mcaleenan/w:8d2cb86a-8412-465e-951f-5406453a13f7/?utm_source=publicapi",
-          "doi": "10.1093/neuonc/noab105",
-          "takeaway": "MGMT promoter methylation testing is a predictive biomarker for overall survival in glioblastoma patients treated with temozolomide, but the best test method, methylation sites, and cutoff values remain unclear.",
-          "study_type": "meta-analysis",
-          "citations": 111
-        },
-        {
-          "title": "Effects of radiotherapy with concomitant and adjuvant temozolomide versus radiotherapy alone on survival in glioblastoma in a randomised phase III study: 5-year analysis of the EORTC-NCIC trial",
-          "year": 2009,
-          "journal": "The Lancet Oncology",
-          "url": "https://consensus.app/papers/effects-of-radiotherapy-with-concomitant-and-adjuvant-stupp-hegi/w:1b5937ce-074a-4b08-a9ac-7832949ea808/?utm_source=publicapi",
-          "doi": "10.1016/s1470-2045(09)70025-7",
-          "takeaway": "Adjuvant temozolomide with radiotherapy improves survival in glioblastoma patients, with MGMT methylation status identifying those most likely to benefit.",
-          "study_type": "rct",
-          "sample_size": 573,
-          "citations": 8784
-        }
-      ]
-    },
-    {
-      "id": "hypermutation",
-      "question": "Do immune checkpoint inhibitors work in hypermutated glioblastoma?",
-      "query": "immune checkpoint inhibitors hypermutated mismatch repair deficient glioblastoma response",
-      "when": {
-        "tmb_high": [
-          "yes"
-        ]
-      },
-      "papers": [
-        {
-          "title": "Immune Checkpoint Inhibition for Hypermutant Glioblastoma Multiforme Resulting From Germline Biallelic Mismatch Repair Deficiency",
-          "year": 2016,
-          "journal": "Journal of Clinical Oncology",
-          "url": "https://consensus.app/papers/immune-checkpoint-inhibition-for-hypermutant-bouffet-larouche/w:8d367efc-108f-4289-af0b-c7303f6497ab/?utm_source=publicapi",
-          "doi": "10.1200/jco.2016.66.6552",
-          "takeaway": "Nivolumab shows initial and durable responses in recurrent glioblastoma multiforme resulting from germline biallelic mismatch repair deficiency, potentially benefiting other hypermutant cancers.",
-          "sample_size": 37,
-          "citations": 927
-        },
-        {
-          "title": "Efficacy of Nivolumab in Pediatric Cancers with High Mutation Burden and Mismatch Repair Deficiency",
-          "year": 2023,
-          "journal": "Clinical Cancer Research",
-          "url": "https://consensus.app/papers/efficacy-of-nivolumab-in-pediatric-cancers-with-high-das-tabori/w:cb6a1d4a-6392-4c3b-aa66-00bab5fc4b02/?utm_source=publicapi",
-          "doi": "10.1158/1078-0432.ccr-23-0411",
-          "takeaway": "Nivolumab shows promising results in pediatric cancers with high mutation burden and mismatch repair deficiency, leading to durable responses and prolonged survival.",
-          "study_type": "other",
-          "sample_size": 20,
-          "citations": 76
-        },
-        {
-          "title": "Mutational burden, immune checkpoint expression, and mismatch repair in glioma: implications for immune checkpoint immunotherapy",
-          "year": 2017,
-          "journal": "Neuro-Oncology",
-          "url": "https://consensus.app/papers/mutational-burden-immune-checkpoint-expression-and-hodges-ott/w:c6a90c9d-05c4-4946-8f20-12a3e38075bd/?utm_source=publicapi",
-          "doi": "10.1093/neuonc/nox026",
-          "takeaway": "Only small subsets of glioma patients are likely to benefit from monotherapy immune checkpoint inhibition, based on various potential biomarker phenotypes.",
-          "study_type": "cross-sectional study",
-          "sample_size": 327,
-          "citations": 446
-        }
-      ]
-    },
-    {
-      "id": "braf",
-      "question": "Do BRAF and MEK inhibitors work in BRAF V600E glioma?",
-      "query": "dabrafenib trametinib BRAF V600E high grade glioma response",
-      "when": {
-        "braf_v600e": [
-          "yes"
-        ]
-      },
-      "papers": [
-        {
-          "title": "Phase II Trial of Dabrafenib Plus Trametinib in Relapsed/Refractory BRAF V600–Mutant Pediatric High-Grade Glioma",
-          "year": 2023,
-          "journal": "Journal of Clinical Oncology",
-          "url": "https://consensus.app/papers/phase-ii-trial-of-dabrafenib-plus-trametinib-in-hargrave-terashima/w:efc0a13c-017f-4f42-bb92-6e4fb1c9401e/?utm_source=publicapi",
-          "doi": "10.1200/jco.23.00558",
-          "takeaway": "Dabrafenib plus trametinib shows promise as a promising targeted therapy option for children and adolescents with relapsed/refractory BRAF V600-mutant pediatric high-grade glioma, improving overall response rate and encouraging survival.",
-          "sample_size": 41,
-          "citations": 85
-        },
-        {
-          "title": "The effects of dabrafenib and/or trametinib treatment in Braf V600-mutant glioma: a systematic review and meta-analysis",
-          "year": 2024,
-          "journal": "Neurosurgical Review",
-          "url": "https://consensus.app/papers/the-effects-of-dabrafenib-andor-trametinib-treatment-in-lei-liu/w:0a9b1dc5-6142-4d28-b414-b47c8843714b/?utm_source=publicapi",
-          "doi": "10.1007/s10143-024-02664-x",
-          "takeaway": "Dabrafenib and trametinib may lead to median PFS of 6.10 months and OS of 22.73 months for BRAF v600-mutant glioma patients, with monotherapy showing better safety than combination therapy.",
-          "study_type": "meta-analysis",
-          "citations": 10
-        },
-        {
-          "title": "Dabrafenib plus trametinib in BRAFV600E-mutated rare cancers: the phase 2 ROAR trial",
-          "year": 2023,
-          "journal": "Nature Medicine",
-          "url": "https://consensus.app/papers/dabrafenib-plus-trametinib-in-brafv600emutated-rare-subbiah-kreitman/w:a0535c31-e9ff-4a2e-84b1-1ce707703817/?utm_source=publicapi",
-          "doi": "10.1038/s41591-023-02321-8",
-          "takeaway": "Dabrafenib plus trametinib shows promising tumor-agnostic activity and could be a promising treatment approach for some patients with BRAFV600E-mutated advanced rare cancers.",
-          "study_type": "other",
-          "sample_size": 212,
-          "citations": 396
-        }
-      ]
+     "title": "Survival of diffuse astrocytic glioma, IDH1/2 wildtype, with molecular features of glioblastoma, WHO grade IV: a confirmation of the cIMPACT-NOW criteria",
+     "year": 2019,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/survival-of-diffuse-astrocytic-glioma-idh12-wildtype-with-tesileanu-dirven/w:18db2326-57e5-4e9e-ba63-ef9fc20d8e51/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noz200",
+     "takeaway": "IDH1/2wt astrocytomas WHO IV with pTERTmt mutation should be classified as IDH1/2wt glioblastomas, as their overall survival rates are similar.",
+     "study_type": "cohort study",
+     "sample_size": 487,
+     "citations": 236
     }
-  ]
+   ]
+  },
+  {
+   "id": "mgmt-unmethylated",
+   "question": "How much does temozolomide help when the MGMT promoter is unmethylated?",
+   "query": "temozolomide benefit MGMT unmethylated glioblastoma survival",
+   "when": {
+    "mgmt": [
+     "unmethylated"
+    ]
+   },
+   "papers": [
+    {
+     "title": "No benefit from TMZ treatment in glioblastoma with truly unmethylated MGMT promoter: Reanalysis of the CE.6 and the pooled Nordic/NOA-08 trials in elderly glioblastoma patients",
+     "year": 2024,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/no-benefit-from-tmz-treatment-in-glioblastoma-with-truly-hegi-oppong/w:523a5479-d971-42b8-8f8d-85f3a95dadf2/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noae108",
+     "takeaway": "In elderly glioblastoma patients with truly unmethylated MGMTp, TMZ treatment provides no benefit and radiotherapy is better than TMZ, suggesting little or no benefit from TMZ treatment.",
+     "study_type": "meta-analysis",
+     "citations": 63
+    },
+    {
+     "title": "MGMT Gene Silencing and Benefit from Temozolomide in Glioblastoma",
+     "year": 2005,
+     "journal": "New England Journal of Medicine",
+     "url": "https://consensus.app/papers/mgmt-gene-silencing-and-benefit-from-temozolomide-in-hegi-diserens/w:454bb527-ef67-4935-8e15-5f01e1120216/?utm_source=publicapi",
+     "doi": "10.1056/nejmoa043331",
+     "takeaway": "Patients with glioblastoma containing a methylated MGMT promoter experienced a survival benefit from temozolomide and radiotherapy, while those without a methylated MGMT promoter did not.",
+     "study_type": "rct",
+     "sample_size": 206,
+     "citations": 8620
+    },
+    {
+     "title": "Radiotherapy combined with nivolumab or temozolomide for newly diagnosed glioblastoma with unmethylated MGMT promoter: An international randomized phase III trial",
+     "year": 2022,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/radiotherapy-combined-with-nivolumab-or-temozolomide-for-omuro-brandes/w:f74dccb2-7331-44fb-ad9f-f450e6b8b6e3/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noac099",
+     "takeaway": "TMZ + RT demonstrated a longer median overall survival than NIVO + RT in newly diagnosed glioblastoma with unmethylated MGMT promoter, supporting its use as the standard of care for GBM.",
+     "study_type": "rct",
+     "sample_size": 560,
+     "citations": 637
+    }
+   ]
+  },
+  {
+   "id": "mgmt-methylated",
+   "question": "How does MGMT promoter methylation change survival with temozolomide?",
+   "query": "MGMT promoter methylation temozolomide survival glioblastoma",
+   "when": {
+    "mgmt": [
+     "methylated"
+    ]
+   },
+   "papers": [
+    {
+     "title": "MGMT Gene Silencing and Benefit from Temozolomide in Glioblastoma",
+     "year": 2005,
+     "journal": "New England Journal of Medicine",
+     "url": "https://consensus.app/papers/mgmt-gene-silencing-and-benefit-from-temozolomide-in-hegi-diserens/w:454bb527-ef67-4935-8e15-5f01e1120216/?utm_source=publicapi",
+     "doi": "10.1056/nejmoa043331",
+     "takeaway": "Patients with glioblastoma containing a methylated MGMT promoter experienced a survival benefit from temozolomide and radiotherapy, while those without a methylated MGMT promoter did not.",
+     "study_type": "rct",
+     "sample_size": 206,
+     "citations": 8620
+    },
+    {
+     "title": "MGMT promoter methylation testing to predict overall survival in people with glioblastoma treated with temozolomide: a comprehensive meta-analysis based on a Cochrane Systematic Review",
+     "year": 2021,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/mgmt-promoter-methylation-testing-to-predict-overall-brandner-mcaleenan/w:8d2cb86a-8412-465e-951f-5406453a13f7/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noab105",
+     "takeaway": "MGMT promoter methylation testing is a predictive biomarker for overall survival in glioblastoma patients treated with temozolomide, but the best test method, methylation sites, and cutoff values remain unclear.",
+     "study_type": "meta-analysis",
+     "citations": 111
+    },
+    {
+     "title": "Effects of radiotherapy with concomitant and adjuvant temozolomide versus radiotherapy alone on survival in glioblastoma in a randomised phase III study: 5-year analysis of the EORTC-NCIC trial",
+     "year": 2009,
+     "journal": "The Lancet Oncology",
+     "url": "https://consensus.app/papers/effects-of-radiotherapy-with-concomitant-and-adjuvant-stupp-hegi/w:1b5937ce-074a-4b08-a9ac-7832949ea808/?utm_source=publicapi",
+     "doi": "10.1016/s1470-2045(09)70025-7",
+     "takeaway": "Adjuvant temozolomide with radiotherapy improves survival in glioblastoma patients, with MGMT methylation status identifying those most likely to benefit.",
+     "study_type": "rct",
+     "sample_size": 573,
+     "citations": 8784
+    }
+   ]
+  },
+  {
+   "id": "hypermutation",
+   "question": "Do immune checkpoint inhibitors work in hypermutated glioblastoma?",
+   "query": "immune checkpoint inhibitors hypermutated mismatch repair deficient glioblastoma response",
+   "when": {
+    "tmb_high": [
+     "yes"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Immune Checkpoint Inhibition for Hypermutant Glioblastoma Multiforme Resulting From Germline Biallelic Mismatch Repair Deficiency",
+     "year": 2016,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/immune-checkpoint-inhibition-for-hypermutant-bouffet-larouche/w:8d367efc-108f-4289-af0b-c7303f6497ab/?utm_source=publicapi",
+     "doi": "10.1200/jco.2016.66.6552",
+     "takeaway": "Nivolumab shows initial and durable responses in recurrent glioblastoma multiforme resulting from germline biallelic mismatch repair deficiency, potentially benefiting other hypermutant cancers.",
+     "sample_size": 37,
+     "citations": 927
+    },
+    {
+     "title": "Efficacy of Nivolumab in Pediatric Cancers with High Mutation Burden and Mismatch Repair Deficiency",
+     "year": 2023,
+     "journal": "Clinical Cancer Research",
+     "url": "https://consensus.app/papers/efficacy-of-nivolumab-in-pediatric-cancers-with-high-das-tabori/w:cb6a1d4a-6392-4c3b-aa66-00bab5fc4b02/?utm_source=publicapi",
+     "doi": "10.1158/1078-0432.ccr-23-0411",
+     "takeaway": "Nivolumab shows promising results in pediatric cancers with high mutation burden and mismatch repair deficiency, leading to durable responses and prolonged survival.",
+     "study_type": "other",
+     "sample_size": 20,
+     "citations": 76
+    },
+    {
+     "title": "Mutational burden, immune checkpoint expression, and mismatch repair in glioma: implications for immune checkpoint immunotherapy",
+     "year": 2017,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/mutational-burden-immune-checkpoint-expression-and-hodges-ott/w:c6a90c9d-05c4-4946-8f20-12a3e38075bd/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/nox026",
+     "takeaway": "Only small subsets of glioma patients are likely to benefit from monotherapy immune checkpoint inhibition, based on various potential biomarker phenotypes.",
+     "study_type": "cross-sectional study",
+     "sample_size": 327,
+     "citations": 446
+    }
+   ]
+  },
+  {
+   "id": "braf",
+   "question": "Do BRAF and MEK inhibitors work in BRAF V600E glioma?",
+   "query": "dabrafenib trametinib BRAF V600E high grade glioma response",
+   "when": {
+    "braf_v600e": [
+     "yes"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Phase II Trial of Dabrafenib Plus Trametinib in Relapsed/Refractory BRAF V600–Mutant Pediatric High-Grade Glioma",
+     "year": 2023,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/phase-ii-trial-of-dabrafenib-plus-trametinib-in-hargrave-terashima/w:efc0a13c-017f-4f42-bb92-6e4fb1c9401e/?utm_source=publicapi",
+     "doi": "10.1200/jco.23.00558",
+     "takeaway": "Dabrafenib plus trametinib shows promise as a promising targeted therapy option for children and adolescents with relapsed/refractory BRAF V600-mutant pediatric high-grade glioma, improving overall response rate and encouraging survival.",
+     "sample_size": 41,
+     "citations": 85
+    },
+    {
+     "title": "The effects of dabrafenib and/or trametinib treatment in Braf V600-mutant glioma: a systematic review and meta-analysis",
+     "year": 2024,
+     "journal": "Neurosurgical Review",
+     "url": "https://consensus.app/papers/the-effects-of-dabrafenib-andor-trametinib-treatment-in-lei-liu/w:0a9b1dc5-6142-4d28-b414-b47c8843714b/?utm_source=publicapi",
+     "doi": "10.1007/s10143-024-02664-x",
+     "takeaway": "Dabrafenib and trametinib may lead to median PFS of 6.10 months and OS of 22.73 months for BRAF v600-mutant glioma patients, with monotherapy showing better safety than combination therapy.",
+     "study_type": "meta-analysis",
+     "citations": 10
+    },
+    {
+     "title": "Dabrafenib plus trametinib in BRAFV600E-mutated rare cancers: the phase 2 ROAR trial",
+     "year": 2023,
+     "journal": "Nature Medicine",
+     "url": "https://consensus.app/papers/dabrafenib-plus-trametinib-in-brafv600emutated-rare-subbiah-kreitman/w:a0535c31-e9ff-4a2e-84b1-1ce707703817/?utm_source=publicapi",
+     "doi": "10.1038/s41591-023-02321-8",
+     "takeaway": "Dabrafenib plus trametinib shows promising tumor-agnostic activity and could be a promising treatment approach for some patients with BRAFV600E-mutated advanced rare cancers.",
+     "study_type": "other",
+     "sample_size": 212,
+     "citations": 396
+    }
+   ]
+  },
+  {
+   "id": "temozolomide-duration",
+   "question": "Does continuing temozolomide beyond six maintenance cycles improve survival in glioblastoma?",
+   "query": "extended adjuvant temozolomide beyond six cycles glioblastoma overall survival",
+   "when": {
+    "setting": [
+     "maintenance"
+    ]
+   },
+   "papers": [
+    {
+     "title": "A phase II randomized, multicenter, open-label trial of continuing adjuvant temozolomide beyond 6 cycles in patients with glioblastoma (GEINO 14-01)",
+     "year": 2020,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/a-phase-ii-randomized-multicenter-openlabel-trial-of-bala-salgado/w:c09a5e35-5a40-4a69-961e-d3ff79eba482/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noaa107",
+     "takeaway": "Continuing adjuvant temozolomide beyond 6 cycles in glioblastoma patients does not improve 6-month progression-free survival and is linked to increased toxicity.",
+     "study_type": "rct",
+     "sample_size": 166,
+     "citations": 111
+    },
+    {
+     "title": "Is more better? The impact of extended adjuvant temozolomide in newly diagnosed glioblastoma: a secondary analysis of EORTC and NRG Oncology/RTOG",
+     "year": 2017,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/is-more-better-the-impact-of-extended-adjuvant-blumenthal-gorlia/w:ebea0fe4-c86a-441f-b8c2-52d0707846fd/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/nox025",
+     "takeaway": "Continuing temozolomide beyond 6 cycles does not increase overall survival for newly diagnosed glioblastoma patients.",
+     "study_type": "meta-analysis",
+     "citations": 165
+    },
+    {
+     "title": "Limited role for extended maintenance temozolomide for newly diagnosed glioblastoma",
+     "year": 2017,
+     "journal": "Neurology",
+     "url": "https://consensus.app/papers/limited-role-for-extended-maintenance-temozolomide-for-gramatzki-kickingereder/w:feb34639-6af7-4c52-b984-9b27231c074d/?utm_source=publicapi",
+     "doi": "10.1212/wnl.0000000000003809",
+     "takeaway": "Prolonged maintenance temozolomide chemotherapy does not significantly increase progression-free survival or overall survival in patients with newly diagnosed glioblastoma.",
+     "study_type": "cohort study",
+     "sample_size": 142,
+     "citations": 79
+    }
+   ]
+  },
+  {
+   "id": "proton-late-changes",
+   "question": "How often do new MRI changes appear months after proton therapy for glioma, and how are they told apart from tumor growth?",
+   "query": "late contrast enhancing brain lesions after proton therapy glioma",
+   "when": {
+    "setting": [
+     "maintenance"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Radiation induced contrast enhancement after proton beam therapy in patients with low grade glioma – How safe are protons?",
+     "year": 2021,
+     "journal": "Radiotherapy and Oncology",
+     "url": "https://consensus.app/papers/radiation-induced-contrast-enhancement-after-proton-beam-harrabi-nettelbladt/w:59b0b129-e5e0-4171-aecf-093d03128d2d/?utm_source=publicapi",
+     "doi": "10.1016/j.radonc.2021.12.035",
+     "takeaway": "Proton beam therapy for low-grade glioma patients shows a higher incidence of asymptomatic radiation-induced brain injuries, suggesting the relative biological effectiveness of protons is variable and different from the fixed factor of 1.1 currently used worldwide.",
+     "study_type": "cohort study",
+     "sample_size": 110,
+     "citations": 83
+    },
+    {
+     "title": "Late Contrast Enhancing Brain Lesions in Proton-Treated Patients With Low-Grade Glioma: Clinical Evidence for Increased Periventricular Sensitivity and Variable RBE",
+     "year": 2020,
+     "journal": "International Journal of Radiation Oncology*Biology*Physics",
+     "url": "https://consensus.app/papers/late-contrast-enhancing-brain-lesions-in-protontreated-bahn-bauer/w:383c3345-bf1f-4452-b0c4-5dfa2b406a6c/?utm_source=publicapi",
+     "doi": "10.1016/j.ijrobp.2020.03.013",
+     "takeaway": "Proton therapy for low-grade glioma patients increases the risk of late contrast-enhancing brain lesions in proximity to the ventricular system, with a relationship between relative biological effectiveness and linear energy transfer.",
+     "study_type": "other",
+     "sample_size": 110,
+     "citations": 192
+    },
+    {
+     "title": "Unexpected frequency of radiation induced contrast enhancement after proton radiotherapy in glioma patients treated within the Swedish PRO-CNS study",
+     "year": 2026,
+     "journal": "Radiotherapy and Oncology",
+     "url": "https://consensus.app/papers/unexpected-frequency-of-radiation-induced-contrast-werlenius-parcaoglu/w:50b6cb4a-3a69-4080-83d2-4ecee99feebe/?utm_source=publicapi",
+     "doi": "10.1016/j.radonc.2026.111569",
+     "takeaway": "Proton radiotherapy for glioma grade 2-3 with IDH-mutation has a high incidence of Radiation Induced Contrast Enhancing Lesions (RICE), with over one third experiencing symptoms.",
+     "sample_size": 107,
+     "citations": 3
+    }
+   ]
+  },
+  {
+   "id": "proton",
+   "question": "Does proton radiation cause fewer side effects than photon radiation for glioblastoma?",
+   "query": "proton versus photon radiotherapy glioblastoma toxicity cognition",
+   "when": {
+    "setting": [
+     "chemoradiation"
+    ]
+   },
+   "papers": [
+    {
+     "title": "A prospective phase II randomized trial of proton radiotherapy vs intensity-modulated radiotherapy for patients with newly diagnosed glioblastoma",
+     "year": 2021,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/a-prospective-phase-ii-randomized-trial-of-proton-brown-chung/w:a80f79ea-d5ff-4e65-9c88-3c507fc19f1e/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noab040",
+     "takeaway": "Proton radiotherapy did not delay cognitive failure in newly diagnosed glioblastoma patients, but reduced toxicity and patient-reported fatigue.",
+     "study_type": "rct",
+     "sample_size": 90,
+     "citations": 121
+    },
+    {
+     "title": "Proton or photon? Comparison of survival and toxicity of two radiotherapy modalities among pediatric brain cancer patients: A systematic review and meta-analysis",
+     "year": 2025,
+     "journal": "PLoS ONE",
+     "url": "https://consensus.app/papers/proton-or-photon-comparison-of-survival-and-toxicity-of-two-kiss-miki-obeidat/w:a303110b-638e-44c5-ac95-a0fdc04b8ad6/?utm_source=publicapi",
+     "doi": "10.1371/journal.pone.0318194",
+     "takeaway": "Proton radiotherapy can reduce most side effects in pediatric brain cancer patients without significantly decreasing survival rates, compared to photon radiotherapy.",
+     "study_type": "meta-analysis",
+     "citations": 17
+    },
+    {
+     "title": "Unique brain injury patterns after proton vs photon radiotherapy for WHO grade 2-3 gliomas",
+     "year": 2024,
+     "journal": "The Oncologist",
+     "url": "https://consensus.app/papers/unique-brain-injury-patterns-after-proton-vs-photon-winter-gardner/w:735073a7-1b62-4cac-8749-f6a7f52ea2da/?utm_source=publicapi",
+     "doi": "10.1093/oncolo/oyae195",
+     "takeaway": "Proton radiotherapy reduces brain damage in glioma patients, but photon radiotherapy causes unique spatiotemporal differences in brain injury patterns.",
+     "study_type": "cohort study",
+     "sample_size": 34,
+     "citations": 17
+    }
+   ]
+  },
+  {
+   "id": "recurrent",
+   "question": "Which treatments help at glioblastoma recurrence: lomustine, bevacizumab, repeat surgery or re-irradiation?",
+   "query": "recurrent glioblastoma treatment lomustine bevacizumab re-resection re-irradiation survival",
+   "when": {
+    "setting": [
+     "recurrent"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Treatment options for progression or recurrence of glioblastoma: a network meta-analysis",
+     "year": 2020,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "url": "https://consensus.app/papers/treatment-options-for-progression-or-recurrence-of-lawrie-mcbain/w:1023320b-4e7c-4e56-b31c-65961c94e467/?utm_source=publicapi",
+     "doi": "10.1002/14651858.cd013579.pub2",
+     "takeaway": "Combination treatments for first recurrence of glioblastoma did not improve overall survival compared to lomustine monotherapy and were often associated with a higher risk of severe adverse events.",
+     "study_type": "meta-analysis",
+     "citations": 196
+    },
+    {
+     "title": "Recurrent Glioblastoma: A Review of the Treatment Options",
+     "year": 2023,
+     "journal": "Cancers",
+     "url": "https://consensus.app/papers/recurrent-glioblastoma-a-review-of-the-treatment-options-salgado-villamayor/w:fc676160-a1d4-49dc-b143-41702667e010/?utm_source=publicapi",
+     "doi": "10.3390/cancers15174279",
+     "takeaway": "Relapsed glioblastoma treatment options include reoperation, reirradiation, chemotherapy, and targeted treatments, with no clear benefit demonstrated in this setting.",
+     "study_type": "literature review",
+     "citations": 215
+    },
+    {
+     "title": "How did lomustine become standard of care in recurrent glioblastoma?",
+     "year": 2020,
+     "journal": "Cancer Treatment Reviews",
+     "url": "https://consensus.app/papers/how-did-lomustine-become-standard-of-care-in-recurrent-weller-rhun/w:18395bbf-f20d-40c7-ba35-a76ffbb90219/?utm_source=publicapi",
+     "doi": "10.1016/j.ctrv.2020.102029",
+     "takeaway": "Lomustine has become standard-of-care in recurrent glioblastoma treatment, with its effectiveness limited to patients with MGMT-positive tumors and hematological toxicity.",
+     "study_type": "literature review",
+     "citations": 281
+    }
+   ]
+  },
+  {
+   "id": "regorafenib-recurrence",
+   "question": "Does regorafenib improve survival at glioblastoma recurrence?",
+   "query": "regorafenib recurrent glioblastoma randomized trial overall survival",
+   "when": {
+    "setting": [
+     "recurrent"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Evaluation of Regorafenib in Newly Diagnosed and Recurrent Glioblastoma: GBM AGILE Phase II/III Bayesian Randomized Platform Trial",
+     "year": 2026,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/evaluation-of-regorafenib-in-newly-diagnosed-and-wen-berry/w:40b157b8-cf98-440f-b774-4296fdc65dba/?utm_source=publicapi",
+     "doi": "10.1200/jco-25-01137",
+     "takeaway": "Regorafenib showed no superiority over control in recurrent or newly diagnosed glioblastoma, but increased toxicity, and has been removed from National Comprehensive Cancer Network guidelines as a treatment option for recurrent glioblastoma.",
+     "study_type": "rct",
+     "citations": 15
+    },
+    {
+     "title": "Regorafenib compared with lomustine in patients with relapsed glioblastoma (REGOMA): a multicentre, open-label, randomised, controlled, phase 2 trial",
+     "year": 2018,
+     "journal": "The Lancet Oncology",
+     "url": "https://consensus.app/papers/regorafenib-compared-with-lomustine-in-patients-with-lombardi-salvo/w:58b51ebf-8e3e-4713-b4dd-7820294a56fc/?utm_source=publicapi",
+     "doi": "10.1016/s1470-2045(18)30675-2",
+     "takeaway": "Regorafenib shows an encouraging overall survival benefit in recurrent glioblastoma patients compared to lomustine, suggesting it as a potential new treatment option.",
+     "study_type": "rct",
+     "sample_size": 119,
+     "citations": 444
+    },
+    {
+     "title": "REGOMA-OSS: a large, Italian, multicenter, prospective, observational study evaluating the efficacy and safety of regorafenib in patients with recurrent glioblastoma",
+     "year": 2024,
+     "journal": "ESMO Open",
+     "url": "https://consensus.app/papers/regomaoss-a-large-italian-multicenter-prospective-caccese-desideri/w:002a7fd4-3003-496f-beeb-495017524e33/?utm_source=publicapi",
+     "doi": "10.1016/j.esmoop.2024.102943",
+     "takeaway": "Regorafenib shows similar overall survival and better tolerability in patients with relapsed glioblastoma compared to the REGOMA study.",
+     "study_type": "cohort study",
+     "sample_size": 190,
+     "citations": 23
+    }
+   ]
+  },
+  {
+   "id": "pseudoprogression",
+   "question": "How do doctors tell pseudoprogression from true progression after chemoradiation for glioblastoma?",
+   "query": "distinguishing pseudoprogression from true progression after chemoradiation glioblastoma",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Histopathology‐validated machine learning radiographic biomarker for noninvasive discrimination between true progression and pseudo‐progression in glioblastoma",
+     "year": 2020,
+     "journal": "Cancer",
+     "url": "https://consensus.app/papers/histopathologyvalidated-machine-learning-radiographic-akbari-rathore/w:ca1a3576-b733-446a-bcbf-ca2669f7da51/?utm_source=publicapi",
+     "doi": "10.1002/cncr.32790",
+     "takeaway": "Quantitative machine learning on mpMRI can accurately distinguish true progression from pseudo-progression in glioblastoma patients, improving diagnostic accuracy.",
+     "study_type": "theoretical, modeling, or simulation study",
+     "sample_size": 83,
+     "citations": 115
+    },
+    {
+     "title": "Pseudoprogression in GBM versus true progression in patients with glioblastoma: A multiapproach analysis",
+     "year": 2023,
+     "journal": "Radiotherapy and Oncology",
+     "url": "https://consensus.app/papers/pseudoprogression-in-gbm-versus-true-progression-in-sidib-tensaouti/w:edec7825-2e45-48d4-a347-64f265bf54a2/?utm_source=publicapi",
+     "doi": "10.1016/j.radonc.2023.109486",
+     "takeaway": "Three spectroscopic ratios can differentiate pseudoprogression from true progression in glioblastoma patients, with tumor volume at relapse being the most predictive factor.",
+     "study_type": "cohort study",
+     "sample_size": 180,
+     "citations": 19
+    },
+    {
+     "title": "Distinguishing Progression from Pseudoprogression in Glioblastoma Using 18 F-Fluciclovine PET",
+     "year": 2022,
+     "journal": "Journal of Nuclear Medicine",
+     "url": "https://consensus.app/papers/distinguishing-progression-from-pseudoprogression-in-nabavizadeh-bagley/w:f95c798f-0182-427a-b21e-711c2fd46b08/?utm_source=publicapi",
+     "doi": "10.2967/jnumed.122.264812",
+     "takeaway": "18F-fluciclovine PET can accurately differentiate tumor progression from pseudoprogression in glioblastoma patients, with greater accuracy when combined with multiparametric MRI.",
+     "study_type": "cross-sectional study",
+     "sample_size": 30,
+     "citations": 50
+    }
+   ]
+  },
+  {
+   "id": "ttfields",
+   "question": "Do tumor treating fields improve survival in newly diagnosed glioblastoma?",
+   "query": "tumor treating fields newly diagnosed glioblastoma overall survival",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Impact of tumor treating fields on overall and progression-free survival in newly diagnosed glioblastoma: A systematic review and meta-analysis",
+     "year": 2026,
+     "journal": "Neurosurgical Review",
+     "url": "https://consensus.app/papers/impact-of-tumor-treating-fields-on-overall-and-shah-punukollu/w:e8d71a2a-1380-4f2d-bd16-3bcb5acfde5e/?utm_source=publicapi",
+     "doi": "10.1007/s10143-026-04155-7",
+     "takeaway": "TTFields significantly improve overall and progression-free survival in newly diagnosed glioblastoma patients, supporting their adoption as a standard adjuvant to temozolomide maintenance.",
+     "study_type": "meta-analysis",
+     "citations": 4
+    },
+    {
+     "title": "Tumor Treating Fields (TTFields) for Newly Diagnosed Glioblastoma in the Real World: A Systematic Review and Survival Meta-Analysis",
+     "year": 2023,
+     "journal": "International Journal of Radiation Oncology*Biology*Physics",
+     "url": "https://consensus.app/papers/tumor-treating-fields-ttfields-for-newly-diagnosed-ballo-conlon/w:ddb3ffcd-2af7-4a25-ac21-7172b9a941b1/?utm_source=publicapi",
+     "doi": "10.1016/j.ijrobp.2023.06.837",
+     "takeaway": "TTFields therapy added to standard radiochemotherapy significantly improves overall survival in newly diagnosed glioblastoma patients, with a  75% usage rate potentially translating to clinical benefit in the real-world setting.",
+     "study_type": "meta-analysis",
+     "citations": 5
+    },
+    {
+     "title": "Tumor-Treating Fields Plus Temozolomide Versus Temozolomide Alone in Newly Diagnosed Glioblastoma: A Systematic Review and Bayesian Meta-Analysis with Meta-Regression",
+     "year": 2026,
+     "journal": "Cancers",
+     "url": "https://consensus.app/papers/tumortreating-fields-plus-temozolomide-versus-milanova-ilieva/w:5d07a417-76b2-438f-a695-56ebf32c2983/?utm_source=publicapi",
+     "doi": "10.3390/cancers18121947",
+     "takeaway": "TTFs combined with temozolomide improve overall survival and progression-free survival in newly diagnosed glioblastoma patients, but dermatologic toxicity is common.",
+     "study_type": "meta-analysis",
+     "citations": 1
+    }
+   ]
+  },
+  {
+   "id": "lymphopenia",
+   "question": "Does a low lymphocyte count during chemoradiation predict shorter survival in glioblastoma, and does proton therapy lower that risk?",
+   "query": "radiation induced lymphopenia glioblastoma survival proton versus photon",
+   "when": {
+    "setting": [
+     "chemoradiation",
+     "maintenance"
+    ]
+   },
+   "papers": [
+    {
+     "title": "Proton therapy reduces the likelihood of high-grade radiation-induced lymphopenia in glioblastoma patients: phase II randomized study of protons vs photons",
+     "year": 2020,
+     "journal": "Neuro-Oncology",
+     "url": "https://consensus.app/papers/proton-therapy-reduces-the-likelihood-of-highgrade-mohan-liu/w:2d2f4876-f217-4e72-8c29-201eedef844b/?utm_source=publicapi",
+     "doi": "10.1093/neuonc/noaa182",
+     "takeaway": "Proton therapy reduces the likelihood of high-grade radiation-induced lymphopenia in glioblastoma patients, with sex, baseline ALC, and whole-brain V20 being the strongest predictors.",
+     "study_type": "rct",
+     "sample_size": 84,
+     "citations": 175
+    },
+    {
+     "title": "Systematic review and pooled analysis of the impact of treatment-induced lymphopenia on survival of glioblastoma patients",
+     "year": 2024,
+     "journal": "Radiation Oncology",
+     "url": "https://consensus.app/papers/systematic-review-and-pooled-analysis-of-the-impact-of-saeed-bentzen/w:0e5ebc0a-11df-428e-9dd0-0949462ddc91/?utm_source=publicapi",
+     "doi": "10.1186/s13014-023-02393-3",
+     "takeaway": "Lymphopenia is a poor prognostic factor in glioblastoma patients undergoing chemotherapy and radiation therapy, with a higher risk of death.",
+     "study_type": "meta-analysis",
+     "citations": 24
+    },
+    {
+     "title": "Association between treatment-related lymphopenia and survival in glioblastoma patients following postoperative chemoradiotherapy",
+     "year": 2021,
+     "journal": "Strahlentherapie und Onkologie",
+     "url": "https://consensus.app/papers/association-between-treatmentrelated-lymphopenia-and-mapelli-julita/w:2962448c-e33f-46f2-8242-a0b9ab8d1d93/?utm_source=publicapi",
+     "doi": "10.1007/s00066-021-01855-5",
+     "takeaway": "Treatment-related lymphopenia does not adversely affect overall survival in glioblastoma patients after postoperative chemoradiotherapy.",
+     "study_type": "cohort study",
+     "sample_size": 57,
+     "citations": 11
+    }
+   ],
+   "note": "The second and third papers came from a follow-up search (lymphopenia during chemoradiation glioblastoma overall survival); results about other cancers were dropped."
+  },
+  {
+   "id": "antiseizure-choice",
+   "question": "Which antiseizure medicine is preferred for seizures in glioblastoma, and does the choice change survival?",
+   "query": "antiseizure medication glioblastoma levetiracetam seizure control survival",
+   "when": {},
+   "papers": [
+    {
+     "title": "How about Levetiracetam in Glioblastoma? An Institutional Experience and Meta-Analysis",
+     "year": 2021,
+     "journal": "Cancers",
+     "url": "https://consensus.app/papers/how-about-levetiracetam-in-glioblastoma-an-institutional-jabbarli-ahmadipour/w:6fafc6dc-4ca2-4ccd-b172-58147be09533/?utm_source=publicapi",
+     "doi": "10.3390/cancers13153770",
+     "takeaway": "Levetiracetam perioperative treatment may improve the prognosis of glioblastoma patients.",
+     "study_type": "meta-analysis",
+     "citations": 22
+    },
+    {
+     "title": "The prognostic impact of epilepsy in glioblastoma: Insights from a systematic review and meta-analysis.",
+     "year": 2026,
+     "journal": "Journal of Clinical Oncology",
+     "url": "https://consensus.app/papers/the-prognostic-impact-of-epilepsy-in-glioblastoma-ali-bollakpalli/w:83dd1286-c1ac-460b-b866-d31ec41595b9/?utm_source=publicapi",
+     "doi": "10.1200/jco.2026.44.16_suppl.e14038",
+     "takeaway": "Epilepsy in glioblastoma patients is associated with favorable molecular subtypes and improved survival, with levetiracetam being the preferred treatment for tumor-related epilepsy management.",
+     "study_type": "meta-analysis",
+     "citations": 0
+    },
+    {
+     "title": "Levetiracetam and valproic acid in glioma: antiseizure and potential antineoplastic effects",
+     "year": 2025,
+     "journal": "Future Oncology",
+     "url": "https://consensus.app/papers/levetiracetam-and-valproic-acid-in-glioma-antiseizure-and-khalili-walbert/w:69c663f6-faf1-4189-aa5a-89e2ebb6d3b8/?utm_source=publicapi",
+     "doi": "10.1080/14796694.2025.2450215",
+     "takeaway": "Levetiracetam and valproic acid may enhance seizure control in glioma patients, potentially increasing overall survival and potentially enhancing anticancer effects.",
+     "study_type": "literature review",
+     "citations": 6
+    }
+   ]
+  }
+ ]
 }
