@@ -86,6 +86,16 @@ const POSITIVE = [
 ].join("\n");
 const RETAINED = "MLH1, MSH2, MSH6 and PMS2: retained (intact nuclear expression)";
 
+// Lab phrasing from molecular reports: negatives written as "not detected", and a test not done is not a result.
+const LAB = `Results: IDH1 R132H mutation detected.
+1p/19q codeletion: not detected.
+CDKN2A/B homozygous deletion: not detected.
+MGMT promoter: methylated.`;
+const LAB_YES = `IDH1 R132H mutation detected.
+1p/19q codeletion: detected.`;
+const LAB_GUARD = `IDH1 R132H mutation detected.
+No 1p/19q codeletion testing was performed.
+CDKN2A/B deletion: not tested.`;
 const out = {
   lint: ev.rows.flatMap((r) => E.lintCond(r.applies).map((p) => `${r.id}: ${p}`)),
   fields: Object.keys(E.FIELDS),
@@ -100,6 +110,10 @@ const out = {
   negated: full(NEGATED),
   positive: full(POSITIVE),
   retained: full(RETAINED),
+  lab_phrasing: full(LAB),
+  lab_yes: full(LAB_YES),
+  lab_guard: full(LAB_GUARD),
+  idh_phrasings: Object.fromEntries(["IDH1 R132H mutation detected.", "IDH1 R132H mutant", "IDH1 mutation: detected", "IDH2 R172K mutation detected", "IDH1 R132H immunohistochemistry: positive", "No IDH1 or IDH2 mutation detected", "IDH1/2 mutation: not detected", "IDH1 R132H immunohistochemistry: negative", "IDH1 R132H mutation detected; IDH2 mutation: not detected", "IDH1 R132H mutation not detected", "No IDH1 R132H mutation detected.", "Mutation analysis for IDH1 was not performed.", "IDH1 mutation status: pending"].map((t) => [t, extractProfile(t).profile.idh ?? null])),
   asks_case3: asks(caseText, c3.overrides, c3),
   asks_case3_changed: asks(caseText, { ...c3.overrides, mgmt: "unmethylated" }, c3, ["mgmt"]),
   asks_sample: asks(SAMPLE),

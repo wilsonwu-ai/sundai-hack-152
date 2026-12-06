@@ -235,4 +235,10 @@ out.garbage_deserialize = {
   goodStillOk: V.deserialize(JSON.stringify(good)) !== null,
 };
 
+{
+  const s2 = V.createStore ? V.createStore() : { versions: [], current: null, docs: {} };
+  const kept = V.addVersion(s2, { kind: "start", label: "Case started: 1 file", docIds: ["d1"], skipped: [{ name: "a.heic", chip: "Could not read", tone: "bad", detail: "x" }] });
+  const plain = V.addVersion(s2, { kind: "files", label: "Added 1 file", docIds: ["d1", "d2"] });
+  out.skipped = { kept: kept.skipped, plain: plain.skipped };
+}
 console.log(JSON.stringify(out));

@@ -278,3 +278,9 @@ def test_files_are_clean():
     for f in FILES:
         src = f.read_text(encoding="utf-8")
         assert "fetch(" not in src and "document." not in src and "window." not in src and "console." not in src, f
+
+
+
+def test_version_keeps_files_that_were_not_read(m):
+    assert m["skipped"]["kept"] == [{"name": "a.heic", "chip": "Could not read", "tone": "bad", "detail": "x"}]
+    assert m["skipped"]["plain"] == []
