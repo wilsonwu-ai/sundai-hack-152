@@ -18,6 +18,23 @@ Other commands: `python -m second_look_research context` prints exactly what is 
 `python -m second_look_research ask "question" --yes` runs one investigation in the terminal.
 Tests (offline, scripted model): `python -m pytest -q tests/test_research.py`.
 
+## Hosting it so the GitHub Pages link works
+
+The page on GitHub Pages calls the hosted server named in `research.html` (`window.SLR_API_URL`). `render.yaml` defines
+it as the `second-look-research` service. To deploy:
+
+1. In Render, choose New > Blueprint and select this repository. Render reads `render.yaml`.
+2. When asked, set `ANTHROPIC_API_KEY` (a key you can revoke, with a spend limit set in the Claude Console) and
+   `SLR_ACCESS_CODE` (any passphrase; give it to whoever runs the demo).
+3. Check the service URL. If it is not `https://second-look-research.onrender.com`, put the real one in
+   `window.SLR_API_URL` in `docs/second-look/research.html`.
+
+What protects the key: every API call except `/api/status` needs the access code, at most `SLR_MAX_RUNS_PER_DAY`
+investigations run per UTC day (15 in `render.yaml`), only one runs at a time, and browsers may call the API only from
+`SLR_ALLOWED_ORIGINS`. The server refuses to listen beyond 127.0.0.1 without an access code. On Render's free plan the
+server sleeps after about 15 idle minutes (the first request then takes up to a minute) and its disk is not kept, so
+the notebook, map and agenda start fresh after it sleeps or redeploys.
+
 ## How one investigation runs
 
 1. **Case facts** (`context.py`). Built at run time from `docs/second-look/data/case3.json`. Each fact has an id, a
