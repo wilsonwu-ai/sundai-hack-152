@@ -36,6 +36,7 @@ footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w
 @media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
+nav.pages a { display: inline-block; padding-block: 6px; } /* 24px+ tap targets (WCAG 2.5.8) */
 @media (max-width: 640px) { .cases { grid-template-columns: 1fr; } }
 </style>
 </head>
