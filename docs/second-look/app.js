@@ -9,6 +9,7 @@ const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 const MRI_API = window.MRI_API_URL || "/api/mri";
+const MRI_API_CONFIGURED = Boolean(window.MRI_API_URL) || !/github\.io$/i.test(location.hostname);
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -271,15 +272,25 @@ async function readFiles(files) {
 // MRI studies are sent to the optional Python service as a background job.
 async function submitScanJob(files) {
   const status = $("#scan-status");
+  const serviceNote = $("#scan-service-note");
   const report = $("#scan-report");
   const link = $("#scan-report-link");
   report.hidden = true;
+  if (!MRI_API_CONFIGURED) {
+    serviceNote.textContent = "This public GitHub Pages site has no MRI processing service connected. Run scripts/mri_server.py locally or configure window.MRI_API_URL for a deployed API.";
+    status.textContent = "Scan processing is unavailable on this webpage.";
+    return;
+  }
+  serviceNote.textContent = "";
   status.textContent = `Uploading ${files.length} file${files.length === 1 ? "" : "s"}…`;
   const body = new FormData();
   files.forEach((file) => body.append("files", file, file.name));
   try {
     const response = await fetch(`${MRI_API}/jobs`, { method: "POST", body });
-    if (!response.ok) throw new Error(`upload failed (${response.status})`);
+    if (!response.ok) {
+      if (response.status === 404) throw new Error("MRI processing service is not connected");
+      throw new Error(`upload failed (${response.status})`);
+    }
     const job = await response.json();
     const statusUrl = `${MRI_API}/jobs/${job.job_id}`;
     const reportUrl = `${MRI_API}/jobs/${job.job_id}/report`;

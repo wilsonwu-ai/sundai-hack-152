@@ -161,6 +161,7 @@
   <div class="panel" id="panel-scans" role="tabpanel" aria-labelledby="tab-scans" hidden>
     <p>Select a DICOM study folder, NIfTI file, or radiology report. The files are sent to the configured MRI review service and processed in the background.</p>
     <p class="mini muted">The service returns metadata and report-based review notes. It does not diagnose from image pixels. Do not upload scans unless your care team has approved the workflow.</p>
+    <p id="scan-service-note" class="mini muted"></p>
     <p><label class="file"><span class="btn">Choose scans</span><input type="file" id="scan-files" accept=".dcm,.nii,.nii.gz,application/dicom,application/gzip,application/pdf,text/plain" multiple webkitdirectory directory></label></p>
     <p id="scan-status" class="mini" role="status" aria-live="polite"></p>
     <p id="scan-report" class="scan-report" hidden><a class="btn" id="scan-report-link" target="_blank" rel="noopener">Open MRI summary report</a></p>
