@@ -56,7 +56,7 @@ const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", ove
 
 // ---------- data ----------
 function logTransaction(method, url, status, detail = "") {
-  const entry = `[${new Date().toISOString()}] ${method} ${url} ${status}${detail ? ` — ${detail}` : ""}`;
+  const entry = `[${new Date().toISOString()}] ${method} ${url} ${status}${detail ? `: ${detail}` : ""}`;
   state.transactions.push(entry);
   const log = $("#transaction-log");
   if (log) log.textContent = state.transactions.join("\n");
@@ -551,7 +551,7 @@ function orchestratorReply(text, selected) {
   if (/\b(file|files|source|sources|where (did|does) this come from|which (file|line|code)|line number|path)\b/i.test(text)) {
     return [
       "This sentence is assembled at runtime; it is not copied verbatim from one file.",
-      "Underlying report line: docs/second-look/data/case3.json:36 — “BRAF p.V600E - negative”.",
+      "Underlying report line: docs/second-look/data/case3.json:36, “BRAF p.V600E - negative”.",
       "Test interpretation: docs/second-look/pathology.js:29-33 maps that result to “Negative: this target is absent.”",
       "Sentence assembly: docs/second-look/app.js:317-323, in enoughToDecide().",
       "The prewritten Case 3 seat summary is also in docs/second-look/data/seats.json:2-9.",

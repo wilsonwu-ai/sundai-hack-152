@@ -12,6 +12,7 @@
 .links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
+nav.pages a { display: inline-block; padding-block: 6px; } /* 24px+ tap targets (WCAG 2.5.8) */
 .star { display: inline-block; width: 1.5em; color: var(--w-accent); }
 ol.tight li, ul.tight li { margin: .45em 0; }
 .callout { margin: 24px 0; }
