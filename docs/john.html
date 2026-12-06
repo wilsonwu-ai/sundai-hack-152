@@ -13,6 +13,10 @@
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
 nav.pages a { display: inline-block; padding-block: 6px; } /* 24px+ tap targets (WCAG 2.5.8) */
+nav.pages .md-cta { margin-left: auto; background: var(--w-navy); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+nav.pages .md-cta:hover { filter: brightness(1.15); }
+nav.pages .md-cta:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+nav.pages .md-cta .md-cta-sub { font-weight: 400; opacity: .85; }
 .star { display: inline-block; width: 1.5em; color: var(--w-accent); }
 ol.tight li, ul.tight li { margin: .45em 0; }
 .callout { margin: 24px 0; }
@@ -26,7 +30,7 @@ footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w
 <body class="w-article">
 <main>
 
-<nav class="pages" aria-label="Pages from this hack"><a href="index.html">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html" aria-current="page">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+<nav class="pages" aria-label="Pages from this hack"><a href="index.html">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html" aria-current="page">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a class="md-cta" href="md/">Second Look MD <span class="md-cta-sub">for doctors</span></a></nav>
 
 <p class="kicker">Sundai Hack 152 · Harvard i-lab · December 6, 2026</p>
 <h1>Re-testing John's candidate genes, one copy at a time</h1>

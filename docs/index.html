@@ -12,6 +12,10 @@
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
 nav.pages a { display: inline-block; padding-block: 6px; } /* 24px+ tap targets (WCAG 2.5.8) */
+nav.pages .md-cta { margin-left: auto; background: var(--w-navy); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+nav.pages .md-cta:hover { filter: brightness(1.15); }
+nav.pages .md-cta:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+nav.pages .md-cta .md-cta-sub { font-weight: 400; opacity: .85; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 10px; }
 .proj { display: block; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 14px 18px 16px; text-decoration: none; color: inherit; }
 a.proj { transition: border-color .15s, box-shadow .15s, transform .15s; }
@@ -32,7 +36,7 @@ footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w
 <body class="w-article">
 <main>
 
-<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a class="md-cta" href="md/">Second Look MD <span class="md-cta-sub">for doctors</span></a></nav>
 
 <p class="kicker">Sundai Hack 152 · Harvard i-lab · December 6, 2026</p>
 <h1>Three cases, one day</h1>
@@ -43,6 +47,7 @@ footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w
 <a class="proj" href="john.html"><span class="who">John · undiagnosed</span><strong>His candidate genes, one copy at a time</strong><span class="body">A check of the 2019 hackathon's candidate genes in his near-complete genome, against today's ClinVar, with structural variants and the hard-to-read RCCX region. Contributed to his open project on AIdoGood.</span><em>Open the genome check</em></a>
 <a class="proj" href="gbm-review.html"><span class="who">Jyothi's case · a fellow hacker's mother</span><strong>Preparing for the review after glioblastoma treatment</strong><span class="body">A cited guide to the markers, targetable findings and immunotherapy trials, the questions to bring, and a clinical-trial finder. The family's personal brief stays private.</span><em>Open the research</em></a>
 <a class="proj" href="second-look/"><span class="who">Part 2 · the Jyothi's case team</span><strong>Second Look: an AI tumor board for families</strong><span class="body">Drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. It runs in the browser; the live demo uses Jyothi's de-identified results.</span><em>Open Second Look</em></a>
+<a class="proj" href="md/"><span class="who">For doctors · new</span><strong>Second Look MD: one workspace for the whole case</strong><span class="body">Attach every scan and report, see at a glance what is still missing, and get a one-page answer first. Branch it with what-ifs as new results arrive; every version is kept, so you can go back to any earlier point. Files stay in the browser.</span><em>Open Second Look MD</em></a>
 </div>
 
 <h2>How we worked</h2>

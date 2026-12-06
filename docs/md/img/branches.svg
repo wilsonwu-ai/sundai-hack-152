@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="t d">
+<title id="t">How Second Look MD keeps every version</title>
+<desc id="d">A tree of versions grows one node at a time: the demo case, a what-if on MGMT, a what-if on true progression. Then the doctor goes back to the first version, and new work branches from it while the later versions stay in the tree.</desc>
+<style>
+  .edge { fill: none; stroke: #9AA6B5; stroke-width: 2; }
+  .node rect { fill: #FFFFFF; stroke: #D5DCE5; stroke-width: 1.5; }
+  .node.cur rect { fill: #0A2942; stroke: #0A2942; }
+  .node text { font: 600 13px "Public Sans", "Helvetica Neue", Arial, sans-serif; fill: #14212F; }
+  .node .meta { font: 500 11px "Public Sans", "Helvetica Neue", Arial, sans-serif; fill: #4C5A6B; }
+  .node.cur text, .node.cur .meta { fill: #FFFFFF; }
+  .cap { font: 600 14px "Public Sans", "Helvetica Neue", Arial, sans-serif; fill: #0A2942; }
+  .note { font: 500 12px "Public Sans", "Helvetica Neue", Arial, sans-serif; fill: #4C5A6B; }
+  .back { fill: none; stroke: #A8481B; stroke-width: 2.5; stroke-dasharray: 6 5; }
+  .s1, .s2, .s3, .s4, .s5, .s6 { opacity: 0; animation: 14s linear infinite; }
+  .s1 { animation-name: in1; } .s2 { animation-name: in2; } .s3 { animation-name: in3; }
+  .s4 { animation-name: in4; } .s5 { animation-name: in5; } .s6 { animation-name: in6; }
+  @keyframes in1 { 0%, 2% { opacity: 0; } 5%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes in2 { 0%, 14% { opacity: 0; } 18%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes in3 { 0%, 28% { opacity: 0; } 32%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes in4 { 0%, 44% { opacity: 0; } 48%, 62% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes in5 { 0%, 60% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes in6 { 0%, 74% { opacity: 0; } 78%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .s1, .s2, .s3, .s4, .s5, .s6 { animation: none; opacity: 1; }
+  }
+</style>
+<rect width="720" height="300" fill="#F5F7FA"/>
+<text class="cap" x="24" y="34">Every file or what-if adds a version. Going back never deletes one.</text>
+
+<g class="s2"><path class="edge" d="M196 110 C 230 110, 230 110, 260 110"/></g>
+<g class="s3"><path class="edge" d="M460 110 C 480 110, 480 110, 500 110"/></g>
+<g class="s5"><path class="back" d="M108 140 C 108 200, 180 214, 260 214"/></g>
+<g class="s6"><path class="edge" d="M436 214 C 470 214, 470 214, 500 214"/></g>
+
+<g class="s1 node"><rect x="20" y="80" width="176" height="60" rx="10"/><text class="meta" x="36" y="104">v1 · 23:52</text><text x="36" y="124">Demo case loaded</text></g>
+<g class="s2 node"><rect x="260" y="80" width="200" height="60" rx="10"/><text class="meta" x="276" y="104">v2 · 00:14</text><text x="276" y="124">What if MGMT unmethylated</text></g>
+<g class="s3 node"><rect x="500" y="80" width="196" height="60" rx="10"/><text class="meta" x="516" y="104">v3 · 03:40</text><text x="516" y="124">What if true progression</text></g>
+
+<g class="s4"><rect x="14" y="74" width="188" height="72" rx="14" fill="none" stroke="#A8481B" stroke-width="3"/><text class="note" x="126" y="170">05:02 · preview v1, then Continue from here</text></g>
+
+<g class="s5 node"><rect x="260" y="184" width="176" height="60" rx="10"/><text class="meta" x="276" y="208">v4 · 05:03</text><text x="276" y="228">Back to v1</text></g>
+<g class="s6 node cur"><rect x="500" y="184" width="196" height="60" rx="10"/><text class="meta" x="516" y="208">v5 · 05:10</text><text x="516" y="228">Added an MRI report</text></g>
+<g class="s6"><text class="note" x="500" y="270">v2 and v3 are still in the tree.</text></g>
+</svg>
