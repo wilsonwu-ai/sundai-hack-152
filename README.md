@@ -182,6 +182,7 @@ Glioblastoma is the most common malignant primary brain tumor in adults, and mos
 - **Five research seats** (genomics, immunotherapy, treatment, living well, trials and access) each pulled evidence with exact quotes. `scripts/second_look_evidence.py` then fetched every source (PubMed, FDA, ClinicalTrials.gov) and checked every quote word for word. Two review agents read every claim against its source; each fix they proposed was checked against the source in code before it went in, and a skeptic seat names the weakest advice.
 - **Every recommendation carries a realism tag:** standard care, worth asking, ask about cost, trial only, tested and did not help, or unproven.
 - **The results read in order**, each step feeding the next: pathology (what was tested, what each test looks for, what it means), what was never tested, a drug target or a case for immunotherapy, treatment and timing, living well and fringe ideas, trials and access, then a plan for the visit with a printable question sheet.
+- **Background for awareness**: what people notice first, why the tumor causes it (a brain diagram with five numbered effects) and how common it is, from 26 facts each matched word for word against its source (`docs/second-look/data/facts.json`). A test fails if the section shows a number that no checked quote backs.
 
 ### Result
 
