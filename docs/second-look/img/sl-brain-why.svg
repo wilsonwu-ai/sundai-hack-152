@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="slb-title slb-desc" stroke-linecap="round" stroke-linejoin="round">
+<title id="slb-title">What glioblastoma does in the brain, and why</title>
+<desc id="slb-desc">A side view of the brain inside the skull, facing left, with the frontal, parietal, temporal and occipital lobes and the cerebellum labelled. The parietal lobe is shaded. In it sits a dark tumor ringed by a pale zone of swelling, with small dots of tumor cells beyond the swelling. Arrows from the swelling press against the skull, and a spark beside the tumor marks a seizure. Numbered markers one to five match the list beside the picture: pressure, swelling, seizures, the work of the parietal lobe, and cells beyond the edge.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<defs>
+<clipPath id="slb-clip"><path id="slb-cerebrum" d="M112 210C106 146 148 92 220 74C282 58 362 54 422 74C488 94 534 148 528 208C525 246 503 276 470 284C442 290 412 290 386 294C350 316 290 320 252 304C225 294 216 274 220 256C190 260 150 254 128 240C117 233 112 222 112 210Z"/></clipPath>
+<marker id="slb-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#0A2942" stroke="none"/></marker>
+</defs>
+<rect x="0" y="0" width="640" height="400" fill="#E6ECF3" stroke="none"/>
+<path d="M126 284C102 266 88 240 88 210C86 130 142 64 222 46C292 30 372 30 438 50C512 72 558 134 554 210C552 254 538 296 516 326C492 360 446 372 404 370" fill="none" stroke="#7D8FA3" stroke-width="3"/>
+<text x="563" y="146" font-size="15" font-weight="600" fill="#4A5D72" text-anchor="start">skull</text>
+<path d="M350 296C354 326 358 358 364 392L390 392C386 358 382 326 380 296Z" fill="#FFFFFF" stroke="#0A2942" stroke-width="2"/>
+<path d="M392 296C412 280 474 276 500 292C522 308 508 342 470 348C430 354 390 340 386 318C384 308 386 300 392 296Z" fill="#FFFFFF" stroke="#0A2942" stroke-width="2"/>
+<path d="M398 314C430 306 474 306 500 312M404 330C434 324 470 326 492 332" fill="none" stroke="#9AA8B8" stroke-width="1.5"/>
+<path d="M112 210C106 146 148 92 220 74C282 58 362 54 422 74C488 94 534 148 528 208C525 246 503 276 470 284C442 290 412 290 386 294C350 316 290 320 252 304C225 294 216 274 220 256C190 260 150 254 128 240C117 233 112 222 112 210Z" fill="#FFFFFF" stroke="none"/>
+<g clip-path="url(#slb-clip)">
+<path d="M322 0L452 0L455 86C462 150 470 218 470 228C438 226 404 224 374 220C344 223 314 228 288 234C302 168 318 112 322 61Z" fill="#CBD8E6" stroke="none"/>
+<path d="M322 61C318 112 302 168 288 234M223 254C270 238 322 226 374 220M455 86C462 150 470 218 474 290M374 220C404 224 438 226 470 228" fill="none" stroke="#8A9BAE" stroke-width="1.8"/>
+<path d="M392 98C422 96 450 118 450 150C452 182 428 206 394 208C358 210 334 188 334 156C332 122 360 100 392 98Z" fill="#F6E4D6" stroke="#A8481B" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M392 124C411 121 423 137 421 153C421 171 405 181 390 179C371 179 361 165 363 150C363 134 377 125 392 124Z" fill="#0A2942" stroke="none"/>
+</g>
+<path d="M112 210C106 146 148 92 220 74C282 58 362 54 422 74C488 94 534 148 528 208C525 246 503 276 470 284C442 290 412 290 386 294C350 316 290 320 252 304C225 294 216 274 220 256C190 260 150 254 128 240C117 233 112 222 112 210Z" fill="none" stroke="#0A2942" stroke-width="2.5"/>
+<g fill="#FFFFFF" stroke="#A8481B" stroke-width="2">
+<circle cx="344" cy="100" r="3.6"/><circle cx="318" cy="190" r="3.6"/><circle cx="364" cy="226" r="3.6"/><circle cx="430" cy="222" r="3.6"/><circle cx="462" cy="182" r="3.6"/><circle cx="466" cy="128" r="3.6"/><circle cx="446" cy="98" r="3.6"/>
+</g>
+<path d="M404 98L417 47M442 122L490 86" fill="none" stroke="#0A2942" stroke-width="2.5" marker-end="url(#slb-head)"/>
+<path d="M324 118L311 142L320 142L311 166L335 136L325 136L333 118Z" fill="#0A2942" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="392" y="157" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">tumor</text>
+<text x="392" y="199" font-size="13" font-weight="600" fill="#0A2942" text-anchor="middle">swelling</text>
+<text x="170" y="178" font-size="18" font-weight="600" fill="#4A5D72" text-anchor="middle">Frontal</text>
+<text x="300" y="282" font-size="18" font-weight="600" fill="#4A5D72" text-anchor="middle">Temporal</text>
+<path d="M500 250L568 282" fill="none" stroke="#7D8FA3" stroke-width="1.5"/><text x="572" y="294" font-size="15" font-weight="600" fill="#4A5D72" text-anchor="start">Occipital</text>
+<text x="458" y="394" font-size="15" font-weight="600" fill="#4A5D72" text-anchor="middle">Cerebellum</text>
+<text x="330" y="26" font-size="18" font-weight="750" fill="#0A2942" text-anchor="middle">Parietal lobe</text>
+<path d="M346 33L364 84" fill="none" stroke="#0A2942" stroke-width="1.5"/>
+<g font-size="15" font-weight="800" text-anchor="middle">
+<circle cx="462" cy="32" r="13" fill="#FFFFFF" stroke="#A8481B" stroke-width="2"/><text x="462" y="37.5" fill="#A8481B">1</text>
+<circle cx="346" cy="214" r="13" fill="#FFFFFF" stroke="#A8481B" stroke-width="2"/><text x="346" y="219.5" fill="#A8481B">2</text>
+<circle cx="290" cy="128" r="13" fill="#FFFFFF" stroke="#A8481B" stroke-width="2"/><text x="290" y="133.5" fill="#A8481B">3</text>
+<circle cx="256" cy="21" r="13" fill="#FFFFFF" stroke="#A8481B" stroke-width="2"/><text x="256" y="26.5" fill="#A8481B">4</text>
+<circle cx="494" cy="148" r="13" fill="#FFFFFF" stroke="#A8481B" stroke-width="2"/><text x="494" y="153.5" fill="#A8481B">5</text>
+</g>
+</svg>

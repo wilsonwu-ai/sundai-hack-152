@@ -189,3 +189,38 @@ table.evidence td:first-child { white-space: nowrap; font-weight: 600; color: va
 .glance td, .glance th { font-size: .9375rem; }
 #evidence > details > summary { font-size: 1.05rem; margin: 6px 0 4px; }
 .flash { outline: 3px solid var(--w-accent); outline-offset: 3px; }
+
+/* The tumor: first symptoms, why, and how common (single-series charts: navy on the navy tint, labels carry identity) */
+.tumor .lead { max-width: 70ch; }
+.tumor h3 { margin: 30px 0 12px; }
+.chart { margin: 0; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 10px; padding: 16px 18px 14px; }
+.chart figcaption { font-size: .9375rem; line-height: 1.45; color: var(--w-muted); margin: 0 0 12px; }
+.chart .ch { display: block; font: 700 1.0625rem/1.35 var(--w-font); color: var(--w-navy); margin-bottom: 2px; }
+ul.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+ul.bars li { display: grid; grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr) 3.6rem; align-items: center; gap: 10px; font-size: .9375rem; line-height: 1.3; }
+ul.bars li.sub { display: block; font: 700 .75rem/1.2 var(--w-font); letter-spacing: .08em; text-transform: uppercase; color: var(--w-muted); margin-top: 6px; }
+.bt { display: block; height: 14px; background: var(--w-navy-tint); border-radius: 0 4px 4px 0; }
+.bf { display: block; height: 100%; width: calc(var(--v) * 1%); min-width: 2px; background: var(--w-navy); border-radius: 0 4px 4px 0; }
+.bv { font-weight: 700; color: var(--w-ink); text-align: right; font-variant-numeric: tabular-nums; }
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.why figure { margin: 0; }
+.why img { display: block; width: 100%; height: auto; border: 1px solid var(--w-line); border-radius: 10px; }
+.why figcaption { margin-top: 6px; }
+ol.why-list { list-style: none; margin: 0; padding: 0; counter-reset: why; display: grid; gap: 14px; }
+ol.why-list li { counter-increment: why; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; font-size: 1rem; line-height: 1.55; }
+ol.why-list li::before { content: counter(why); width: 26px; height: 26px; margin-top: 1px; border: 2px solid var(--w-accent); border-radius: 50%; color: var(--w-accent); font: 800 .875rem/22px var(--w-font); text-align: center; background: var(--w-surface); }
+ul.tiles { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+ul.tiles li { background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 10px; padding: 14px 16px; }
+.tl { display: block; font-size: .875rem; line-height: 1.35; color: var(--w-muted); }
+.tv { display: block; font: 700 2.25rem/1.15 var(--w-font); color: var(--w-navy); margin: 6px 0 2px; }
+.ts { display: block; font-size: .8125rem; line-height: 1.35; color: var(--w-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; }
+ul.meters { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+ul.meters li { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem; column-gap: 10px; row-gap: 5px; font-size: .9375rem; line-height: 1.35; }
+.ml { grid-column: 1; }
+.mt { grid-column: 1; display: block; height: 10px; background: var(--w-navy-tint); border-radius: 5px; }
+.mf { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--w-navy); border-radius: 5px; }
+ul.meters .bv { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.aware { font-size: 1.0625rem; border-left: 4px solid var(--w-accent); padding: 4px 0 4px 14px; margin: 22px 0 8px; max-width: 70ch; }
+@media (max-width: 860px) { .why, .two { grid-template-columns: 1fr; } ul.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { ul.bars li { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 3.2rem; gap: 8px; font-size: .875rem; } .tv { font-size: 1.875rem; } }
