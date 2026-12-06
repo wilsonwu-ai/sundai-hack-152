@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: second-look-mri
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MRI_ALLOWED_ORIGINS
+        value: https://wilsonwu-ai.github.io

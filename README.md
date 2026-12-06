@@ -48,7 +48,14 @@ pip install -e '.[imaging,web]'
 python3 scripts/mri_server.py
 ```
 
-Then open `http://127.0.0.1:8000/second-look/` from a static server serving `docs/`, or set `window.MRI_API_URL` to the deployed API base URL. The service is intentionally a small prototype: add authentication, HTTPS, encrypted storage, retention limits, and an approved cloud deployment before using real patient scans.
+Then open `http://127.0.0.1:8000/second-look/`. For a cloud deployment, this repository includes `Dockerfile` and `render.yaml`:
+
+1. Create a Render Web Service from this repository using the included Blueprint.
+2. Wait for `/health` to return `{"status":"ok"}` and copy the service URL.
+3. In `docs/second-look/index.html`, uncomment the `window.MRI_API_URL` example near the bottom and replace it with `https://YOUR-SERVICE.onrender.com/api/mri`.
+4. Commit and push that frontend change so GitHub Pages uses the backend.
+
+The service is intentionally a small prototype: add authentication, HTTPS, encrypted storage, retention limits, and a durable queue/object store before using real patient scans.
 
 ---
 
