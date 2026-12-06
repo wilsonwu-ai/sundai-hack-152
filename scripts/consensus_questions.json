@@ -1,5 +1,5 @@
 {
- "note": "Generic clinical questions behind the Second Look MD branches. No patient data. Run: python3 scripts/consensus_cli.py batch scripts/consensus_questions.json --out docs/md/data/consensus.json Six questions (molecular grading, temozolomide duration, late changes after protons, lymphopenia, regorafenib, antiseizure choice) were added from the team's review rehearsal.",
+ "note": "Generic clinical questions behind the Second Look MD branches. No patient data. Run: python3 scripts/consensus_cli.py batch scripts/consensus_questions.json --out docs/md/data/consensus.json Six questions (molecular grading, temozolomide duration, late changes after protons, lymphopenia, regorafenib, antiseizure choice) were added from the team's review rehearsal. Five questions for IDH-mutant gliomas (CDKN2A/B and grade, temozolomide after radiation for grade 3 astrocytoma, PCV for oligodendroglioma, vorasidenib for grade 2, guidelines) were added so an uploaded case that is not glioblastoma also gets sourced answers.",
  "items": [
   {
    "id": "molecular-gbm-grading",
@@ -137,6 +137,71 @@
     "setting": [
      "chemoradiation",
      "maintenance"
+    ]
+   }
+  },
+  {
+   "id": "idh-astro-cdkn2ab-grade",
+   "question": "In an IDH-mutant astrocytoma, how does a CDKN2A/B homozygous deletion change the grade and the outlook?",
+   "query": "CDKN2A/B homozygous deletion IDH-mutant astrocytoma grade survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "no"
+    ]
+   }
+  },
+  {
+   "id": "idh-astro-adjuvant-tmz",
+   "question": "For a grade 3 IDH-mutant astrocytoma, does temozolomide after radiation improve survival?",
+   "query": "adjuvant temozolomide after radiotherapy anaplastic astrocytoma 1p/19q non-codeleted IDH mutant overall survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "no"
+    ],
+    "grade": [
+     "3"
+    ]
+   }
+  },
+  {
+   "id": "oligo-rt-pcv",
+   "question": "For a 1p/19q-codeleted oligodendroglioma, how much does adding PCV chemotherapy to radiation help?",
+   "query": "radiotherapy plus PCV chemotherapy 1p/19q codeleted anaplastic oligodendroglioma long-term overall survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "codel_1p19q": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "idh-grade2-vorasidenib",
+   "question": "After surgery alone for a grade 2 IDH-mutant glioma, does vorasidenib delay progression?",
+   "query": "vorasidenib grade 2 IDH-mutant glioma progression-free survival",
+   "when": {
+    "idh": [
+     "mutant"
+    ],
+    "grade": [
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "idh-glioma-guideline",
+   "question": "What do current guidelines recommend for adults with an IDH-mutant glioma?",
+   "query": "guideline therapy diffuse astrocytic and oligodendroglial tumors in adults",
+   "when": {
+    "idh": [
+     "mutant"
     ]
    }
   },

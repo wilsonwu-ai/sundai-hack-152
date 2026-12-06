@@ -153,6 +153,16 @@ def test_consensus_matching(out):
     assert c["nullData"] == []
 
 
+def test_consensus_covers_idh_mutant_cases(out):
+    r = out["consensusReal"]
+    # the demo case (IDH-wildtype) shows exactly what it showed before the IDH-mutant questions were added
+    assert r["demo"] == ["molecular-gbm-grading", "mgmt-methylated", "proton", "pseudoprogression", "ttfields", "lymphopenia"]
+    assert r["astro3"] == ["mgmt-methylated", "idh-astro-cdkn2ab-grade", "idh-astro-adjuvant-tmz", "idh-glioma-guideline", "antiseizure-choice"]
+    assert r["astro2"] == ["idh-astro-cdkn2ab-grade", "idh-grade2-vorasidenib", "idh-glioma-guideline", "antiseizure-choice"]
+    assert r["oligo3"] == ["oligo-rt-pcv", "idh-glioma-guideline", "antiseizure-choice"]
+    assert r["idhOnly"] == ["idh-glioma-guideline", "antiseizure-choice"]
+
+
 def test_plain_text_copy(out):
     t = out["demoText"]
     assert t.startswith("One-pager v1 14:05")
