@@ -74,7 +74,14 @@ Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA,
 
 Full synthetic report, the page every run writes: https://wilsonwu-ai.github.io/sundai-hack-152/report.html
 
-**On Dan's data:** pending. The run happens at the event. Results derived from patient data stay out of this repository under the event's data rules; they are shown live at the demo.
+**On Dan's data:** run at the event, after two input-reading bugs the real files exposed were fixed and covered by tests (a log-scaled column read as linear, and spreadsheet-formatted numbers dropped). Results derived from patient data stay out of this repository under the event's data rules; they are shown live at the demo.
+
+## Also from this hack
+
+Two more pages on the same site, each with its code here:
+
+- **[John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html)** (`scripts/john_check.py`): re-tests candidate genes (TNXB, ALDOB, TTN) one copy at a time in a phased genome assembly, against a local ClinVar file, with structural variants and the RCCX region where TNXB can fuse with TNXA. Offline, standard library only. Results go to John's team privately; none are posted.
+- **[Glioblastoma review prep](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html)** (`scripts/trial_finder.py`): a cited guide for families of adults with newly diagnosed IDH-wildtype glioblastoma (markers, targetable findings, the immunotherapy trials, questions to bring), and a script that pulls recruiting trials from ClinicalTrials.gov and quotes the eligibility lines on MGMT, IDH and timing. No patient data.
 
 ## Install and run
 

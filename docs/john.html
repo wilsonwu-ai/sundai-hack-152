@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-testing John's candidate genes in a phased genome</title>
+<meta name="description" content="An open-source check from Sundai Hack 152: re-test TNXB, ALDOB and TTN copy by copy in a near-complete, two-copy genome assembly, against current ClinVar, with structural variants and the RCCX region. Method only; results go to John's team privately.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="wilson.css">
+<style>
+.w-article main { max-width: 70ch; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
+nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
+.star { display: inline-block; width: 1.5em; color: var(--w-accent); }
+ol.tight li, ul.tight li { margin: .45em 0; }
+.callout { margin: 24px 0; }
+pre { overflow-x: auto; font-size: 13px; line-height: 1.5; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 12px 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--w-line); }
+th { color: var(--w-navy); }
+footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w-line); font-size: 15px; line-height: 1.6; color: var(--w-muted); }
+</style>
+</head>
+<body class="w-article">
+<main>
+
+<nav class="pages" aria-label="Pages from this hack"><a href="index.html">MixCheck: Dan's tumor</a> <a href="john.html" aria-current="page">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+
+<p class="kicker">Sundai Hack 152 · Harvard i-lab · December 6, 2026</p>
+<h1>Re-testing John's candidate genes, one copy at a time</h1>
+<p class="standfirst">In 2019, a hackathon on John's genome pointed at TNXB, a gene in one of the hardest stretches of DNA to read. His new near-complete genome assembly reads both copies of every gene. This check re-tests TNXB and two other candidates against today's evidence. This page explains the method; the results go to John and his research team, not here.</p>
+<p class="links"><a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/scripts/john_check.py">scripts/john_check.py</a> <a href="https://github.com/AIdoGood/john">John's project on AIdoGood</a> <a href="https://github.com/patient-hackathons/Undiagnosed-1">The 2019 hackathon's code</a></p>
+
+<h2><span class="star">S</span>Situation</h2>
+<p>John has Ehlers-Danlos syndrome. Since childhood he has also had severe digestive problems, trouble gaining weight, chronic pain and muscle weakness, which the diagnosis does not explain. He shares his clinical and genomic data for research through the nonprofit Research to the People, and his case is an open volunteer project on <a href="https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1">AIdoGood</a>, mentored by <a href="https://moqri-lab.org">Mahdi Moqri</a>.</p>
+<p>At the 2019 Undiagnosed-1 hackathon, teams flagged TNXB, ALDOB and TTN. Since then John has had his genome assembled from long reads (PacBio HiFi at about 70x and Oxford Nanopore at about 160x) into a near telomere-to-telomere assembly with both copies of each chromosome, plus phased variant calls and three sets of structural variant calls.</p>
+
+<h2><span class="star">T</span>Task</h2>
+<p>For each candidate gene, answer five questions with the new data:</p>
+<ol class="tight">
+<li><strong>Does either copy carry a damaging change?</strong> A premature stop, a frameshift, a broken splice site, or a variant ClinVar classifies as pathogenic.</li>
+<li><strong>Do both copies?</strong> Recessive conditions need a damaging change on each copy, and two changes on the same copy do not count twice.</li>
+<li><strong>Is each call in sequence the assembly reads reliably?</strong> Outside the assembly's confident regions, a missing variant does not mean a normal gene.</li>
+<li><strong>What does ClinVar say today?</strong> Classifications change, and 2019's candidates deserve a re-check against current evidence.</li>
+<li><strong>Is a large rearrangement hiding?</strong> TNXB sits in the RCCX region, a run of near-identical gene copies where a deletion can fuse TNXB with its pseudogene neighbor TNXA. Short reads struggle there; long reads and an assembly should not.</li>
+</ol>
+
+<h2><span class="star">A</span>Action: what the check does</h2>
+<ol class="tight">
+<li><strong>Consequences per copy.</strong> The phased calls ship with a haplotype-aware annotation (bcftools/csq) that records which copy each consequence sits on in a bitmask. The check decodes it and reports each change on copy 1, copy 2 or both, using the canonical Ensembl transcript. A bitmask holds a limited number of consequences, so for long annotations the copy is read from the genotype instead, and the report marks those rows. Before use, the decoding was checked against the genotypes, which record the same information independently.</li>
+<li><strong>Confident regions.</strong> Every call and every coding base is checked against the assembly's confident regions, and the report gives the share of each gene's coding sequence they cover.</li>
+<li><strong>ClinVar, locally.</strong> A downloaded ClinVar file is read on the same machine, so no variant from John's genome is sent anywhere. Single-base changes match exactly; an insertion or deletion also matches when the same sequence is changed a few bases away, which is how one event can be written in a repeat. Those matches are labeled.</li>
+<li><strong>Structural variants.</strong> Deletions and insertions of 50 bases or more come from the assembly comparison and from two read-based callsets. Each is tested against the gene's exons.</li>
+<li><strong>The RCCX region.</strong> Events of 20 kb or more between C4A and TNXB are classified by where they break: a TNXA-to-TNXB deletion is the fusion that disables TNXB, a CYP21A1P-to-CYP21A2 deletion is the classic CYP21A2 fusion, and a C4A-to-C4B deletion removes one module and leaves the genes intact.</li>
+<li><strong>Two answers per gene.</strong> A verdict on both copies, and the ClinVar pathogenic records in the gene that John does not carry and that sit in confident sequence, so "nothing found" means something.</li>
+</ol>
+<p>It runs offline, uses only Python's standard library, and finishes in about ten seconds for the three genes. Gene coordinates come from a separate script that sends only gene symbols to Ensembl. Tests run on made-up genes and alleles.</p>
+<pre>python -I scripts/fetch_genes.py ALDOB TTN TNXB CYP21A2 C4A C4B TNXA CYP21A1P --out data/annotation/genes.json
+python -I scripts/john_check.py --csq john.csq.vcf.gz --bed john.dip.bed --sv-assembly john.sv50.vcf.gz \
+    --sv-reads hifi=hifi.sniffles.vcf.gz --sv-reads ont=ont.sniffles.vcf.gz --clinvar clinvar.vcf.gz \
+    --annotation data/annotation/genes.json --genes ALDOB,TTN,TNXB --out out/john-check-1</pre>
+<p>The gene list is open: any symbol in the annotation file works, so the same check can sweep a wider panel, for example the genes behind other Ehlers-Danlos types.</p>
+
+<h2><span class="star">R</span>Result</h2>
+<p><strong>The check ran on John's data on December 6.</strong> Under his case's data terms, results derived from his genome are not posted in this repository or on this site; they go to John and the case team through Research to the People. What the run shows, in general terms: each candidate gene gets a per-copy verdict with its evidence, and the 2019 candidates were re-checked against the November 2026 ClinVar release.</p>
+<p class="callout"><strong>Read the output as hypotheses.</strong> A variant's classification is evidence for a clinician to weigh, not a diagnosis. Missense changes without a ClinVar record are listed as uncertain, and the check does not use population frequencies.</p>
+
+<footer class="site">
+<p>Code: <a href="https://github.com/wilsonwu-ai/sundai-hack-152">github.com/wilsonwu-ai/sundai-hack-152</a> (MIT). Data access for John's case is through <a href="https://researchtothepeople.notion.site/john">Research to the People</a>. No patient data and no results derived from it are stored in this repository.</p>
+</footer>
+
+</main>
+</body>
+</html>
