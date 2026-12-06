@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import threading
 import uuid
@@ -16,6 +17,7 @@ except ModuleNotFoundError:  # Running as `python3 scripts/mri_server.py`.
 
 try:
     from fastapi import FastAPI, File, HTTPException, UploadFile
+    from fastapi.middleware.cors import CORSMiddleware
     from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
 except ImportError as exc:  # pragma: no cover - exercised when the optional extra is absent
@@ -30,6 +32,25 @@ executor = ThreadPoolExecutor(max_workers=2)
 jobs: dict[str, dict] = {}
 jobs_lock = threading.Lock()
 app = FastAPI(title="Second Look MRI review")
+allowed_origins = [
+    origin.strip()
+    for origin in os.environ.get(
+        "MRI_ALLOWED_ORIGINS",
+        "https://wilsonwu-ai.github.io",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "second-look-mri"}
 
 
 def _set_job(job_id: str, **values) -> None:
