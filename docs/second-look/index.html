@@ -12,14 +12,14 @@
 </head>
 <body class="sl">
 <a class="skip" href="#main">Skip to the content</a>
-<nav class="pages" aria-label="Pages from this hack"><a href="../index.html">Hack overview</a> <a href="../mixcheck.html">MixCheck: Dan's tumor</a> <a href="../john.html">John's genome check</a> <a href="../gbm-review.html">Glioblastoma review prep</a> <a href="./" aria-current="page">Second Look: case 3</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+<nav class="pages" aria-label="Pages from this hack"><a href="../index.html">Hack overview</a> <a href="../mixcheck.html">MixCheck: Dan's tumor</a> <a href="../john.html">John's genome check</a> <a href="../gbm-review.html">Glioblastoma review prep</a> <a href="./" aria-current="page">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
 
 <header class="hero">
   <div class="hero-text">
-    <p class="kicker">Sundai Hack 152 &middot; Case 3</p>
+    <p class="kicker">Sundai Hack 152 &middot; Jyothi's case</p>
     <h1>Second Look: an AI tumor board for families who do not have one</h1>
     <p class="standfirst">Drop in the scanned reports. Get back what the tumor is, what was never tested, whether any gene in it can be targeted, and a short list of cited questions for the next visit. No doctor reviews these results: they are questions to bring to yours.</p>
-    <p class="cta"><a class="btn" href="#results">See Case 3</a> <a class="btn ghost" href="#try">Read my reports</a></p>
+    <p class="cta"><a class="btn" href="#results">See Jyothi's case</a> <a class="btn ghost" href="#try">Read my reports</a></p>
     <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg> Your files never leave your browser. No account, no upload. Not medical advice: bring it to your care team.</p>
   </div>
   <figure class="hero-loop">
@@ -44,7 +44,7 @@
 <section id="story" aria-labelledby="story-h">
   <h2 id="story-h">The story, in four parts</h2>
   <div class="star"><p class="star-l" aria-hidden="true">S</p><div><h3>Situation</h3>
-    <p>Glioblastoma is the most common malignant brain tumor, and most families meet it with a pile of scanned reports. Case 3 is one of them: six reports from two labs, a tumor in the parietal lobe, radiation and temozolomide under way, and a review coming up. Her family found that pasting everything into one chat window produced long, generic answers a doctor would not act on.</p>
+    <p>Glioblastoma is the most common malignant brain tumor, and most families meet it with a pile of scanned reports. Jyothi's case is one of them: six reports from two labs, a tumor in the parietal lobe, radiation and temozolomide under way, and a review coming up. Her family found that pasting everything into one chat window produced long, generic answers a doctor would not act on.</p>
     <p>So the first problem is reading. The reports are scans. Second Look reads the text layer of each PDF in the browser, falls back to OCR for pages that are only images, and keeps the exact line behind every marker it pulls.</p></div></div>
   <div class="star"><p class="star-l" aria-hidden="true">T</p><div><h3>Task</h3>
     <ol><li>Find any gene the tumor has switched on that a drug can target.</li><li>Decide whether immunotherapy is worth pursuing, and what it would take to know.</li><li>Make it general purpose: any family, any reports, no login, nothing uploaded, realistic about what doctors will do and what costs money.</li></ol></div></div>
@@ -59,7 +59,7 @@
     <ul class="stats"><li><strong>14 of 14</strong> markers read correctly from her six full reports, with the one disagreement between them (her age) flagged. That test runs only on this machine because the reports are private; the public tests use made-up reports.</li>
     <li><strong><span id="stat-checked">62</span> of <span id="stat-rows">62</span></strong> evidence quotes found word for word in their sources, checked in code.</li>
     <li><strong>14 test results</strong> on file settled the diagnosis and the temozolomide question. Only one looked for a drug target.</li></ul>
-    <p>For Case 3 the answer to tasks 1 and 2 is <strong>not yet</strong>: her reports cannot show a drug target or a case for immunotherapy, because the tests that would show one were never run. A broad sequencing panel and a mismatch-repair stain, both on tissue already stored, would show whether a target or a biomarker exists. They may find nothing, and even a positive result may not change treatment now. The results below walk through it step by step.</p></div></div>
+    <p>For Jyothi's case the answer to tasks 1 and 2 is <strong>not yet</strong>: her reports cannot show a drug target or a case for immunotherapy, because the tests that would show one were never run. A broad sequencing panel and a mismatch-repair stain, both on tissue already stored, would show whether a target or a biomarker exists. They may find nothing, and even a positive result may not change treatment now. The results below walk through it step by step.</p></div></div>
 </section>
 
 <section id="tumor" class="wide tumor" aria-labelledby="tumor-h">
@@ -87,7 +87,7 @@
   <div class="why">
     <figure>
       <img src="img/sl-brain-why.svg" alt="A side view of the brain inside the skull. A dark tumor sits in the shaded parietal lobe, ringed by swelling, with dots of tumor cells beyond the swelling, arrows pressing on the skull and a spark marking a seizure. Markers one to five match the list." width="640" height="400" loading="lazy">
-      <figcaption class="mini">An illustration, not a scan. The tumor is drawn in the parietal lobe, where Case 3's tumor is.</figcaption>
+      <figcaption class="mini">An illustration, not a scan. The tumor is drawn in the parietal lobe, where Jyothi's tumor is.</figcaption>
     </figure>
     <ol class="why-list">
       <li><div><strong>Pressure.</strong> The skull cannot stretch. As the tumor grows and the brain around it swells, the pressure inside rises, which can cause headache, nausea, vomiting, sleepiness and problems with vision. Steroids are the usual treatment for this pressure. <span class="refs">(<a href="https://www.ncbi.nlm.nih.gov/books/NBK469987/" rel="noopener">Fernandes 2017</a>)</span></div></li>
@@ -142,14 +142,14 @@
 <section id="try" class="wide" aria-labelledby="try-h">
   <h2 id="try-h">Try it</h2>
   <div class="tabs" role="tablist" aria-label="Choose an input">
-    <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Case 3</button>
+    <button role="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Jyothi's case</button>
     <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">Read my reports</button>
     <button role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="false" tabindex="-1">Paste text</button>
     <button role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1">Fill a form</button>
   </div>
   <div class="panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case">
-    <p>Case 3 is a woman of 64 with a parietal tumor, partway through radiation and temozolomide. Her family shared a de-identified excerpt of the result lines from her six reports for this demo.</p>
-    <p><button type="button" class="btn" id="run-case3">Show Case 3</button></p>
+    <p>Jyothi's case is a woman of 64 with a parietal tumor, partway through radiation and temozolomide. Her family shared a de-identified excerpt of the result lines from her six reports for this demo.</p>
+    <p><button type="button" class="btn" id="run-case3">Show Jyothi's case</button></p>
   </div>
   <div class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
     <p>Pick report PDFs or photos. They are read here, in this browser tab. Scanned pages are read with OCR, which takes longer.</p>
