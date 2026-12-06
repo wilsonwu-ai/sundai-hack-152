@@ -8,6 +8,7 @@ const imp = (f) => import(pathToFileURL(join(SL, f)).href);
 const E = await imp("engine.js");
 const { extractProfile } = await imp("extract.js");
 const P = await imp("pathology.js");
+const A = await imp("asks.js");
 const ev = JSON.parse(readFileSync(join(SL, "data", "evidence.json"), "utf8"));
 const c3 = JSON.parse(readFileSync(join(SL, "data", "case3.json"), "utf8"));
 
@@ -25,6 +26,24 @@ function full(text, overrides = {}) {
 }
 
 const caseText = c3.reports.map((r) => r.lines.join("\n")).join("\n\n");
+
+// The questions to bring, as the page writes them, with the text they were written from.
+function asks(text, overrides = {}, caseData = null, changed = []) {
+  const x = extractProfile(text);
+  const res = E.evaluate({ ...x.profile, ...overrides }, ev.rows);
+  const onFile = P.testsOnFile(text, x.found, res.profile);
+  const missing = P.notDone(res);
+  const ctx = A.askContext({ text, profile: res.profile, onFile, missing, diagnosis: res.diagnosis, caseData, changed, gaps: res.gaps.filter((g) => g.kind === "ask").map((g) => g.test) });
+  const pick = (a) => ({ id: a.id, group: a.group, q: a.q, from: a.from || "", rows: a.rows });
+  return {
+    sheet: A.sheetItems(res.rows, ctx).map(pick),
+    cards: res.rows.map((r) => A.specificAsk(r, ctx)).filter(Boolean).map(pick),
+    titles: A.GROUPS.map(([k]) => A.groupTitle(k, ctx)),
+    corpus: text + "\n" + (caseData ? JSON.stringify(caseData) : ""),
+    readings: onFile.map((t) => t.reading || ""),
+    dx: [res.diagnosis.label || "", res.diagnosis.note || "", ...(res.diagnosis.reasons || [])],
+  };
+}
 const SAMPLE = `Age: 58 years
 Specimen: right frontal lobe
 There is no microvascular proliferation or necrosis. Histological grade 3.
@@ -81,5 +100,10 @@ const out = {
   negated: full(NEGATED),
   positive: full(POSITIVE),
   retained: full(RETAINED),
+  asks_case3: asks(caseText, c3.overrides, c3),
+  asks_case3_changed: asks(caseText, { ...c3.overrides, mgmt: "unmethylated" }, c3, ["mgmt"]),
+  asks_sample: asks(SAMPLE),
+  asks_tricky: asks(TRICKY),
+  asks_empty: asks(""),
 };
 process.stdout.write(JSON.stringify(out));

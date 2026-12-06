@@ -316,3 +316,72 @@ def test_trial_enrollment_line_points_at_its_checked_row():
     assert 'href="#row-acc-trial-enrollment"' in sec
     row = {r["id"]: r for r in EV["rows"]}["acc-trial-enrollment"]
     assert "8% to 11%" in row["claim"] and "8% to 11%" in sec
+
+
+# ---------- questions to bring: specific to the reports ----------
+
+ASK_KEYS = ("asks_case3", "asks_case3_changed", "asks_sample", "asks_tricky", "asks_empty")
+GROUP_ORDER = ["soon", "tests", "dx", "plan", "life", "facts", "more"]
+
+
+def _ask_text(a):
+    return a["q"] + " " + a["from"]
+
+
+def _numbers(s):
+    # Gene, variant and trial names carry digits that are names, not values: IDH1, C228T, p53, 1p/19q, Ki-67, EF-14.
+    s = re.sub(r"1p/19q|Ki-?67|EF-14|RANO 2\.0|CheckMate \d+", " ", s)
+    s = re.sub(r"\b[A-Za-z]+\d+[A-Za-z0-9]*\b", " ", s)
+    return {n.rstrip(".,") for n in re.findall(r"\d+(?:[.,]\d+)*", s)}
+
+
+def test_case_questions_name_the_reports_own_findings(js):
+    a = js["asks_case3"]
+    text = " ".join(_ask_text(x) for x in a["sheet"])
+    assert 12 <= len(a["sheet"]) <= 15
+    for must in ("40%", "30% cut-off", "MSRE-qPCR", "C228T", "August 2026 surgery block", "November 2026",
+                 "December 2026 or early January 2027", "March or early April 2027", "hand tremor",
+                 "Diffuse high grade glioma, NOS, histological grade 3", "chromosome 7 result", "MLH1, MSH2, MSH6, PMS2",
+                 "Family history of cancer is not in the reports", "Seizure history is not in the reports",
+                 "IDH-wildtype, TERT promoter C228T, MGMT methylated (40%)", "parietal and sensory cortex"):
+        assert must in text, must
+    assert "which lab method and cut-off" not in text  # the reports already answer that
+    groups = [x["group"] for x in a["sheet"]]
+    assert groups == sorted(groups, key=GROUP_ORDER.index)
+    assert "Decide before chemoradiation ends (December 2026 or early January 2027)" in a["titles"]
+
+
+def test_every_number_in_a_question_comes_from_the_reports_or_a_cited_row(js):
+    for key in ASK_KEYS:
+        a = js[key]
+        for x in a["sheet"] + a["cards"]:
+            corpus = " ".join([a["corpus"], *a["readings"], *a["dx"]])
+            for rid in x["rows"]:
+                r = ROWS[rid]
+                corpus += " " + r["quote"] + " " + r["claim"] + " " + (r.get("time_sensitive") or "")
+            allowed = _numbers(corpus)
+            allowed |= {str(int(y) + 1) for y in allowed if re.fullmatch(r"20\d\d", y)}  # a course that ends in the next year
+            stray = _numbers(_ask_text(x)) - allowed
+            assert not stray, (key, x["id"], sorted(stray))
+
+
+def test_specific_questions_do_not_assume_the_patients_sex(js):
+    for key in ASK_KEYS:
+        for x in js[key]["sheet"] + js[key]["cards"]:
+            assert not re.search(r"\b(her|she|hers|herself|his|he|him|himself)\b", _ask_text(x), re.I), (key, x["id"])
+
+
+def test_questions_without_a_timeline_name_no_dates_and_leave_no_placeholders(js):
+    for key in ("asks_sample", "asks_tricky", "asks_empty"):
+        for x in js[key]["sheet"] + js[key]["cards"]:
+            s = _ask_text(x)
+            assert not re.search(r"undefined|\bnull\b|NaN|\[object|\$\{", s), (key, x["id"], s)
+            assert not re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}", s), (key, x["id"])
+    assert js["asks_sample"]["sheet"], "a report with values still gets specific questions"
+
+
+def test_a_value_changed_on_the_form_drops_the_reports_number(js):
+    a = js["asks_case3_changed"]
+    s = " ".join(_ask_text(x) for x in a["sheet"] + a["cards"])
+    assert "40%" not in s and "MGMT unmethylated" in s
+
