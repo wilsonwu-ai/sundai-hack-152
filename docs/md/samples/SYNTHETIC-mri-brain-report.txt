@@ -1,0 +1,11 @@
+SYNTHETIC SAMPLE FOR THE DEMO. NOT A REAL PATIENT. NOT A REAL REPORT.
+
+MRI BRAIN WITH AND WITHOUT CONTRAST
+
+Clinical history: Glioblastoma, IDH-wildtype, after surgery, during proton radiation with temozolomide. Follow-up.
+
+Technique: Axial T1 before and after gadolinium, axial T2, FLAIR, diffusion and perfusion sequences.
+
+Findings: Postoperative cavity in the parietal lobe. New nodular enhancement along the posterior margin of the cavity, inside the radiation field, measuring 9 x 7 mm. Surrounding FLAIR signal has increased slightly. Perfusion shows no clear increase in relative cerebral blood volume. No new lesion elsewhere. No hydrocephalus.
+
+Impression: New enhancement at the resection margin within the radiation field. Treatment-related change (pseudoprogression) is favored over true progression, but the two cannot be told apart on this scan. Suggest a short-interval follow-up MRI, or amino acid PET, before any change in treatment.

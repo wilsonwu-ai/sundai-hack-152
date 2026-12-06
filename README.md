@@ -10,6 +10,7 @@ At Sundai Hack 152 (Harvard i-lab, December 6, 2026), people who share their own
 | John · undiagnosed | **A per-copy genome check** of the 2019 hackathon's candidate genes against today's ClinVar, also contributed to [AIdoGood/john](https://github.com/AIdoGood/john/pull/3) | [John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) | `scripts/john_check.py` |
 | Case 3 · a fellow hacker's mother | **Second Look**, an AI tumor board for families: drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. Built by the team that formed around Case 3. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/) | `docs/second-look/`, `scripts/second_look_evidence.py` |
 | Case 3 · the same case | **Glioblastoma review prep**: a cited guide for the family's next oncology review, and a clinical-trial finder. The family's personal brief stays private. | [The research](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) | `scripts/trial_finder.py` |
+| For doctors · the same case | **Second Look MD**, a doctor portal: a checklist of what is on file, a one-page answer first, a decision tree of what-ifs, and a history you can go back in | [Second Look MD](https://wilsonwu-ai.github.io/sundai-hack-152/md/) | `docs/md/`, `scripts/consensus_cli.py` |
 
 ## How we worked
 
@@ -250,6 +251,32 @@ A cited guide for families of adults with newly diagnosed IDH-wildtype glioblast
 python -I scripts/trial_finder.py --setting newly-diagnosed --mgmt methylated --idh wildtype --out trials.md
 python -I scripts/trial_finder.py --setting any --country India
 ```
+
+## Second Look MD: a workspace for the treating team
+
+**Page:** https://wilsonwu-ai.github.io/sundai-hack-152/md/
+
+![Every file or what-if adds a version; going back never deletes one](docs/md/img/branches.svg)
+
+The team asked for a portal doctors could work in, not only read. Second Look MD keeps the Second Look engine and adds four things:
+
+- **A checklist of what is on file.** Twelve kinds of records (MRI, CT, PET, X-ray, pathology, molecular tests, surgery, radiation, chemotherapy or immunotherapy, clinic notes, medications, blood tests) tick as each file is read. Anything the case timeline mentions that nobody attached gets flagged.
+- **The answer first.** Every version opens on a one-page answer: the bottom line, the symptoms and findings with their report lines, the things to consider, what the reports did not consider, and the questions for the next visit. The cited evidence sits under "Show the work".
+- **A decision tree of versions.** Each new file or what-if ("What if MGMT is unmethylated?", "What if this is true progression?") adds a node that says what changed from the version before. Zoom, focus a branch, and keep going from any node.
+- **A history you can go back in.** Every version is timestamped. Pick one, preview it read-only, then continue from it. Later versions stay in the tree, so nothing is ever lost.
+
+Files are read in the browser, and the case is saved only in that browser. The one network call that carries words about the case is the optional literature search. After a click, it sends only the query shown on screen (for example "glioblastoma IDH-wildtype MGMT methylated") to Europe PMC and ClinicalTrials.gov. Decision support for clinicians, not a diagnosis.
+
+### Consensus evidence and its command line
+
+`scripts/consensus_cli.py` searches the Consensus paper index in medical mode, limited to human, peer-reviewed studies. The key comes from `CONSENSUS_API_KEY` or `~/.config/consensus/api_key` and never enters this repository. `docs/md/data/consensus.json` holds the results for eight generic questions behind the portal's branches: pseudoprogression, Tumor Treating Fields, proton radiation, recurrence, MGMT either way, hypermutation and BRAF V600E. For each paper it keeps the title, journal, year and Consensus's one-line takeaway, shown under "Show the work" when a version matches the question.
+
+```
+python -I scripts/consensus_cli.py search "tumor treating fields newly diagnosed glioblastoma" --n 5 --medical
+python -I scripts/consensus_cli.py batch scripts/consensus_questions.json --out docs/md/data/consensus.json
+```
+
+OpenEvidence was the team's first choice, but its developer API has no self-serve sign-up (access is by request), so the portal uses Consensus.
 
 ---
 
