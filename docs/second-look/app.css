@@ -80,6 +80,9 @@ h4 { font: 700 1.125rem/1.3 var(--w-font); color: var(--w-navy); margin: 0 0 .35
 .chat-form > label { display: block; font-weight: 600; color: var(--w-navy); }
 .chat-form textarea { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; font: 400 .9375rem/1.5 var(--w-font); border: 1px solid var(--w-line-strong); border-radius: 6px; resize: vertical; }
 .chat-actions { margin-bottom: 0; }
+.transaction-log { margin-top: 16px; border-top: 1px solid var(--w-line); padding-top: 12px; }
+.transaction-log summary { font-size: .9375rem; }
+.transaction-log pre { max-height: 260px; overflow: auto; margin: 10px 0 0; padding: 12px; border-radius: 6px; background: var(--w-navy); color: #fff; font: .8125rem/1.45 var(--w-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file:focus-within .btn { outline: 3px solid var(--w-accent-2); outline-offset: 2px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 16px; }

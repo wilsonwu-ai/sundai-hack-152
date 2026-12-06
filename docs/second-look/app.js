@@ -50,11 +50,30 @@ const DOCTOR = {
   "gen-braf-roar": { says: "In the trial this was used when the tumor came back.", answer: "Ask when it would be used here, and whether the change was confirmed by DNA testing." },
 };
 
-const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null };
+const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null, transactions: [] };
 
 // ---------- data ----------
+function logTransaction(method, url, status, detail = "") {
+  const entry = `[${new Date().toISOString()}] ${method} ${url} ${status}${detail ? ` — ${detail}` : ""}`;
+  state.transactions.push(entry);
+  const log = $("#transaction-log");
+  if (log) log.textContent = state.transactions.join("\n");
+  console.info("[Case 3]", entry);
+}
+async function getJSON(url) {
+  const started = performance.now();
+  try {
+    const response = await fetch(url);
+    logTransaction("GET", url, response.status, `${Math.round(performance.now() - started)} ms`);
+    if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);
+    return response.json();
+  } catch (error) {
+    logTransaction("GET", url, "ERROR", error.message);
+    throw error;
+  }
+}
 async function load() {
-  const [ev, seats, case3] = await Promise.all(["data/evidence.json", "data/seats.json", "data/case3.json"].map((u) => fetch(u).then((r) => r.json())));
+  const [ev, seats, case3] = await Promise.all(["data/evidence.json", "data/seats.json", "data/case3.json"].map(getJSON));
   state.rows = ev.rows;
   state.seats = seats;
   state.case3 = case3;
@@ -387,6 +406,15 @@ function requestedFocus(text, selected) {
 }
 function orchestratorReply(text, selected) {
   if (!state.result) return ["The Case 3 results are still loading.", "Your request stayed in this browser; send it again when the results section finishes loading."];
+  if (/\b(file|files|source|sources|where (did|does) this come from|which (file|line|code)|line number|path)\b/i.test(text)) {
+    return [
+      "This sentence is assembled at runtime; it is not copied verbatim from one file.",
+      "Underlying report line: docs/second-look/data/case3.json:36 — “BRAF p.V600E - negative”.",
+      "Test interpretation: docs/second-look/pathology.js:29-33 maps that result to “Negative: this target is absent.”",
+      "Sentence assembly: docs/second-look/app.js:317-323, in enoughToDecide().",
+      "The prewritten Case 3 seat summary is also in docs/second-look/data/seats.json:2-9.",
+    ];
+  }
   const focus = requestedFocus(text, selected);
   const res = state.result;
   const missing = notDone(res).filter((m) => m.weight > 0);
@@ -463,8 +491,12 @@ function formProfile() {
 async function inlineLoop() {
   const box = $("#loop");
   try {
-    box.innerHTML = await (await fetch("img/sl-loop.svg")).text();
-  } catch { /* the static fallback image stays */ }
+    const response = await fetch("img/sl-loop.svg");
+    logTransaction("GET", "img/sl-loop.svg", response.status);
+    if (response.ok) box.innerHTML = await response.text();
+  } catch (error) {
+    logTransaction("GET", "img/sl-loop.svg", "ERROR", error.message);
+  }
   $("#loop-toggle").addEventListener("click", (e) => {
     const paused = box.classList.toggle("sll-paused");
     e.currentTarget.textContent = paused ? "Play the animation" : "Pause the animation";
@@ -550,11 +582,15 @@ function wire() {
     if (!text) return;
     const selected = $$('input[name="focus"]:checked', $("#chat-form")).map((el) => el.value);
     addChatMessage("user", text);
+    logTransaction("LOCAL", "/orchestrator", "REQUEST", JSON.stringify({ focus: selected, text }));
     try {
-      addChatMessage("assistant", orchestratorReply(text, selected));
+      const reply = orchestratorReply(text, selected);
+      addChatMessage("assistant", reply);
+      logTransaction("LOCAL", "/orchestrator", "RESPONSE", Array.isArray(reply) ? `${reply.length} messages` : "1 message");
     } catch (error) {
       console.error("Case 3 orchestrator failed", error);
       addChatMessage("assistant", `I could not prepare that briefing: ${error.message || "an unexpected local error"}. Your reports remain in this browser; try again or use the results sections below.`);
+      logTransaction("LOCAL", "/orchestrator", "ERROR", error.message || "unexpected local error");
     }
     input.value = "";
     input.focus();
