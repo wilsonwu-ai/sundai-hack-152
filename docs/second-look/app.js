@@ -4,6 +4,7 @@ import { FIELDS, TESTS, GRADE_WEIGHT, PROFILE_ORDER, evaluate, questions, autoSe
 import { extractProfile } from "./extract.js";
 import { testsOnFile, purpose, notDone, realResults } from "./pathology.js";
 import { askContext, specificAsk, sheetItems, groupTitle, GROUPS } from "./asks.js";
+import { classify, countMarkers, rowText, summaryText, readButtonLabel, readingLabel, announce, LABELS } from "./uploads.js";
 
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
@@ -52,7 +53,7 @@ const DOCTOR = {
   "gen-braf-roar": { says: "In the trial this was used when the tumor came back.", answer: "Ask when it would be used here, and whether the change was confirmed by DNA testing." },
 };
 
-const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null, transactions: [], reportFiles: [] };
+const state = { rows: [], seats: {}, case3: null, source: "case3", text: "", overrides: {}, result: null, found: {}, conflicts: [], changed: [], formFrom: null, transactions: [], reportFiles: [], filesText: "", running: false, ran: false };
 
 // ---------- data ----------
 function logTransaction(method, url, status, detail = "") {
@@ -109,27 +110,15 @@ function showCase3() {
 }
 
 // ---------- reading files ----------
+// state.reportFiles is the one list of report files. Each entry has its own live status.
+// Rows are built once when a file is added and updated in place while reading; they are rebuilt only on add, remove or clear.
 let pdfjsLib = null;
-async function pdfText(file, progress) {
-  if (!pdfjsLib) {
-    pdfjsLib = await import(PDFJS);
-    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
-  }
-  const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-  let out = "";
-  for (let i = 1; i <= doc.numPages; i++) {
-    progress(`${file.name}: page ${i} of ${doc.numPages}`);
-    const page = await doc.getPage(i);
-    const tc = await page.getTextContent();
-    let t = tc.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join("");
-    if (t.replace(/\s/g, "").length < 40) {
-      progress(`${file.name}: page ${i} is a scan, reading it with OCR`);
-      t = await ocrPage(page);
-    }
-    out += t + "\n";
-  }
-  return out;
-}
+let ocrWorker = null; // the creation promise: one worker, made once, reused for every page and photo
+let ocrReport = null; // set to the row's reporter while a file is being read
+let fileSeq = 0;
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sayFiles = (msg) => { const el = $("#read-status"); if (el) el.textContent = msg; };
+
 function loadScript(src) {
   return new Promise((ok, fail) => {
     if ([...document.scripts].some((s) => s.src === src)) return ok();
@@ -140,133 +129,420 @@ function loadScript(src) {
     document.head.appendChild(s);
   });
 }
-async function ocrCanvas(canvas) {
-  await loadScript(TESSERACT);
-  const { data } = await window.Tesseract.recognize(canvas, "eng");
-  return data.text;
+function getWorker() {
+  if (!ocrWorker) {
+    ocrWorker = (async () => {
+      await loadScript(TESSERACT);
+      return window.Tesseract.createWorker("eng", 1, { logger: (m) => ocrReport && ocrReport(m) });
+    })().catch(() => { ocrWorker = null; throw new Error(LABELS.ocrFail); });
+  }
+  return ocrWorker;
 }
-async function ocrPage(page) {
+async function ocrCanvas(canvas, entry) {
+  if (!ocrWorker) {
+    entry.status = "engine";
+    updateRow(entry);
+    sayFiles(announce.engine());
+  }
+  const worker = await getWorker();
+  ocrReport = (m) => {
+    if (m && m.status === "recognizing text") {
+      entry.status = "ocr";
+      entry.pct = Math.round((m.progress || 0) * 100);
+      updateRow(entry);
+    }
+  };
+  entry.status = "ocr";
+  entry.pct = 0;
+  updateRow(entry);
+  try {
+    const { data } = await worker.recognize(canvas);
+    return data.text;
+  } finally {
+    ocrReport = null;
+    entry.status = "reading";
+    updateRow(entry);
+  }
+}
+async function ocrPage(page, entry) {
   const vp = page.getViewport({ scale: 2.2 });
   const c = document.createElement("canvas");
   c.width = vp.width;
   c.height = vp.height;
   await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-  return ocrCanvas(c);
+  return ocrCanvas(c, entry);
 }
-async function imageText(file) {
-  const bmp = await createImageBitmap(file);
+async function pdfText(entry) {
+  if (!pdfjsLib) {
+    pdfjsLib = await import(PDFJS);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+  }
+  const doc = await pdfjsLib.getDocument({ data: await entry.file.arrayBuffer() }).promise;
+  entry.pages = doc.numPages;
+  let out = "";
+  for (let i = 1; i <= doc.numPages; i++) {
+    entry.page = i;
+    entry.status = "reading";
+    updateRow(entry);
+    const page = await doc.getPage(i);
+    const tc = await page.getTextContent();
+    let t = tc.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join("");
+    if (t.replace(/\s/g, "").length < 40) t = await ocrPage(page, entry);
+    out += t + "\n";
+  }
+  return out;
+}
+async function photoText(entry) {
+  let bmp;
+  try {
+    bmp = await createImageBitmap(entry.file);
+  } catch (e) {
+    if (entry.heic) entry.heicDecode = true;
+    throw e;
+  }
   const c = document.createElement("canvas");
   c.width = bmp.width;
   c.height = bmp.height;
   c.getContext("2d").drawImage(bmp, 0, 0);
-  return ocrCanvas(c);
+  return ocrCanvas(c, entry);
 }
-function fileSize(bytes) {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+const readOne = (entry) => (entry.kind === "pdf" ? pdfText(entry) : entry.kind === "photo" ? photoText(entry) : entry.file.text());
+
+// ----- the file list -----
+const view = (e) => rowText({ ...e, heic: !!e.heicDecode });
+const fileById = (id) => state.reportFiles.find((e) => e.id === id);
+function setRich(el, text) {
+  // Wrap "N markers" in a count span. Everything is set as text, so a file name can never become markup.
+  el.textContent = "";
+  const m = /(\d+ markers?)( found)/.exec(text);
+  if (!m) { el.textContent = text; return; }
+  el.append(text.slice(0, m.index));
+  const s = document.createElement("strong");
+  s.className = "count";
+  s.textContent = m[1];
+  el.append(s, text.slice(m.index + m[1].length));
 }
-function fileType(file) {
-  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) return "PDF";
-  if (file.type.startsWith("image/")) return "image";
-  if (file.type === "text/plain" || /\.txt$/i.test(file.name)) return "text";
-  return file.type || "file";
+function buildRow(e) {
+  const li = document.createElement("li");
+  li.className = "frow";
+  li.dataset.id = String(e.id);
+  const type = document.createElement("span");
+  type.className = "ftype";
+  type.textContent = LABELS.badge(e.kind);
+  const main = document.createElement("div");
+  main.className = "fmain";
+  const name = document.createElement("a");
+  name.className = "fname";
+  name.href = e.url;
+  name.target = "_blank";
+  name.rel = "noopener";
+  name.title = e.name;
+  name.textContent = e.name;
+  const detail = document.createElement("p");
+  detail.className = "fdetail";
+  const prog = document.createElement("progress");
+  prog.max = 100;
+  prog.hidden = true;
+  prog.setAttribute("aria-hidden", "true");
+  main.append(name, detail, prog);
+  const side = document.createElement("div");
+  side.className = "fside";
+  const chipEl = document.createElement("span");
+  chipEl.className = "chip st";
+  const glyph = document.createElement("span");
+  glyph.setAttribute("aria-hidden", "true");
+  const word = document.createElement("span");
+  word.className = "st-word";
+  chipEl.append(glyph, " ", word);
+  const btn = (cls, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn small ghost " + cls;
+    b.textContent = label;
+    return b;
+  };
+  const retry = btn("retry", LABELS.tryAgain);
+  retry.dataset.act = "retry";
+  retry.hidden = true;
+  const prev = btn("prev", "Preview here");
+  prev.dataset.previewReport = String(e.id);
+  prev.setAttribute("aria-label", `Preview here: ${e.name}`);
+  const rm = btn("rm", "Remove");
+  rm.dataset.act = "remove";
+  rm.setAttribute("aria-label", LABELS.remove(e.name));
+  side.append(chipEl, retry, prev, rm);
+  li.append(type, main, side);
+  return li;
 }
-function reportFileHTML(file, index) {
-  const status = file.status === "error" ? `<span class="file-error">${esc(file.error)}</span>` :
-    file.status === "reading" ? `<span class="file-status">Reading…</span>` :
-    file.status === "done" ? `<span class="file-status">Read${file.characters ? ` · ${file.characters.toLocaleString()} characters` : ""}</span>` : "";
-  return `<li class="uploaded-file">
-    <div class="uploaded-file-main">
-      <a href="${esc(file.url)}" target="_blank" rel="noopener" title="Open ${esc(file.name)}">${esc(file.name)}</a>
-      <span class="file-meta">${esc(fileType(file.file))} · ${fileSize(file.file.size)}${status ? ` · ${status}` : ""}</span>
-    </div>
-    <button type="button" class="btn small ghost" data-preview-report="${index}"${file.status === "error" ? " disabled" : ""}>Preview here</button>
-  </li>`;
+function updateRow(e) {
+  const li = $(`#filelist li[data-id="${e.id}"]`);
+  if (!li) return;
+  const t = view(e);
+  const chipEl = $(".st", li);
+  chipEl.className = "chip st tone-" + t.tone;
+  chipEl.firstChild.textContent = LABELS.glyph[t.tone];
+  $(".st-word", li).textContent = t.chip;
+  setRich($(".fdetail", li), t.detail);
+  const prog = $("progress", li);
+  prog.hidden = t.tone !== "busy";
+  if (t.tone === "busy" && e.status === "ocr" && typeof e.pct === "number") prog.value = e.pct;
+  else prog.removeAttribute("value");
+  $(".retry", li).hidden = e.status !== "failed";
+  $(".prev", li).hidden = e.kind === "unsupported";
 }
-function uploadedReportsMarkup(prefix) {
-  return `<h3 id="${prefix}-h">Uploaded reports</h3>
-    <p class="mini muted">These files stay in this browser. Open a file in a new tab or preview it below.</p>
-    <ul class="uploaded-file-list">${state.reportFiles.map(reportFileHTML).join("")}</ul>
-    <div id="${prefix}-preview" class="report-preview" hidden></div>`;
+function refreshBar() {
+  const files = state.reportFiles;
+  const nReady = files.filter((e) => e.status === "ready").length;
+  $("#uploaded-reports").hidden = !files.length;
+  $("#actionbar").hidden = !files.length;
+  const go = $("#read-go");
+  go.hidden = !nReady && !state.running;
+  if (!state.running) { go.disabled = false; go.textContent = readButtonLabel(nReady, state.ran); }
+  $("#add-more").hidden = state.running;
+  $("#clear-list").hidden = state.running;
+  $("#filelist").classList.toggle("running", state.running);
 }
-function bindReportPreviews(container, previewId) {
+function addFiles(list) {
+  const input = $("#files");
+  const added = [];
+  for (const file of list) {
+    if (state.reportFiles.some((e) => e.name === file.name && e.size === file.size && e.mtime === file.lastModified)) {
+      sayFiles(announce.duplicate(file.name));
+      continue;
+    }
+    const c = classify({ name: file.name, type: file.type, size: file.size });
+    const e = { id: ++fileSeq, file, name: file.name, url: URL.createObjectURL(file), mtime: file.lastModified, kind: c.kind, heic: c.heic, size: file.size, status: c.kind === "unsupported" ? "unsupported" : "ready", page: 0, pages: 0, pct: 0, text: "", markers: 0, error: "" };
+    state.reportFiles.push(e);
+    added.push(e);
+    $("#filelist").append(buildRow(e));
+    updateRow(e);
+  }
+  input.value = "";
+  refreshBar();
+  const nReady = state.reportFiles.filter((e) => e.status === "ready").length;
+  if (added.length) sayFiles(announce.added(added.length, readButtonLabel(nReady, state.ran)));
+}
+
+// ----- the results copy of the list: compact and read-only -----
+function resultsFilesHTML() {
+  if (state.source !== "reports" || state.text !== state.filesText) return "";
+  const rows = state.reportFiles.filter((e) => ["done", "empty", "failed"].includes(e.status));
+  if (!rows.length) return "";
+  const li = rows.map((e) => {
+    const t = view(e);
+    return `<li class="frow compact"><span class="ftype">${esc(LABELS.badge(e.kind))}</span><a class="fname" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.name)}">${esc(e.name)}</a><span class="chip st tone-${t.tone}"><span aria-hidden="true">${LABELS.glyph[t.tone]}</span> ${esc(t.chip)}</span><button type="button" class="btn small ghost" data-preview-report="${e.id}" aria-label="${esc(`Preview here: ${e.name}`)}">Preview here</button></li>`;
+  }).join("");
+  return `<section class="uploaded-reports results-files" id="results-uploaded-reports" aria-labelledby="results-uploaded-reports-h"><h3 id="results-uploaded-reports-h">Your reports</h3><p class="mini muted">These files stay in this browser. Open one in a new tab, or preview it here.</p><ul class="filelist compact">${li}</ul><div id="results-uploaded-reports-preview" class="report-preview" hidden></div></section>`;
+}
+function bindReportPreviews(container) {
   if (!container) return;
-  $$(".uploaded-file [data-preview-report]", container).forEach((button) => {
-    button.addEventListener("click", () => previewReport(Number(button.dataset.previewReport), previewId));
+  $$("[data-preview-report]", container).forEach((button) => {
+    button.addEventListener("click", () => previewReport(Number(button.dataset.previewReport), $(".report-preview", container).id));
   });
 }
-function renderUploadedReports() {
-  const box = $("#uploaded-reports");
-  if (!box) return;
-  if (!state.reportFiles.length) {
-    box.hidden = true;
-    box.innerHTML = "";
-    return;
-  }
-  box.hidden = false;
-  box.innerHTML = uploadedReportsMarkup("uploaded-reports");
-  bindReportPreviews(box, "uploaded-reports-preview");
+// After a remove or a clear: bring the results copy of the list in line, without touching the rest of the results.
+function refreshResultsFiles() {
+  const sec = $("#results-uploaded-reports");
+  if (!sec) return;
+  const html = resultsFilesHTML();
+  if (!html) { sec.remove(); return; }
+  const t = document.createElement("template");
+  t.innerHTML = html;
+  const fresh = t.content.firstElementChild;
+  sec.replaceWith(fresh);
+  bindReportPreviews(fresh);
 }
-async function previewReport(index, previewId = "uploaded-reports-preview") {
-  const file = state.reportFiles[index];
+function closePreviewsFor(id) {
+  $$(".report-preview").forEach((box) => {
+    if (id === undefined || box.dataset.fileId === String(id)) { box.hidden = true; box.innerHTML = ""; delete box.dataset.fileId; }
+  });
+}
+async function previewReport(id, previewId = "uploaded-reports-preview") {
+  const entry = fileById(id);
   const box = document.getElementById(previewId);
-  if (!file || !box) return;
-  const kind = fileType(file.file);
+  if (!entry || !box) return;
   let content;
-  if (kind === "PDF") {
-    content = `<iframe src="${esc(file.url)}" title="Preview of ${esc(file.name)}"></iframe>`;
-  } else if (kind === "image") {
-    content = `<img src="${esc(file.url)}" alt="Preview of ${esc(file.name)}">`;
-  } else if (kind === "text") {
-    content = `<pre>${esc(await file.file.text())}</pre>`;
+  if (entry.kind === "pdf") {
+    content = `<iframe src="${esc(entry.url)}" title="Preview of ${esc(entry.name)}"></iframe>`;
+  } else if (entry.kind === "photo") {
+    content = `<img src="${esc(entry.url)}" alt="Preview of ${esc(entry.name)}">`;
+  } else if (entry.kind === "text") {
+    content = `<pre>${esc(await entry.file.text())}</pre>`;
   } else {
     content = `<p class="muted">This file type cannot be previewed in the page. Use the file link above.</p>`;
   }
   box.hidden = false;
-  box.innerHTML = `<div class="report-preview-head"><strong>${esc(file.name)}</strong><button type="button" class="btn small ghost" data-close-preview>Close preview</button></div>${content}`;
+  box.dataset.fileId = String(id);
+  box.innerHTML = `<div class="report-preview-head"><strong>${esc(entry.name)}</strong><button type="button" class="btn small ghost" data-close-preview>Close preview</button></div>${content}`;
   box.querySelector("[data-close-preview]").addEventListener("click", () => {
     box.hidden = true;
     box.innerHTML = "";
+    delete box.dataset.fileId;
   });
-  box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  box.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" });
 }
-async function readFiles(files) {
-  const msg = $("#read-status");
-  let text = "";
-  state.reportFiles = files.map((file) => ({ file, name: file.name, url: URL.createObjectURL(file), status: "queued" }));
-  renderUploadedReports();
-  try {
-    for (const report of state.reportFiles) {
-      const f = report.file;
-      report.status = "reading";
-      renderUploadedReports();
-      msg.textContent = `Reading ${f.name}`;
-      const progress = (m) => (msg.textContent = m);
-      try {
-        let part;
-        if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) part = await pdfText(f, progress);
-        else if (f.type.startsWith("image/")) part = await imageText(f);
-        else part = await f.text();
-        report.status = "done";
-        report.characters = part.length;
-        text += `${part}\n\n`;
-      } catch (error) {
-        report.status = "error";
-        report.error = error.message || "Could not read this file";
-        console.error(`Could not read ${f.name}`, error);
-      }
-      renderUploadedReports();
-    }
-    if (!text.trim()) throw new Error("No report text could be read from the selected files");
 
-    const failed = state.reportFiles.filter((file) => file.status === "error").length;
-    msg.textContent = `Read ${files.length - failed} of ${files.length} file${files.length === 1 ? "" : "s"} in this browser. Nothing was uploaded${failed ? `; ${failed} could not be read` : ""}.`;
-    run(text, {}, "reports");
-    document.getElementById("results").scrollIntoView({ behavior: "smooth" });
-  } catch (e) {
-    msg.textContent = `Could not read the files: ${e.message}. Try pasting the text instead.`;
+// ----- reading a batch -----
+const filesTotals = () => {
+  const f = state.reportFiles;
+  const read = f.filter((e) => e.status === "done" || e.status === "empty").length;
+  const failed = f.filter((e) => e.status === "failed" || e.status === "unsupported").length;
+  return { total: read + failed, read, failed };
+};
+function showSummary(markers) {
+  const box = $("#read-summary");
+  const totals = filesTotals();
+  if (!totals.total) { box.hidden = true; return; }
+  const text = summaryText({ ...totals, markers });
+  setRich($("#sum-text"), text);
+  $("#see-results").hidden = !state.result || !totals.read;
+  box.hidden = false;
+  sayFiles(announce.end({ ...totals, markers }));
+}
+// Run the reader on everything read so far, in list order, and update the summary. Never moves the page.
+function runCombined() {
+  const combined = state.reportFiles.filter((e) => e.status === "done" || e.status === "empty").map((e) => e.text).join("\n\n");
+  let markers = 0;
+  if (combined.trim()) {
+    state.filesText = combined;
+    run(combined, {}, "reports");
+    markers = countMarkers(state.result.profile);
   }
+  showSummary(markers);
+}
+async function readBatch() {
+  if (state.running) return;
+  const queue = state.reportFiles.filter((e) => e.status === "ready");
+  if (!queue.length) return;
+  state.running = true;
+  for (const e of queue) { e.status = "waiting"; updateRow(e); }
+  const go = $("#read-go");
+  go.disabled = true;
+  refreshBar();
+  let i = 0;
+  for (const e of queue) {
+    i++;
+    go.textContent = readingLabel(i, queue.length);
+    sayFiles(announce.start(i, queue.length, e.name));
+    Object.assign(e, { status: "reading", page: 0, pages: 0, pct: 0, error: "", heicDecode: false });
+    updateRow(e);
+    try {
+      const text = await readOne(e);
+      e.text = text;
+      e.markers = countMarkers(extractProfile(text).profile);
+      e.status = e.markers > 0 ? "done" : "empty";
+    } catch (error) {
+      e.status = "failed";
+      e.text = "";
+      e.markers = 0;
+      e.error = String((error && error.message) || error).slice(0, 120);
+      console.error("Second Look: could not read a file", error);
+    }
+    updateRow(e);
+    sayFiles(announce.result(e.name, view(e).chip));
+  }
+  state.running = false;
+  state.ran = true;
+  ocrReport = null;
+  runCombined();
+  refreshBar();
+}
+function removeFile(id) {
+  const idx = state.reportFiles.findIndex((e) => e.id === id);
+  if (idx < 0) return;
+  const entry = state.reportFiles[idx];
+  const li = $(`#filelist li[data-id="${id}"]`);
+  const next = li && (li.nextElementSibling || li.previousElementSibling);
+  const hadText = entry.status === "done" || entry.status === "empty";
+  state.reportFiles.splice(idx, 1);
+  URL.revokeObjectURL(entry.url);
+  closePreviewsFor(id);
+  li && li.remove();
+  if (!state.reportFiles.length) state.ran = false;
+  refreshBar();
+  if (state.ran && hadText) runCombined();
+  else if (state.ran) showSummary(state.result ? countMarkers(state.result.profile) : 0);
+  else $("#read-summary").hidden = true;
+  refreshResultsFiles();
+  const target = next && $('[data-act="remove"]', next);
+  (target || $("#files")).focus();
+}
+function clearFiles() {
+  state.reportFiles.forEach((e) => URL.revokeObjectURL(e.url));
+  state.reportFiles = [];
+  state.ran = false;
+  closePreviewsFor();
+  $("#filelist").textContent = "";
+  $("#read-summary").hidden = true;
+  $("#files").value = "";
+  refreshBar();
+  refreshResultsFiles();
+  sayFiles("");
+  $("#files").focus();
+}
+function seeResults() {
+  const el = $("#results");
+  const h = $("#results h2") || el;
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
+  el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
+}
+const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+function wireUploads() {
+  const zone = $("#dropzone");
+  const title = $(".dz-title", zone);
+  const titleHtml = title.innerHTML;
+  $("#files").addEventListener("change", (e) => { if (e.target.files.length) addFiles([...e.target.files]); else e.target.value = ""; });
+  $("#read-go").addEventListener("click", readBatch);
+  $("#add-more").addEventListener("click", () => $("#files").click());
+  $("#clear-list").addEventListener("click", clearFiles);
+  $("#see-results").addEventListener("click", seeResults);
+  $("#filelist").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-preview-report]");
+    if (p) { previewReport(Number(p.dataset.previewReport), "uploaded-reports-preview"); return; }
+    const b = e.target.closest("[data-act]");
+    if (!b || state.running) return;
+    const id = Number(b.closest("li").dataset.id);
+    if (b.dataset.act === "remove") removeFile(id);
+    else {
+      const entry = fileById(id);
+      if (!entry) return;
+      entry.status = "ready";
+      entry.error = "";
+      updateRow(entry);
+      refreshBar();
+      sayFiles(announce.added(1, readButtonLabel(state.reportFiles.filter((x) => x.status === "ready").length, state.ran)));
+    }
+  });
+  // The zone itself: a solid border and "Release to add" while files are over it.
+  let zdepth = 0;
+  const zoneOver = (on) => { zone.classList.toggle("over", on); if (on) title.textContent = LABELS.release; else title.innerHTML = titleHtml; };
+  zone.addEventListener("dragenter", (e) => { if (hasFiles(e) && ++zdepth === 1) zoneOver(true); });
+  zone.addEventListener("dragleave", (e) => { if (hasFiles(e) && zdepth > 0 && --zdepth === 0) zoneOver(false); });
+  // The whole page: dropping a file anywhere must not navigate away from the page.
+  let depth = 0;
+  const root = document.documentElement;
+  window.addEventListener("dragover", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  });
+  window.addEventListener("dragenter", (e) => { if (hasFiles(e)) { depth++; root.classList.add("dragging"); } });
+  window.addEventListener("dragleave", (e) => { if (hasFiles(e)) { depth = Math.max(0, depth - 1); if (!depth) root.classList.remove("dragging"); } });
+  window.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    depth = 0;
+    zdepth = 0;
+    root.classList.remove("dragging");
+    zoneOver(false);
+    // A file dropped on the Scans panel is never sent anywhere: the page ignores it.
+    if (e.target instanceof Element && e.target.closest("#panel-scans")) return;
+    const list = [...(e.dataTransfer.files || [])];
+    document.getElementById("tab-pdf").click();
+    if (list.length) addFiles(list);
+    $("#panel-pdf").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
+  });
 }
 
 // MRI studies are sent to the optional Python service as a background job.
@@ -476,7 +752,7 @@ function render() {
   const qs = sheetList(res, missing);
   const dec = enoughToDecide(res, missing);
   const markers = PROFILE_ORDER.filter((f) => res.profile[f] !== undefined && res.profile[f] !== "unknown").length;
-  const uploaded = state.reportFiles.length ? `<section class="uploaded-reports results-files" id="results-uploaded-reports" aria-labelledby="results-uploaded-reports-h">${uploadedReportsMarkup("results-uploaded-reports")}</section>` : "";
+  const uploaded = resultsFilesHTML();
 
   const head = `<header class="res-head">
     <p class="kicker">${state.source === "case3" ? (isCase ? "Results for Jyothi's case" : "Results for Jyothi's case, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
@@ -524,7 +800,7 @@ function render() {
     <div class="tbl-wrap"><table class="glance"><thead><tr><th scope="col">Seat</th><th scope="col">Bottom line</th><th scope="col">Where it disagrees</th></tr></thead><tbody>${glance.map(([k, name, kind, n]) => `<tr><th scope="row">${esc(name)}<span class="muted block">${esc(kind)}</span></th><td data-l="Bottom line">${esc(n.headline)}</td><td data-l="Where it disagrees">${esc(n.dissent || "")}</td></tr>`).join("")}</tbody></table></div></section>`;
 
   $("#results").innerHTML = head + uploaded + s1 + s2 + s3 + s4 + s5 + s6 + s7 + board;
-  bindReportPreviews($("#results-uploaded-reports"), "results-uploaded-reports-preview");
+  bindReportPreviews($("#results-uploaded-reports"));
   $("#print-sheet").addEventListener("click", () => { document.body.classList.add("print-sheet"); window.print(); });
   renderEvidence();
 }
@@ -703,7 +979,7 @@ function wire() {
     el.classList.add("flash");
     setTimeout(() => el.classList.remove("flash"), 1800);
   });
-  $("#files").addEventListener("change", (e) => e.target.files.length && readFiles([...e.target.files]));
+  wireUploads();
   $("#scan-files").addEventListener("change", (e) => e.target.files.length && submitScanJob([...e.target.files]));
   $("#sample").addEventListener("click", () => { $("#paste").value = SAMPLE; });
   $("#run-paste").addEventListener("click", () => { run($("#paste").value, {}, "reports"); $("#results").scrollIntoView({ behavior: "smooth" }); });
