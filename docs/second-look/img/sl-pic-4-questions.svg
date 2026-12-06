@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="sl4-title sl4-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="sl4-title">Questions in hand at the next visit</title>
+<desc id="sl4-desc">A patient holds a printed list of questions across the desk from a doctor. The doctor looks toward the page and rests a hand on the desk.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<rect x="0" y="0" width="640" height="360" rx="0" fill="#E6ECF3" stroke="none" />
+<path d="M489 205V139Q489 126 505 126H515Q527 126 527 141V205" stroke="#0A2942" fill="#E6ECF3" />
+<path d="M430 104L429 127L451 153L469 126L465 94Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M428 119Q407 123 392 138Q378 156 364 187L343 195L346 209H514L507 159Q505 140 477 127L466 117L450 142Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M432 125L450 142L465 124L454 197H444Z" stroke="#0A2942" fill="#E6ECF3" />
+<path d="M427 122L415 144L429 149L421 157L445 196M467 120L480 142L468 150L474 157L454 196" stroke="#0A2942" fill="none" />
+<path d="M410 161L396 189L367 194M475 177H494V188Q485 197 475 189Z" stroke="#0A2942" fill="none" />
+<path d="M425 48Q445 32 467 49Q483 63 473 88Q471 94 464 99L462 109Q455 115 447 113L429 109Q420 107 419 100L417 92L408 89Q406 87 411 81L418 71Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M419 68Q412 55 422 45Q431 35 446 37Q461 31 472 44Q484 48 482 63Q486 80 473 94L463 99L464 83Q470 80 468 74Q465 68 460 75L455 77L452 60Q435 68 419 62Z" stroke="#0A2942" fill="#0A2942" />
+<path d="M418 77H433L431 85Q424 89 418 82ZM433 77L455 72M419 100L426 99" stroke="#0A2942" fill="none" />
+<circle cx="422" cy="80" r="1.7" fill="#0A2942" stroke="none"/>
+<path d="M219 204H548V218H219Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M248 218V269M531 218V269M249 230H530" stroke="#0A2942" fill="none" />
+<path d="M392 189Q381 186 372 189L358 192Q354 194 358 196L365 196L351 200Q347 204 354 205H379Q385 204 399 199Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M77 258L69 193Q68 182 78 180H91L106 247L177 248V261H96" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M90 261V270M167 261V270" stroke="#0A2942" fill="none" />
+<path d="M133 109L132 129L151 146L171 129L165 107Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M131 122Q106 128 97 152Q88 174 92 204L96 244Q99 254 115 255H185L190 204L175 149Q170 135 155 130Q143 142 131 122Z" stroke="#0A2942" fill="#E6ECF3" />
+<path d="M134 121Q140 139 155 130M103 237Q122 241 140 238" stroke="#0A2942" fill="none" />
+<path d="M126 65Q141 48 161 58Q173 61 177 76L179 89L187 100Q189 103 181 104L179 113Q177 121 166 120L150 116L139 110L128 93Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M120 101Q107 97 108 87Q98 77 107 66Q106 53 119 51Q124 38 139 43Q151 36 163 46Q177 45 180 59Q184 70 171 75Q162 75 158 68Q156 80 144 87Q136 80 134 90Q133 98 139 100L133 112Q122 112 120 101Z" stroke="#0A2942" fill="#0A2942" />
+<path d="M174 90L178 90M173 111L179 110" stroke="#0A2942" fill="none" />
+<g transform="rotate(7 262 147)">
+<path d="M212 85H312L330 103V213H212Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M312 85V103H330" stroke="#0A2942" fill="none" />
+<text x="222" y="120" font-size="21" font-weight="700" fill="#0A2942" text-anchor="start" >Questions</text>
+<path d="M223 129H318" stroke="#D5DCE5" fill="none" />
+<rect x="225" y="137" width="10" height="10" rx="1" fill="#FFFFFF" stroke="#0F6F72" />
+<path d="M246 142H306" stroke="#4C5A6B" fill="none" />
+<rect x="225" y="160" width="10" height="10" rx="1" fill="#FFFFFF" stroke="#0F6F72" />
+<path d="M246 165H295" stroke="#4C5A6B" fill="none" />
+<rect x="225" y="183" width="10" height="10" rx="1" fill="#FFFFFF" stroke="#0F6F72" />
+<path d="M246 188H310" stroke="#4C5A6B" fill="none" />
+</g>
+<path d="M190 185L199 177L204 162Q207 158 209 163L208 173L218 164Q224 159 226 164L222 169Q228 166 229 170L223 177Q226 177 224 181L216 189Q211 194 202 194L196 198Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M150 150Q158 153 163 166L175 187L192 178L202 195L178 210Q167 217 158 208L133 177" stroke="#0A2942" fill="#E6ECF3" />
+<path d="M187 181L198 198" stroke="#0A2942" fill="none" />
+<path d="M83 271H552" stroke="#D5DCE5" fill="none" />
+<circle cx="42" cy="42" r="20" fill="#A8481B" stroke="none"/>
+<text x="42" y="50" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" >4</text>
+<path d="M28 296H612" stroke="#D5DCE5" fill="none" />
+<text x="28" y="336" font-size="29" font-weight="700" fill="#0A2942" text-anchor="start" >Questions in hand at the next visit</text>
+</svg>

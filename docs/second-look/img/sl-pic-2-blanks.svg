@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="sl2-title sl2-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="sl2-title">What was tested, and the blanks</title>
+<desc id="sl2-desc">A marker checklist shows five reported results, including an IDH1 variant and loss of ATRX. Five other markers have dashed slots labelled not tested.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<rect x="0" y="0" width="640" height="360" rx="0" fill="#E6ECF3" stroke="none" />
+<rect x="51" y="43" width="536" height="223" rx="9" fill="white" stroke="#0A2942" />
+<path d="M316 59V250" stroke="#D5DCE5" fill="none" />
+<rect x="70" y="67" width="17" height="17" rx="3" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M73 75l4 4 7-9" stroke="#FFFFFF" fill="none" />
+<text x="98" y="83" font-size="22" font-weight="650" fill="#0A2942" text-anchor="start" >IDH1/2</text>
+<text x="300" y="83" font-size="21" font-weight="500" fill="#0A2942" text-anchor="end" >Wildtype</text>
+<text x="332" y="83" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >Panel</text>
+<rect x="440" y="60" width="129" height="31" rx="6" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="504.5" y="83" font-size="21" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<path d="M69 96H300" stroke="#D5DCE5" fill="none" />
+<rect x="70" y="106" width="17" height="17" rx="3" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M73 114l4 4 7-9" stroke="#FFFFFF" fill="none" />
+<text x="98" y="122" font-size="22" font-weight="650" fill="#0A2942" text-anchor="start" >TERT</text>
+<text x="300" y="122" font-size="21" font-weight="500" fill="#0A2942" text-anchor="end" >Mutant</text>
+<text x="332" y="122" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >MMR</text>
+<rect x="440" y="99" width="129" height="31" rx="6" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="504.5" y="122" font-size="21" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<path d="M69 135H300" stroke="#D5DCE5" fill="none" />
+<rect x="70" y="145" width="17" height="17" rx="3" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M73 153l4 4 7-9" stroke="#FFFFFF" fill="none" />
+<text x="98" y="161" font-size="22" font-weight="650" fill="#0A2942" text-anchor="start" >MGMT</text>
+<text x="300" y="161" font-size="21" font-weight="500" fill="#0A2942" text-anchor="end" >Methylated</text>
+<text x="332" y="161" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >Germline</text>
+<rect x="440" y="138" width="129" height="31" rx="6" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="504.5" y="161" font-size="21" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<path d="M69 174H300" stroke="#D5DCE5" fill="none" />
+<rect x="70" y="184" width="17" height="17" rx="3" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M73 192l4 4 7-9" stroke="#FFFFFF" fill="none" />
+<text x="98" y="200" font-size="22" font-weight="650" fill="#0A2942" text-anchor="start" >1p/19q</text>
+<text x="300" y="200" font-size="21" font-weight="500" fill="#0A2942" text-anchor="end" >Intact</text>
+<text x="332" y="200" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >H3 K27M</text>
+<rect x="440" y="177" width="129" height="31" rx="6" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="504.5" y="200" font-size="21" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<path d="M69 213H300" stroke="#D5DCE5" fill="none" />
+<rect x="70" y="223" width="17" height="17" rx="3" fill="#0F6F72" stroke="#0F6F72" />
+<path d="M73 231l4 4 7-9" stroke="#FFFFFF" fill="none" />
+<text x="98" y="239" font-size="22" font-weight="650" fill="#0A2942" text-anchor="start" >EGFR</text>
+<text x="300" y="239" font-size="21" font-weight="500" fill="#0A2942" text-anchor="end" >Not amplified</text>
+<text x="332" y="239" font-size="21" font-weight="650" fill="#0A2942" text-anchor="start" >CDKN2A</text>
+<rect x="440" y="216" width="129" height="31" rx="6" fill="#FFFFFF" stroke="#8A5B00" stroke-dasharray="5 5"/>
+<text x="504.5" y="239" font-size="21" font-weight="550" fill="#8A5B00" text-anchor="middle" >not tested</text>
+<circle cx="42" cy="42" r="20" fill="#A8481B" stroke="none"/>
+<text x="42" y="50" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" >2</text>
+<path d="M28 296H612" stroke="#D5DCE5" fill="none" />
+<text x="28" y="336" font-size="29" font-weight="700" fill="#0A2942" text-anchor="start" >What was tested, and the blanks</text>
+</svg>

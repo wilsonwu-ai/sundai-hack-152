@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="sl3-title sl3-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="sl3-title">Every answer tied to a checked quote</title>
+<desc id="sl3-desc">A line connects an answer about ATRX loss to a highlighted sentence on the source page. A round quote checked seal carries a tick.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<rect x="0" y="0" width="640" height="360" rx="0" fill="#E6ECF3" stroke="none" />
+<rect x="52" y="93" width="208" height="128" rx="10" fill="white" stroke="#0A2942" />
+<text x="74" y="129" font-size="22" font-weight="650" fill="#4C5A6B" text-anchor="start" >Answer</text>
+<path d="M73 144H237" stroke="#D5DCE5" fill="none" />
+<text x="74" y="188" font-size="34" font-weight="700" fill="#0A2942" text-anchor="start" >Grade 4</text>
+<path d="M260 169H304Q317 169 317 156V142Q317 131 329 131H361" stroke="#0A2942" fill="none" />
+<circle cx="260" cy="169" r="4" fill="#FFFFFF" stroke="#0A2942"/>
+<path d="M352 38H531L560 67V247H352Z" stroke="#0A2942" fill="#FFFFFF" />
+<path d="M531 38V67H560" stroke="#0A2942" fill="none" />
+<text x="370" y="77" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >Source page</text>
+<path d="M370 92H537" stroke="#D5DCE5" fill="none" />
+<rect x="365" y="106" width="181" height="64" rx="3" fill="#E6ECF3" stroke="none" />
+<path d="M365 107V169" stroke="#0F6F72" fill="none" stroke-width="4"/>
+<text x="376" y="132" font-size="22" font-weight="600" fill="#0A2942" text-anchor="start" >“alterations of</text>
+<text x="376" y="157" font-size="22" font-weight="600" fill="#0A2942" text-anchor="start" >TERT promoter”</text>
+<path d="M371 188H463M371 204H443M371 220H454" stroke="#D5DCE5" fill="none" />
+<circle cx="352" cy="131" r="4" fill="#FFFFFF" stroke="#0A2942"/>
+<g transform="rotate(5 531 224)">
+<circle cx="531" cy="224" r="53" fill="#FFFFFF" stroke="#0F6F72"/>
+<circle cx="531" cy="224" r="47" fill="none" stroke="#0F6F72"/>
+<path d="M521 201l7 7 14-15" stroke="#0F6F72" fill="none" stroke-width="4"/>
+<text x="531" y="229" font-size="19" font-weight="700" text-anchor="middle" fill="#0F6F72" aria-label="quote checked"><tspan x="531">quote</tspan> <tspan x="531" dy="19">checked</tspan></text>
+</g>
+<circle cx="42" cy="42" r="20" fill="#A8481B" stroke="none"/>
+<text x="42" y="50" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" >3</text>
+<path d="M28 296H612" stroke="#D5DCE5" fill="none" />
+<text x="28" y="336" font-size="29" font-weight="700" fill="#0A2942" text-anchor="start" >Every answer tied to a checked quote</text>
+</svg>

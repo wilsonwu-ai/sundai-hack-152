@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="sl1-title sl1-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title id="sl1-title">Six scanned reports from two labs</title>
+<desc id="sl1-desc">Six overlapping scans sit at different angles. The front sheets have different lab letterheads, a fax header and a received stamp.</desc>
+<style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
+<rect x="0" y="0" width="640" height="360" rx="0" fill="#E6ECF3" stroke="none" />
+<g transform="translate(102 88) rotate(-13 116 79)">
+<rect x="0" y="0" width="232" height="158" rx="2" fill="white" stroke="#0A2942" />
+<path d="M14 20H180M14 32H210M14 120H126" stroke="#D5DCE5" fill="none" />
+</g>
+<g transform="translate(260 53) rotate(9 123 92)">
+<rect x="0" y="0" width="246" height="184" rx="2" fill="white" stroke="#0A2942" />
+<path d="M14 18H217M14 26H124M15 170H205" stroke="#D5DCE5" fill="none" />
+</g>
+<g transform="translate(124 101) rotate(3 120 83)">
+<rect x="0" y="0" width="240" height="166" rx="2" fill="white" stroke="#0A2942" />
+<path d="M15 17H204M15 150H170" stroke="#D5DCE5" fill="none" />
+</g>
+<g transform="translate(280 86) rotate(13 116.5 84)">
+<rect x="0" y="0" width="233" height="168" rx="2" fill="white" stroke="#0A2942" />
+<path d="M12 24H197M12 150H218" stroke="#D5DCE5" fill="none" />
+</g>
+<g transform="translate(111 48) rotate(-7 127.5 92.5)">
+<rect x="0" y="0" width="255" height="185" rx="2" fill="white" stroke="#0A2942" />
+<path d="M17 25L29 12L41 25L29 38Z M22 25H36" stroke="#0A2942" fill="none" />
+<text x="51" y="33" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >Harbor Lab</text>
+<path d="M15 48H239" stroke="#0A2942" fill="none" />
+<rect x="16" y="64" width="48" height="48" rx="0" fill="#E6ECF3" stroke="none" />
+<path d="M24 101V92M34 101V83M44 101V76M54 101V88" stroke="#4C5A6B" fill="none" />
+<path d="M76 72H220M76 87H178M76 102H195" stroke="#4C5A6B" fill="none" />
+<path d="M16 129H231M16 143H181M16 157H207" stroke="#D5DCE5" fill="none" />
+</g>
+<g transform="translate(290 84) rotate(5 120.5 89.5)">
+<rect x="0" y="0" width="241" height="179" rx="2" fill="white" stroke="#0A2942" />
+<text x="15" y="26" font-size="20" font-weight="600" fill="#4C5A6B" text-anchor="start" >FAX  •  PAGE 2</text>
+<path d="M13 37H229" stroke="#4C5A6B" fill="none" stroke-dasharray="3 5"/>
+<path d="M16 68V50H33V68ZM21 56H28M21 61H28" stroke="#0A2942" fill="none" />
+<text x="43" y="69" font-size="25" font-weight="700" fill="#0A2942" text-anchor="start" >Valley Lab</text>
+<path d="M15 84H225" stroke="#0A2942" fill="none" />
+<path d="M16 100H199M16 113H133M16 126H166" stroke="#4C5A6B" fill="none" />
+<path d="M16 151H71M16 160H59" stroke="#D5DCE5" fill="none" />
+<g transform="rotate(-10 159 144)">
+<rect x="90" y="129" width="134" height="33" rx="3" fill="#FFFFFF" stroke="#0F6F72" />
+<text x="157" y="153" font-size="22" font-weight="700" fill="#0F6F72" text-anchor="middle" >RECEIVED</text>
+</g>
+</g>
+<circle cx="42" cy="42" r="20" fill="#A8481B" stroke="none"/>
+<text x="42" y="50" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1</text>
+<path d="M28 296H612" stroke="#D5DCE5" fill="none" />
+<text x="28" y="336" font-size="29" font-weight="700" fill="#0A2942" text-anchor="start" >Six scanned reports from two labs</text>
+</svg>
