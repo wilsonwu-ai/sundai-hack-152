@@ -68,12 +68,12 @@
 <div class="r-wrap r-tab" id="tab-investigate">
 <main id="main" class="r-main">
   <section id="offline" class="r-card r-offline" hidden>
-    <h2>The research agent runs on a local server</h2>
+    <h2>Start the research server on this computer</h2>
     <p>This page is the front end. The agent, its model credential and the research notebook stay on the machine that runs the server, so nothing here works from the public site alone. On that machine:</p>
     <pre><code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install anthropic fastapi "uvicorn[standard]" httpx
 export ANTHROPIC_API_KEY=&hellip;          # or: ant auth login
 .venv/bin/python -m second_look_research serve</code></pre>
-    <p>Then open <a href="http://127.0.0.1:8765/second-look/research.html">127.0.0.1:8765/second-look/research.html</a>.</p>
+    <p>Then reload this page. If the browser asks whether this site may access apps on this device, choose Allow. Or open <a href="http://127.0.0.1:8781/second-look/research.html">127.0.0.1:8781/second-look/research.html</a> directly.</p>
   </section>
 
   <section id="ask" class="r-card" aria-labelledby="ask-h">
@@ -135,7 +135,7 @@ export ANTHROPIC_API_KEY=&hellip;          # or: ant auth login
 <div id="print-sheet" class="r-print" aria-hidden="true"></div>
 <footer class="r-foot"><p><strong>Research aid, not medical advice.</strong> Nothing here is a diagnosis, a treatment recommendation or a trial eligibility decision. Her treating team decides. Evidence from cells, animals or other tumors is labelled as such and is not evidence that a treatment helps her.</p></footer>
 
-<script>window.SLR_API_URL = "https://second-look-research.onrender.com";</script>
+<script>window.SLR_API_URL = "http://127.0.0.1:8781";  // the research server on the presenter's own computer</script>
 <script type="module" src="research.js"></script>
 </body>
 </html>
