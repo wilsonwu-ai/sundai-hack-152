@@ -8,15 +8,15 @@ Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wi
 
 <sub>The MixCheck numbers in this loop come from a synthetic test with a known answer. Results from Dan's own data are not posted here.</sub>
 
-## Explain it like I'm five
+## The idea in four pictures
 
-![A tumor is a crowd of many kinds of cells: mostly tumor cells, some microglia (the brain's cleanup cells) and a few immune guards, the NK and T cells.](docs/img/eli5-1-crowd.svg)
+![A tumor is a crowd of many kinds of cells: mostly tumor cells, some microglia (the brain's cleanup cells) and a few immune guards, the NK and T cells.](docs/img/idea-1-crowd.svg)
 
-![Two ways of counting the guards disagree. Blend it all (bulk RNA): 7.7% NK cells. Count one by one (single-cell RNA): 0.3% T and NK cells together. 25 times apart.](docs/img/eli5-2-two-counts.svg)
+![Two ways of counting the guards disagree. Blend it all (bulk RNA): 7.7% NK cells. Count one by one (single-cell RNA): 0.3% T and NK cells together. 25 times apart.](docs/img/idea-2-two-counts.svg)
 
-![MixCheck un-blends the smoothie with this tumor's own recipes: tumor, cleanup and guard recipe cards, each times an unknown amount, add up to the bulk RNA smoothie. The guard amount is the unknown we want.](docs/img/eli5-3-unblend.svg)
+![MixCheck un-blends the smoothie with this tumor's own recipes: tumor, cleanup and guard recipe cards, each times an unknown amount, add up to the bulk RNA smoothie. The guard amount is the unknown we want.](docs/img/idea-3-unblend.svg)
 
-![Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%.](docs/img/eli5-4-checks.svg)
+![Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%.](docs/img/idea-4-checks.svg)
 
 ## The story: situation, task, action, result
 

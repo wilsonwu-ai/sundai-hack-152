@@ -53,7 +53,7 @@ def t(x: float, y: float, s: str, cls: str, anchor: str = "start", fill: str | N
 
 
 def beat(gid: str, n: int, enter: str, inner: str, focal: bool = False) -> str:
-    """A reveal group for a video tool (diagram-design video-eli5 beats)."""
+    """A reveal group for a video tool (data-beat tags, per the diagram skill's video-frame rules)."""
     f = ' data-focal="true"' if focal else ""
     return f'<g id="{gid}" data-beat="{n}" data-enter="{enter}"{f}>{inner}</g>'
 
@@ -319,9 +319,9 @@ def motion() -> str:
                "MixCheck's 95% range of 0 to 1.5% rules out 7.7%.", css, body)
 
 
-# ---- ELI5 frames (1920x1080, every word 28px or larger, beats tagged for a video tool) -------
+# ---- The idea in four pictures (1920x1080, every word 28px or larger, beats tagged for a video tool) -------
 
-def eli5_css(s: str) -> str:
+def idea_css(s: str) -> str:
     return "".join([
         f".{s}-title{{font:700 64px/1.1 {FONT};fill:{NAVY};letter-spacing:-.015em}}",
         f".{s}-name{{font:700 40px/1 {FONT};fill:{INK}}}",
@@ -338,7 +338,7 @@ def eli5_css(s: str) -> str:
     ])
 
 
-def eli5_crowd() -> str:
+def idea_crowd() -> str:
     s = "e1"
     cells = crowd(7, (560, 640, 436, 316), [("tumor", 44, 18, 1.0), ("microglia", 24, 9, 1.6)],
                   fixed=(("guard", 700.0, 520.0, 18.0, 1.9), ("guard", 420.0, 792.0, 18.0, 1.9)), gap=10)
@@ -357,10 +357,10 @@ def eli5_crowd() -> str:
     ]
     return svg(s, 1920, 1080, "A tumor is a crowd of many kinds of cells",
                "A tumor sample drawn as a crowd: mostly tumor cells, some microglia (the brain's cleanup cells) "
-               "and a few immune guards, the NK and T cells this project counts.", eli5_css(s), body)
+               "and a few immune guards, the NK and T cells this project counts.", idea_css(s), body)
 
 
-def eli5_counts() -> str:
+def idea_counts() -> str:
     s = "e2"
     grid = []
     for k, ch in enumerate("TTMTTTTTTMTTTTTTTMTTTTMT"):  # 24 cells counted one by one; no guard at 0.3%
@@ -384,10 +384,10 @@ def eli5_counts() -> str:
     return svg(s, 1920, 1080, "Two ways of counting the guards disagree",
                "Blending the tumor and reading its RNA (bulk RNA) says NK cells are 7.7% of its cells; counting "
                "cells one by one (single-cell RNA) finds T and NK cells together at 0.3%, about 25 times fewer.",
-               eli5_css(s), body)
+               idea_css(s), body)
 
 
-def eli5_unblend() -> str:
+def idea_unblend() -> str:
     s = "e3"
 
     def card(x: int, kind: str, name: str, bars: tuple) -> str:
@@ -422,10 +422,10 @@ def eli5_unblend() -> str:
     return svg(s, 1920, 1080, "MixCheck un-blends the smoothie with this tumor's own recipes",
                "Recipe cards for tumor cells, microglia and immune guards, each built from this same tumor's single "
                "cells, are mixed in unknown amounts to remake the bulk RNA smoothie; the amount of the guard recipe "
-               "is the number we want.", eli5_css(s), body)
+               "is the number we want.", idea_css(s), body)
 
 
-def eli5_checks() -> str:
+def idea_checks() -> str:
     s = "e4"
     head = f'<polygon points="{{x}},{{y}} {{a}},{{b}} {{c}},{{b}}" fill="{SLATE}"/>'
     arrows = "".join(
@@ -458,7 +458,7 @@ def eli5_checks() -> str:
     return svg(s, 1920, 1080, "Two simple checks catch a wrong answer",
                "Check one asks which cells make each gene sold as an immune-guard marker, since a gene made by tumor "
                "cells cannot count guards. Check two compares the guard RNA that 7.7% would need with what the bulk "
-               "holds, shown with example bar heights.", eli5_css(s), body)
+               "holds, shown with example bar heights.", idea_css(s), body)
 
 
 # ---- method flowchart (diagram-design: flowchart, doc-inline width, presentation type ramp) --
@@ -535,10 +535,10 @@ def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     files = {
         "mixcheck-loop.svg": motion(),
-        "eli5-1-crowd.svg": eli5_crowd(),
-        "eli5-2-two-counts.svg": eli5_counts(),
-        "eli5-3-unblend.svg": eli5_unblend(),
-        "eli5-4-checks.svg": eli5_checks(),
+        "idea-1-crowd.svg": idea_crowd(),
+        "idea-2-two-counts.svg": idea_counts(),
+        "idea-3-unblend.svg": idea_unblend(),
+        "idea-4-checks.svg": idea_checks(),
         "method.svg": method(),
     }
     for name, s in files.items():

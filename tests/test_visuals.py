@@ -11,10 +11,17 @@ make_visuals = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(make_visuals)
 
 
+EXPECTED = sorted([
+    "mixcheck-loop.svg", "method.svg",
+    "idea-1-crowd.svg", "idea-2-two-counts.svg", "idea-3-unblend.svg", "idea-4-checks.svg",
+])
+
+
 def test_committed_graphics_match_the_generator(tmp_path):
     make_visuals.main(tmp_path)
     made = sorted(p.name for p in tmp_path.glob("*.svg"))
-    assert len(made) == 6
+    assert made == EXPECTED
+    assert sorted(p.name for p in IMG.glob("*.svg")) == EXPECTED  # no stale or renamed files left behind
     for name in made:
         assert (IMG / name).read_text(encoding="utf-8") == (tmp_path / name).read_text(encoding="utf-8"), name
 
