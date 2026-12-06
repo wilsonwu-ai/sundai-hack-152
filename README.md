@@ -1,22 +1,36 @@
-# MixCheck
+# Sundai Hack 152: three cases, one day
+
+At Sundai Hack 152 (Harvard i-lab, December 6, 2026), people who share their own medical data for research brought their cases to a room of engineers, physicians and scientists, working with Harvard Medical School researcher [Mahdi Moqri](https://moqri-lab.org) and the nonprofit Research to the People. This repository holds what we built for each case.
+
+**Live site:** https://wilsonwu-ai.github.io/sundai-hack-152/ . The code is open source (MIT). Results derived from Dan's and John's data stay private. The only patient data published is a de-identified excerpt of case 3's result lines and timeline, which her family shared for the Second Look demo.
+
+| Case | What we built | Page | Code |
+| --- | --- | --- | --- |
+| Dan · brain tumor | **MixCheck**: tests which of two immune-cell estimates of his tumor its own data supports | [MixCheck](https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html) | `mixcheck/` |
+| John · undiagnosed | **A per-copy genome check** of the 2019 hackathon's candidate genes against today's ClinVar, also contributed to [AIdoGood/john](https://github.com/AIdoGood/john/pull/3) | [John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) | `scripts/john_check.py` |
+| Case 3 · a fellow hacker's mother | **Second Look**, an AI tumor board for families: drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. Built by the team that formed around case 3. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/) | `docs/second-look/`, `scripts/second_look_evidence.py` |
+| Case 3 · the same case | **Glioblastoma review prep**: a cited guide for the family's next oncology review, and a clinical-trial finder. The family's personal brief stays private. | [The research](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) | `scripts/trial_finder.py` |
+
+## How we worked
+
+- **Synthetic first.** Each tool was tested on made-up data with a known answer before it touched patient data.
+- **Patient data stays local.** Real files are read offline on one machine, and results go to each case's team privately. The one exception is the Second Look demo, which uses a de-identified excerpt that case 3's family shared for it.
+- **Every claim sourced.** Numbers on the pages link to their papers, guidelines or registries.
+- **Real data breaks things.** The first real files exposed two input bugs, a log-scaled column read as linear and spreadsheet-formatted numbers dropped. Both were fixed and covered by tests before any result was read.
+
+---
+
+## MixCheck: Dan's case
 
 **How many immune cells are really in Dan's brain tumor?** His tumor's bulk RNA puts natural killer (NK) cells at 7.7% of its cells. Its single-cell RNA finds T and NK cells together at 0.3%. MixCheck un-blends the bulk RNA using the tumor's own single cells as the reference, with mRNA-content correction (an answer in cells, not RNA), bootstrap intervals, and two direct checks that do not depend on the fit.
 
-Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wilsonwu-ai.github.io/sundai-hack-152/
-
-**This hack worked on three cases.** Each has its own page, and the site's front page links all three.
-
-| Case | What we built | Where |
-| --- | --- | --- |
-| Dan's brain tumor | MixCheck: tests which of two immune-cell estimates his tumor's data supports (most of this README) | [Live page](https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html) |
-| John's undiagnosed case | A re-test of his candidate genes, one copy at a time (`scripts/john_check.py`) | [John's page](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) |
-| Case 3: a fellow hacker's mother, newly diagnosed with glioblastoma | **Second Look**, an AI tumor board for families: it reads scanned reports in the browser and returns what was tested, what was missed and cited questions for the next visit ([below](#case-3-second-look)). Also a cited review guide and a clinical-trial finder (`scripts/trial_finder.py`). The family's personal brief stays private. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/), [review guide](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) |
+**Page:** https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html
 
 ![A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.](docs/img/mixcheck-loop.svg)
 
 <sub>The MixCheck numbers in this loop come from a synthetic test with a known answer. Results from Dan's own data are not posted here.</sub>
 
-## The idea in four pictures
+### The idea in four pictures
 
 ![A tumor is a crowd of many kinds of cells: mostly tumor cells, some microglia (the brain's cleanup cells) and a few immune guards, the NK and T cells.](docs/img/idea-1-crowd.svg)
 
@@ -26,28 +40,28 @@ Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wi
 
 ![Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%.](docs/img/idea-4-checks.svg)
 
-## The story: situation, task, action, result
+### The story: situation, task, action, result
 
-### Situation: two patients, one day
+#### Situation: why Dan's question first
 
-Sundai Hack 152 worked on two real patients who share their own medical data for research, together with Harvard Medical School researcher [Mahdi Moqri](https://moqri-lab.org) and the nonprofit Research to the People.
+Dan and John share their own medical data for research; a third case joined on the day.
 
-| | John | Dan (our pick) |
+| | John | Dan (MixCheck) |
 | --- | --- | --- |
 | Condition | Ehlers-Danlos syndrome and possibly other undiagnosed conditions | Grade 4 IDH-mutant astrocytoma, a brain tumor, diagnosed in December 2023 |
 | What he shares | Clinical and genomic data, including a near telomere-to-telomere genome: more than 7 TB | Tumor DNA and RNA, 60,575 single cells, serial liquid biopsies, vaccine immune monitoring, two-plus years of MRI |
 | The open problem | A diagnosis | Seven questions his family posts at [openastrocytoma.com](https://openastrocytoma.com) |
 
-**We chose Dan, and his family's question 07.** Bulk RNA puts NK cells at 7.7% of the tumor, but single-cell RNA finds T and NK cells together at 0.3%. Four reasons:
+**MixCheck takes Dan's family's question 07.** Bulk RNA puts NK cells at 7.7% of the tumor, but single-cell RNA finds T and NK cells together at 0.3%. Four reasons it came first:
 
 1. **It can be settled in a day, and checked.** Two numbers from one tumor, more than 25-fold apart. A third, independent estimate with an honest range can say which one the data supports.
 2. **The family named the method.** Their site says deconvolution against the sample's own single-cell reference could settle it. MixCheck is that method, built so anyone can rerun it.
 3. **It feeds a question they care about.** Their question 03 asks why the tumor is immune-cold. NK cells at 7.7% and T plus NK cells at 0.3% tell opposite stories about a tumor treated with checkpoint immunotherapy and a personal vaccine.
 4. **The data exists and fits on a laptop.** Bulk RNA and single-cell RNA from the same tumor are both in the shared data.
 
-John's case was the close second. It is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything: work a one-day build can start but not finish. It continues as an open volunteer project on [AIdoGood](https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1), a directory of AI-for-good projects mentored by Mahdi Moqri.
+John's case is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything. It continues as an open volunteer project on [AIdoGood](https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1), mentored by Mahdi Moqri; our contribution is the [genome check](#johns-genome-check) below.
 
-### Task: settle 7.7% against 0.3%
+#### Task: settle 7.7% against 0.3%
 
 Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA, and say which published number the data supports. Done means:
 
@@ -57,7 +71,7 @@ Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA,
 - **Proof on synthetic data with a known answer** before any patient data.
 - **Runs offline on a laptop,** with no patient data in this repository.
 
-### Action: what we built, and why this method
+#### Action: what we built, and why this method
 
 ![How MixCheck works: single-cell RNA from the same tumor becomes reference profiles; the bulk RNA is un-blended against them, turned into cell shares with a 95% range and written to a one-page report; two checks read the raw bulk and the reference and never use the fit.](docs/img/method.svg)
 
@@ -66,11 +80,11 @@ Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA,
 3. **Convert RNA shares into cell shares.** A large cell puts more RNA into the blend than a small one. Dividing by each type's RNA per cell, measured in the single-cell data, gives shares of cells, the unit of the 0.3% count.
 4. **Put a range on it.** Resampling genes 500 times gives a 95% interval. A range can rule a number out; a point estimate only adds a third opinion.
 5. **Check without trusting the fit.** First, which cells make each "NK" marker gene in this tumor: a gene made mostly by tumor cells cannot count NK cells. Second, would 7.7% leave a trace: compare the bulk RNA at NK marker genes with what 7.7% would predict. A ratio far below 1 rules the claim out.
-6. **Prove it on synthetic data first.** 31 tests with fixed seeds, a power check over 16 synthetic worlds, and a stability line in every report: the estimate across trimming settings, and how many of the target's own marker genes the fit kept.
+6. **Prove it on synthetic data first.** Tests with fixed seeds, a power check over 16 synthetic worlds, and a stability line in every report: the estimate across trimming settings, and how many of the target's own marker genes the fit kept.
 
 **Why not simply trust the single-cell count?** Taking tissue apart into single cells can lose fragile cells, so single-cell counts can undercount immune cells. MixCheck treats 0.3% as a claim to test, the same as 7.7%.
 
-### Result
+#### Result
 
 **On synthetic data, where the answer is known (0.3%), with a 7.7% claim:**
 
@@ -84,12 +98,57 @@ Full synthetic report, the page every run writes: https://wilsonwu-ai.github.io/
 
 **On Dan's data:** run at the event, after two input-reading bugs the real files exposed were fixed and covered by tests (a log-scaled column read as linear, and spreadsheet-formatted numbers dropped). Results derived from patient data stay out of this repository under the event's data rules; they are shown live at the demo.
 
-## Also from this hack
+### Install and run MixCheck
 
-Two more pages on the same site, each with its code here:
+Python 3.11 or newer with numpy, scipy, pandas, h5py, openpyxl and matplotlib. No network access is needed.
 
-- **[John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html)** (`scripts/john_check.py`): re-tests candidate genes (TNXB, ALDOB, TTN) one copy at a time in a phased genome assembly, against a local ClinVar file, with structural variants and the RCCX region where TNXB can fuse with TNXA. Offline, standard library only. Results go to John's team privately; none are posted.
-- **[Glioblastoma review prep](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html)** (`scripts/trial_finder.py`): a cited guide for families of adults with newly diagnosed IDH-wildtype glioblastoma (markers, targetable findings, the immunotherapy trials, questions to bring), and a script that pulls recruiting trials from ClinicalTrials.gov and quotes the eligibility lines on MGMT, IDH and timing. No patient data.
+```
+python -m mixcheck demo --out out/demo-SYNTHETIC
+```
+
+`demo` runs the whole pipeline on a synthetic world. Every title and file says SYNTHETIC. It writes `results.json`, `summary.md`, `figure.png`, `figure.svg` and `report.html`.
+
+Every run also writes `report.html`: one self-contained page (no scripts, nothing loaded from the network) with the headline, the stability check, the figure, the claim check and which cells make the listed genes. Open it in any browser. Live synthetic example: https://wilsonwu-ai.github.io/sundai-hack-152/report.html
+
+```
+python -m mixcheck run \
+  --bulk data/bulk.csv --bulk-name "Lab A" \
+  --sc data/filtered_feature_bc_matrix.h5 --labels data/cell_labels.csv \
+  --target "TARGET_LABEL" --claim "TARGET_LABEL=PERCENT" \
+  --out out/run-001
+```
+
+`run` deconvolves one bulk sample. `--claim LABEL=PERCENT` may repeat. If LABEL is a cell type it is a claim about that type; otherwise it is a named source claiming a fraction of the target. The target is never merged into "Other", however few cells it has. A run refuses to write into an existing directory, so a scored run is never overwritten. The bulk values must be linear (TPM, FPKM or counts); `--value-col` picks the column, and the load report gives its total.
+
+The summary also says how stable the target's estimate is: its value across trimming settings, and how many of the target's own marker genes the fit kept. When the fit trims away more than a fifth of them, the summary warns that the estimate may be confirming itself (see "Why the default threshold is loose" in `docs/METHOD.md`).
+
+```
+python -m mixcheck selfcheck --sc data/filtered_feature_bc_matrix.h5 \
+  --labels data/cell_labels.csv --spike-type "TARGET_LABEL" --out out/selfcheck-001
+```
+
+`selfcheck` builds the reference from half of the single-cell data, makes pseudo-bulks from the other half at known compositions (spiking one type from 0.1% up to 7.7%), and shows estimate versus truth.
+
+Run `python -m mixcheck run --help` for every option. The method is in `docs/METHOD.md`.
+
+---
+
+## John's genome check
+
+**Page:** https://wilsonwu-ai.github.io/sundai-hack-152/john.html . Also contributed to John's project as [AIdoGood/john#3](https://github.com/AIdoGood/john/pull/3).
+
+`scripts/john_check.py` re-tests named genes (built for the 2019 candidates TNXB, ALDOB and TTN) one copy at a time in a phased genome assembly: consequences on each copy from the bcftools/csq annotation, the assembly's confident regions, ClinVar's classification for the exact allele from a local ClinVar file, structural variants from the assembly and two read-based callsets, and, for TNXB, the RCCX region where a deletion can fuse TNXB with TNXA. It gives a verdict on both copies per gene. Offline, standard library only.
+
+```
+python -I scripts/fetch_genes.py ALDOB TTN TNXB CYP21A2 C4A C4B TNXA CYP21A1P --out data/annotation/genes.json
+python -I scripts/john_check.py --csq john.csq.vcf.gz --bed john.dip.bed --sv-assembly john.sv50.vcf.gz \
+    --sv-reads hifi=hifi.sniffles.vcf.gz --sv-reads ont=ont.sniffles.vcf.gz --clinvar clinvar.vcf.gz \
+    --annotation data/annotation/genes.json --genes ALDOB,TTN,TNXB --out out/john-check-1
+```
+
+`fetch_genes.py` sends only gene symbols to Ensembl. Results derived from John's genome go to his case team through Research to the People; none are posted.
+
+---
 
 ## Case 3: Second Look
 
@@ -138,38 +197,20 @@ python -m pytest -q tests/test_second_look.py                                   
 python scripts/second_look_evidence.py check docs/second-look/data/evidence.json   # re-fetches every source and re-checks every quote
 ```
 
-## Install and run
+## Case 3: glioblastoma review prep
 
-Python 3.11 or newer with numpy, scipy, pandas, h5py, openpyxl and matplotlib. No network access is needed.
+**Page:** https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html
 
-```
-python -m mixcheck demo --out out/demo-SYNTHETIC
-```
+A cited guide for families of adults with newly diagnosed IDH-wildtype glioblastoma: what the markers mean, what could be targetable, what the immunotherapy trials found, and the questions to bring to the review. It covers both MGMT results and holds no patient data; the family's personal brief stays private.
 
-`demo` runs the whole pipeline on a synthetic world. Every title and file says SYNTHETIC. It writes `results.json`, `summary.md`, `figure.png`, `figure.svg` and `report.html`.
-
-Every run also writes `report.html`: one self-contained page (no scripts, nothing loaded from the network) with the headline, the stability check, the figure, the claim check and which cells make the listed genes. Open it in any browser. Live synthetic example: https://wilsonwu-ai.github.io/sundai-hack-152/report.html
+`scripts/trial_finder.py` pulls recruiting glioblastoma trials from ClinicalTrials.gov and quotes the eligibility lines on MGMT, IDH and timing, which the registry has no structured fields for. Its labels are a first filter; read each record and confirm with the treating team.
 
 ```
-python -m mixcheck run \
-  --bulk data/bulk.csv --bulk-name "Lab A" \
-  --sc data/filtered_feature_bc_matrix.h5 --labels data/cell_labels.csv \
-  --target "TARGET_LABEL" --claim "TARGET_LABEL=PERCENT" \
-  --out out/run-001
+python -I scripts/trial_finder.py --setting newly-diagnosed --mgmt methylated --idh wildtype --out trials.md
+python -I scripts/trial_finder.py --setting any --country India
 ```
 
-`run` deconvolves one bulk sample. `--claim LABEL=PERCENT` may repeat. If LABEL is a cell type it is a claim about that type; otherwise it is a named source claiming a fraction of the target. The target is never merged into "Other", however few cells it has. A run refuses to write into an existing directory, so a scored run is never overwritten.
-
-The summary also says how stable the target's estimate is: its value across trimming settings, and how many of the target's own marker genes the fit kept. When the fit trims away more than a fifth of them, the summary warns that the estimate may be confirming itself (see "Why the default threshold is loose" in `docs/METHOD.md`).
-
-```
-python -m mixcheck selfcheck --sc data/filtered_feature_bc_matrix.h5 \
-  --labels data/cell_labels.csv --spike-type "TARGET_LABEL" --out out/selfcheck-001
-```
-
-`selfcheck` builds the reference from half of the single-cell data, makes pseudo-bulks from the other half at known compositions (spiking one type from 0.1% up to 7.7%), and shows estimate versus truth.
-
-Run `python -m mixcheck run --help` for every option. The method is in `docs/METHOD.md`.
+---
 
 ## Tests
 
@@ -177,19 +218,19 @@ Run `python -m mixcheck run --help` for every option. The method is in `docs/MET
 python -m pytest -q tests
 ```
 
-Every test runs offline. The method's tests use synthetic data generated in code with fixed seeds. `tests/test_second_look.py` runs Second Look's engine, reader and pathology code under node, the same files the page loads, and skips those tests if node is missing.
+Every test runs offline. MixCheck's tests use synthetic data generated in code with fixed seeds; the genome check and trial finder tests use made-up genes, alleles and trial records. `tests/test_second_look.py` runs Second Look's engine, reader and pathology code under node, the same files the page loads, and skips those tests if node is missing.
 
 ```
 python scripts/power_check.py --out out/power-SYNTHETIC-1 --tau 3
 ```
 
-The power check asks whether the estimate tells a true 0.3% from a true 7.7% across 16 synthetic worlds and three levels of platform noise. At the default it did in every run (table in `docs/METHOD.md`).
+The power check asks whether MixCheck's estimate tells a true 0.3% from a true 7.7% across 16 synthetic worlds and three levels of platform noise. At the default it did in every run (table in `docs/METHOD.md`).
 
 The graphics in `docs/img/` are drawn by `scripts/make_visuals.py` (standard library only); a test checks that the committed files match it.
 
 ## Data
 
-Put input files in `data/`. That directory is gitignored, as is `out/` apart from its placeholder. Patient data, and any result derived from it, never enter this repository. See `data/README.md` for the expected files.
+Put input files in `data/`. That directory is gitignored, as is `out/` apart from its placeholder. Patient data, and any result derived from it, never enter this repository, apart from the de-identified case 3 excerpt in `docs/second-look/data/case3.json` that her family shared for the demo. See `data/README.md` for the expected files.
 
 ## License
 
