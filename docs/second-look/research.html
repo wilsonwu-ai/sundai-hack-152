@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%230A2942'/%3E%3C/svg%3E">
+<title>Second Look Research: live, cited research on Jyothi's case</title>
+<meta name="description" content="A patient-aware research agent: it plans an investigation from the case facts, searches PubMed, Europe PMC, ClinicalTrials.gov, CIViC and Open Targets live, and checks every quote against its source in code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="../wilson.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="research.css">
+</head>
+<body class="sl">
+<a class="skip" href="#ask">Skip to the question box</a>
+<nav class="pages" aria-label="Pages from this hack"><a href="../index.html">Hack overview</a> <a href="./">Second Look: Jyothi's case</a> <a href="research.html" aria-current="page">Research workspace</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+
+<header class="r-head">
+  <div>
+    <p class="kicker">Second Look &middot; Research workspace</p>
+    <h1>Ask a research question about her case. Get an answer you can check.</h1>
+    <p class="standfirst">One research agent reads her case facts, plans an investigation, searches the literature and trial registries live, and looks for evidence against as well as for. Code then checks every quote against the source it came from and drops what does not match.</p>
+  </div>
+  <div class="r-status" id="status" aria-live="polite"><p class="muted mini">Connecting to the local research server&hellip;</p></div>
+</header>
+
+<div class="r-bar" id="bar">
+  <div class="r-consent">
+    <input type="checkbox" id="consent">
+    <label for="consent">Send her de-identified case facts and my question to the model provider (Anthropic) when I start an investigation. <a href="#sent" id="show-sent">See exactly what is sent</a>. Searches go to PubMed, Europe PMC, ClinicalTrials.gov, CIViC and Open Targets with medical terms only.</label>
+  </div>
+  <nav class="r-tabs" aria-label="Workspace">
+    <button type="button" data-tab="investigate" aria-current="page">Investigate</button>
+    <button type="button" data-tab="map">Evidence map <span class="cnt" id="cnt-map"></span></button>
+    <button type="button" data-tab="agenda">Research agenda <span class="cnt" id="cnt-agenda"></span></button>
+    <button type="button" data-tab="appointment">Appointment prep <span class="cnt" id="cnt-appt"></span></button>
+  </nav>
+</div>
+
+<section id="tab-map" class="r-tab" hidden aria-label="Evidence map">
+  <div class="r-mapwrap">
+    <div class="r-card r-maplist"><h2>Evidence map</h2>
+      <p class="mini muted">Everything the investigations have established, linked: her facts, findings, the evidence behind them, the biology they connect, trials and open questions. Select anything to see its links and ask about it.</p>
+      <input type="search" id="map-q" placeholder="Filter, e.g. NF1, MEK, trial" aria-label="Filter the evidence map">
+      <div id="map-list"><p class="muted mini">No investigations yet. Run one and its verified findings appear here.</p></div>
+    </div>
+    <div class="r-card r-mapdetail" id="map-detail" aria-live="polite"><p class="muted">Select an item on the left.</p></div>
+  </div>
+</section>
+
+<section id="tab-agenda" class="r-tab" hidden aria-label="Research agenda">
+  <div class="r-card r-narrow"><h2>Research agenda</h2>
+    <p class="mini muted">Directions worth investigating for her, ranked by a fixed score: patient relevance 35%, importance 25%, evidence gap 20%, usefulness for a conversation with her team 20%. It starts with directions from her record and grows as investigations suggest what to look at next. One click starts an investigation.</p>
+    <ol class="r-agenda" id="agenda"></ol>
+  </div>
+</section>
+
+<section id="tab-appointment" class="r-tab" hidden aria-label="Appointment preparation">
+  <div class="r-card r-narrow"><h2>For the next appointment</h2>
+    <p class="mini muted">Tick what to bring, then print. Nothing here is advice: these are questions and findings to discuss with her team.</p>
+    <h3 class="r-sub">Questions for her team</h3><ol class="r-appt" id="appt-q"><li class="muted mini">None yet.</li></ol>
+    <h3 class="r-sub">Saved findings</h3><ol class="r-appt" id="appt-f"><li class="muted mini">Save findings from any investigation.</li></ol>
+    <h3 class="r-sub">Trials being tracked</h3><ol class="r-appt" id="appt-t"><li class="muted mini">None yet.</li></ol>
+    <button class="btn" type="button" id="appt-print">Print the sheet</button>
+  </div>
+</section>
+
+<div class="r-wrap r-tab" id="tab-investigate">
+<main id="main" class="r-main">
+  <section id="offline" class="r-card r-offline" hidden>
+    <h2>The research agent runs on a local server</h2>
+    <p>This page is the front end. The agent, its model credential and the research notebook stay on the machine that runs the server, so nothing here works from the public site alone. On that machine:</p>
+    <pre><code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install anthropic fastapi "uvicorn[standard]" httpx
+export ANTHROPIC_API_KEY=&hellip;          # or: ant auth login
+.venv/bin/python -m second_look_research serve</code></pre>
+    <p>Then open <a href="http://127.0.0.1:8765/second-look/research.html">127.0.0.1:8765/second-look/research.html</a>.</p>
+  </section>
+
+  <section id="ask" class="r-card" aria-labelledby="ask-h">
+    <h2 id="ask-h">Start an investigation</h2>
+    <p class="mini muted">Suggested starting points, built from what her reports show and what they leave open:</p>
+    <div class="r-suggest" id="suggest"></div>
+    <label for="q" class="r-label">Or ask your own question</label>
+    <textarea id="q" rows="3" maxlength="800" placeholder="For example: is there any evidence that MEK inhibitors help adults with NF1-altered glioblastoma?"></textarea>
+    <fieldset class="r-mode"><legend>Depth</legend>
+      <label><input type="radio" name="mode" value="standard" checked> Standard <span class="mini muted">up to 32 searches, 2 to 5 minutes</span></label>
+      <label><input type="radio" name="mode" value="deep"> Deep research <span class="mini muted">up to 60 searches, more checking, roughly twice the time and cost</span></label>
+    </fieldset>
+    <div class="r-go"><button class="btn" id="run" type="button" disabled>Investigate</button>
+      <button class="btn ghost" id="discover" type="button" disabled title="No question needed: the agent scans recent publications, trials and curated evidence for what is new and relevant to her">Discover what's new for her</button>
+      <span class="mini muted" id="run-note"></span></div>
+    <p class="mini muted">Discover runs on its own: it looks at recent publications, recently updated trials and curated evidence, and marks anything the notebook has not seen before as <span class="tag new">New</span>.</p>
+  </section>
+
+  <section id="progress" class="r-card" hidden aria-labelledby="prog-h">
+    <h2 id="prog-h">Research in progress</h2>
+    <ol class="r-phases" id="phases"></ol>
+    <div id="plan"></div>
+    <h3 class="r-sub">Live activity</h3>
+    <ol class="r-feed" id="feed" aria-live="polite"></ol>
+  </section>
+
+  <section id="results" hidden aria-labelledby="res-h"></section>
+</main>
+
+<aside class="r-side" aria-label="Case and notebook">
+  <section class="r-card" aria-labelledby="ctx-h">
+    <h2 id="ctx-h">Her case, as the agent sees it</h2>
+    <p class="mini muted" id="ctx-sum"></p>
+    <div class="r-legend" id="ctx-legend"></div>
+    <div id="ctx-groups"></div>
+    <details id="sent"><summary>Exactly what is sent to the model</summary><pre class="r-sent" id="ctx-text"></pre></details>
+  </section>
+  <section class="r-card" aria-labelledby="notes-h">
+    <h2 id="notes-h">Practical details</h2>
+    <p class="mini muted">Optional. Saved on this machine and added to the case facts as "reported by you". Helps with trial locations.</p>
+    <form id="notes">
+      <label>Country for trial searches<input name="country" maxlength="80" autocomplete="off"></label>
+      <label>Travel limits<input name="travel" maxlength="200" autocomplete="off" placeholder="e.g. can travel within the country"></label>
+      <label>Language for the clinic visit<input name="language" maxlength="60" autocomplete="off"></label>
+      <label>Other notes (no names or dates)<textarea name="other_notes" maxlength="300" rows="2"></textarea></label>
+      <button class="btn small ghost" type="submit">Save details</button> <span class="mini muted" id="notes-msg"></span>
+    </form>
+  </section>
+  <section class="r-card" aria-labelledby="hist-h">
+    <h2 id="hist-h">Research notebook</h2>
+    <h3 class="r-sub">Past investigations</h3>
+    <ol class="r-hist" id="history"><li class="muted mini">None yet.</li></ol>
+    <h3 class="r-sub">Saved findings</h3>
+    <ol class="r-hist" id="saved"><li class="muted mini">None yet.</li></ol>
+  </section>
+</aside>
+</div>
+
+<div id="print-sheet" class="r-print" aria-hidden="true"></div>
+<footer class="r-foot"><p><strong>Research aid, not medical advice.</strong> Nothing here is a diagnosis, a treatment recommendation or a trial eligibility decision. Her treating team decides. Evidence from cells, animals or other tumors is labelled as such and is not evidence that a treatment helps her.</p></footer>
+
+<script type="module" src="research.js"></script>
+</body>
+</html>
