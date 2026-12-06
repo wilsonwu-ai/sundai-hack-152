@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%230A2942'/%3E%3C/svg%3E">
+<title>Second Look MD: a case workspace for clinicians</title>
+<meta name="description" content="Attach a case's reports, see what is missing, get a one-page answer, and branch what-ifs without losing any version. Files are read in your browser and never uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="../wilson.css">
+<link rel="stylesheet" href="md.css">
+</head>
+<body class="md" data-pane="chat">
+<a class="skip" href="#thread">Skip to the conversation</a>
+
+<header class="topbar">
+  <button type="button" id="drawer-toggle" class="tb-btn drawer-btn" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/></svg><span>Checklist</span></button>
+  <p class="brand"><span class="wordmark">Second Look MD</span><span class="brand-case"> / <span id="case-name">New case</span></span></p>
+  <div class="tb-right">
+    <p class="dsnote"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span>Decision support for clinicians, not a diagnosis.</span></p>
+    <span id="new-case-wrap" class="newcase-wrap"><button type="button" id="new-case" class="tb-btn">New case</button></span>
+    <a class="tb-link" href="../index.html">Back to the site</a>
+  </div>
+</header>
+
+<div class="app" id="app">
+
+  <aside id="rail" aria-label="Case and checklist">
+    <div id="case-card" class="case-card"></div>
+    <section class="cl" aria-labelledby="cl-h">
+      <div class="cl-head">
+        <h2 id="cl-h">Checklist</h2>
+        <div id="checklist-meter" class="meter"></div>
+      </div>
+      <div id="checklist"></div>
+      <p id="missing-line" class="missing-line"></p>
+    </section>
+    <p class="lock"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span>Files stay in this browser. The case is saved here until you clear it.</span></p>
+  </aside>
+
+  <main id="chat" aria-label="Case conversation">
+    <div id="preview-banner" class="banner" role="region" aria-label="Viewing an earlier version" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg>
+      <p id="preview-text" class="banner-text"></p>
+      <div class="banner-actions">
+        <button type="button" id="preview-continue" class="btn-primary">Continue from here</button>
+        <button type="button" id="preview-exit" class="btn-ghost"></button>
+      </div>
+    </div>
+
+    <div id="thread" tabindex="0" aria-label="Conversation">
+      <div class="thread-inner">
+        <div id="empty" class="empty">
+          <p class="empty-lead">Attach the reports and scans for this case. The checklist on the left fills as each file is read. Nothing leaves this browser.</p>
+          <div class="starters">
+            <button type="button" id="start-demo" class="starter">Load the demo case</button>
+            <button type="button" id="start-attach" class="starter">Attach files</button>
+          </div>
+          <ol class="steps">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 7.5l-6 6a2.5 2.5 0 0 1-3.5-3.5l7-7a1.7 1.7 0 0 1 2.4 2.4l-7 7"/></svg><span><strong>1</strong> Attach everything</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h3M4 10h3M4 15h3M10 5h6M10 10h6M10 15h4"/></svg><span><strong>2</strong> See what is missing</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="2.5" width="11" height="15" rx="1.5"/><path d="M7 7h6M7 10h6M7 13h3"/></svg><span><strong>3</strong> Get a one-page answer</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="15" cy="15" r="1.8"/><path d="M5 7v2a3 3 0 0 0 3 3h5M15 7v6"/></svg><span><strong>4</strong> Branch, and go back any time</span></li>
+          </ol>
+        </div>
+        <div id="turns"></div>
+      </div>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <p id="composer-hint" class="composer-hint" hidden>Continue from here to work on this version</p>
+      <div class="composer-box">
+        <div id="composer-chips" class="chips" aria-label="Files ready to send"></div>
+        <textarea id="composer-input" rows="1" aria-label="Ask a what-if, or attach files" placeholder="Ask a what-if, e.g. What if MGMT is unmethylated?"></textarea>
+        <div class="comp-row">
+          <button type="button" id="composer-attach" class="icon-btn" aria-label="Attach files"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 7.5l-6 6a2.5 2.5 0 0 1-3.5-3.5l7-7a1.7 1.7 0 0 1 2.4 2.4l-7 7"/></svg></button>
+          <input type="file" id="composer-files" multiple hidden accept=".pdf,.txt,.dcm,.dicom,.nii,.gz,.zip,image/*">
+          <p id="composer-note" class="composer-note"></p>
+          <button type="submit" id="composer-send" class="send-btn" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <aside id="side" aria-label="Decision tree and history">
+    <section id="tree-panel" class="panel" aria-labelledby="tree-h">
+      <header class="ph">
+        <h2 id="tree-h">Decision tree</h2>
+        <div class="tools">
+          <button type="button" id="tree-zoom-out" class="icon-btn" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+          <button type="button" id="tree-zoom-in" class="icon-btn" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+          <button type="button" id="tree-fit" class="tool-btn" aria-label="Fit the tree to the pane">Fit</button>
+          <button type="button" id="tree-focus" class="tool-btn" aria-pressed="false">Focus branch</button>
+        </div>
+      </header>
+      <nav id="crumbs" class="crumbs" aria-label="Path to this version"></nav>
+      <div id="tree" role="tree" aria-label="Versions of this case"><div id="stage" class="stage" role="presentation"></div></div>
+    </section>
+    <section id="history-panel" class="panel" aria-labelledby="history-h">
+      <header class="ph">
+        <h2 id="history-h">History</h2>
+        <span id="history-count" class="count"></span>
+      </header>
+      <div id="history"></div>
+    </section>
+  </aside>
+
+</div>
+
+<div id="tabbar" class="tabbar" role="tablist" aria-label="Panels">
+  <button type="button" role="tab" data-pane="chat" aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3h0a2 2 0 0 1-1.5-2z"/></svg><span>Chat</span></button>
+  <button type="button" role="tab" data-pane="checklist" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5l1.5 1.5L8 4.5M4 11l1.5 1.5L8 10M11 6h5M11 11.5h5M4 16.5h.1M11 17h5"/></svg><span>Checklist</span></button>
+  <button type="button" role="tab" data-pane="tree" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="15" cy="15" r="1.8"/><path d="M6.8 10h2a2 2 0 0 0 2-2V7a2 2 0 0 1 2-2h.4M6.8 10h2a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2h.4"/></svg><span>Tree</span></button>
+  <button type="button" role="tab" data-pane="history" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg><span>History</span></button>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="drop-overlay" class="drop-overlay" hidden><p>Drop to attach</p></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
