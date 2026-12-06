@@ -46,4 +46,9 @@ out.announce = {
   reading: readingLabel(2, 3),
 };
 out.labels = JSON.parse(JSON.stringify({ ...LABELS, typeLabel: LABELS.typeLabel("pdf"), badge: LABELS.badge("photo"), remove: LABELS.remove("a.pdf") }));
+out.extra = {
+  ready_heic: rowText({ kind: "photo", heic: true, size: 2048, status: "ready" }),
+  done_scan: rowText({ kind: "pdf", heic: false, size: 2048, status: "done", pages: 1, markers: 6, ocrPages: 1 }),
+  done_mixed: rowText({ kind: "pdf", heic: false, size: 2048, status: "done", pages: 5, markers: 6, ocrPages: 2 }),
+};
 console.log(JSON.stringify(out));

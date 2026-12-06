@@ -43,6 +43,7 @@ export function rowText(entry) {
   switch (status) {
     case "ready":
       if (kind === "pdf") return { chip: "Ready", tone: "neutral", detail: `PDF, ${sz}. Scanned pages are read with OCR, which is slower.` };
+      if (kind === "photo" && heic) return { chip: "Ready", tone: "warn", detail: `HEIC photo, ${sz}. Read with OCR. Some browsers cannot open HEIC; if this one fails, use a JPG or a screenshot.` };
       if (kind === "photo") return { chip: "Ready", tone: "neutral", detail: `Photo, ${sz}. Read with OCR (text recognition), which is slower than a PDF.` };
       return { chip: "Ready", tone: "neutral", detail: `Text file, ${sz}.` };
     case "unsupported":
@@ -58,9 +59,13 @@ export function rowText(entry) {
         ? { chip: "OCR", tone: "busy", detail: `Page ${page} of ${pages} is a scan. Reading it with OCR, ${pc}%` }
         : { chip: "OCR", tone: "busy", detail: `Reading the photo with OCR, ${pc}%` };
     case "done":
-      if (kind === "pdf") return { chip: "Read", tone: "good", detail: `Read. ${plural(pages || 0, "page", "pages")}. ${mk} found in this file.` };
-      if (kind === "photo") return { chip: "Read", tone: "good", detail: `Read with OCR. ${mk} found in this file.` };
-      return { chip: "Read", tone: "good", detail: `Read. ${mk} found in this file.` };
+      if (kind === "pdf") {
+        const ocr = entry.ocrPages || 0;
+        const note = !ocr ? "" : ocr >= (pages || 0) ? ", read with OCR" : `, ${ocr} read with OCR`;
+        return { chip: "Done", tone: "good", detail: `Read. ${plural(pages || 0, "page", "pages")}${note}. ${mk} found in this file.` };
+      }
+      if (kind === "photo") return { chip: "Done", tone: "good", detail: `Read with OCR. ${mk} found in this file.` };
+      return { chip: "Done", tone: "good", detail: `Read. ${mk} found in this file.` };
     case "empty":
       return kind === "photo"
         ? { chip: "No markers", tone: "warn", detail: "Read, but no markers found. Try a sharper photo, or paste the text." }
@@ -106,6 +111,6 @@ export const LABELS = {
   release: "Release to add",
   typeLabel: (kind) => KIND_LABEL[kind] || "File",
   badge: (kind) => ({ pdf: "PDF", photo: "Photo", text: "Text" })[kind] || "File",
-  glyph: { good: "✓", warn: "!", bad: "✕", busy: "◌", neutral: "•" },
+  glyph: { good: "✓", warn: "!", bad: "✕", busy: "↻", neutral: "•" },
   ocrFail: "the text reader could not load. Check the connection",
 };
