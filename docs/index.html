@@ -26,6 +26,14 @@ figure img { display: block; width: 100%; height: auto; border: 1px solid var(--
 ol.tight li, ul.tight li { margin: .45em 0; }
 .callout { margin: 24px 0; }
 footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w-line); font-size: 15px; line-height: 1.6; color: var(--w-muted); }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 6px; }
+.proj { display: block; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 12px 16px 14px; text-decoration: none; color: inherit; }
+.proj:hover { border-color: var(--w-accent); }
+.proj strong { display: block; color: var(--w-navy); font-size: 17px; margin-bottom: 4px; }
+.proj span { display: block; font-size: 15px; line-height: 1.45; }
+.proj em { display: block; margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 700; color: var(--w-accent); }
+.also { font-size: 15px; margin: 6px 0 0; }
+@media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
 @media (max-width: 640px) { .cases { grid-template-columns: 1fr; } }
@@ -40,6 +48,12 @@ nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decorat
 <h1>How many immune cells are really in Dan's tumor?</h1>
 <p class="standfirst">Two measurements of the same brain tumor disagree more than 25-fold. MixCheck un-blends the tumor's bulk RNA using its own single cells as the reference, then checks the answer two ways that do not trust the fit.</p>
 <p class="links"><a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a href="report.html">Synthetic run report</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/docs/METHOD.md">Method in full</a></p>
+
+<div class="projects" aria-label="The two cases this hack worked on">
+<a class="proj" href="#situation"><strong>Dan's brain tumor: MixCheck</strong><span>Two measurements of his tumor disagree more than 25-fold on its immune cells. MixCheck tests which one the data supports.</span><em>This page</em></a>
+<a class="proj" href="gbm-review.html"><strong>Case 3: a fellow hacker's mother</strong><span>Newly diagnosed glioblastoma. Is anything targetable, and what supports immunotherapy? A cited research guide for the family's next review.</span><em>Open the research</em></a>
+</div>
+<p class="also">Also from this hack: <a href="john.html">John's genome check</a>, re-testing his candidate genes one copy at a time.</p>
 
 <figure class="wide">
 <img src="img/mixcheck-loop.svg" width="1200" height="640" alt="A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.">
@@ -57,8 +71,8 @@ nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decorat
 <figure class="wide"><img src="img/idea-4-checks.svg" width="1920" height="1080" loading="lazy" alt="Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%."></figure>
 </div>
 
-<h2><span class="star">S</span>Situation: two patients, one day</h2>
-<p>Sundai Hack 152 worked on two real patients who share their own medical data for research, together with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People.</p>
+<h2 id="situation"><span class="star">S</span>Situation: three cases, one day</h2>
+<p>Sundai Hack 152 worked on two real patients who share their own medical data for research, together with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People. A third case joined on the day: a fellow hacker's mother, newly diagnosed with glioblastoma, whose family shared her reports for the hack.</p>
 <div class="cases">
 <div class="case">
 <h3>John</h3>
@@ -76,6 +90,14 @@ nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decorat
 <dt>The open problem</dt><dd>Seven questions his family posts at <a href="https://openastrocytoma.com">openastrocytoma.com</a></dd>
 </dl>
 </div>
+<div class="case pick">
+<h3>Case 3 <span class="badge">Also ours</span></h3>
+<dl>
+<dt>Condition</dt><dd>Glioblastoma, IDH-wildtype, newly diagnosed in an adult</dd>
+<dt>What the family shares</dt><dd>Pathology and molecular reports and MRI, for the hack only</dd>
+<dt>The open problem</dt><dd>What to ask at the next oncology review: is anything targetable, and what supports immunotherapy? <a href="gbm-review.html">The research</a></dd>
+</dl>
+</div>
 </div>
 <p><strong>We chose Dan, and his family's question 07.</strong> Bulk RNA puts natural killer (NK) cells at 7.7% of the tumor, but single-cell RNA finds T and NK cells together at 0.3%. Four reasons:</p>
 <ol class="tight">
@@ -84,7 +106,8 @@ nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decorat
 <li><strong>It feeds a question they care about.</strong> Their question 03 asks why the tumor is immune-cold. NK cells at 7.7% and T plus NK cells at 0.3% tell opposite stories about a tumor treated with checkpoint immunotherapy and a personal vaccine.</li>
 <li><strong>The data exists and fits on a laptop.</strong> Bulk RNA and single-cell RNA from the same tumor are both in the shared data.</li>
 </ol>
-<p>John's case was the close second. It is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything: work a one-day build can start but not finish. It continues as an open volunteer project on <a href="https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1">AIdoGood</a>, a directory of AI-for-good projects mentored by Mahdi Moqri.</p>
+<p>John's case was the close second. It is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything: work a one-day build can start but not finish. It continues as an open volunteer project on <a href="https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1">AIdoGood</a>, a directory of AI-for-good projects mentored by Mahdi Moqri; we built a <a href="john.html">per-copy genome check</a> for it.</p>
+<p><strong>We also took on case 3.</strong> Glioblastoma is the most common malignant primary brain tumor in adults, so one family's questions before a review are questions many families share. The public output is a <a href="gbm-review.html">cited review-prep guide</a> and a script that finds matching clinical trials; the family's personal brief stays private. Work on case 3 continues with the team that formed around it, on its own branch of this repository.</p>
 
 <h2><span class="star">T</span>Task: settle 7.7% against 0.3%</h2>
 <p>Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA, and say which published number the data supports. Done means:</p>

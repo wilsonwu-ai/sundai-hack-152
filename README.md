@@ -4,6 +4,15 @@
 
 Built in one day at Sundai Hack 152, December 6, 2026. **Live page:** https://wilsonwu-ai.github.io/sundai-hack-152/
 
+**This hack worked on two cases, not one:**
+
+| Case | What we built | Where |
+| --- | --- | --- |
+| Dan's brain tumor | MixCheck: tests which of two immune-cell estimates his tumor's data supports (the rest of this README) | [Live page](https://wilsonwu-ai.github.io/sundai-hack-152/) |
+| Case 3: a fellow hacker's mother, newly diagnosed with glioblastoma | A cited guide for the family's next oncology review, and a clinical-trial finder (`scripts/trial_finder.py`). The family's personal brief stays private. | [The research](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) |
+
+Work on case 3 continues with its team on a separate branch, `case3-second-look`. Also from this hack: [John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) (`scripts/john_check.py`).
+
 ![A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.](docs/img/mixcheck-loop.svg)
 
 <sub>The MixCheck numbers in this loop come from a synthetic test with a known answer. Results from Dan's own data are not posted here.</sub>
