@@ -131,6 +131,11 @@ def check_rows(rows: list[dict]) -> list[dict]:
     today = dt.date.today().isoformat()
     for r in rows:
         src = r.get("source", {})
+        if src.get("checked_in") == "browser":
+            # PMC and NCBI Bookshelf answer scripted fetches with a reCAPTCHA. These quotes were matched
+            # against the page text in a browser with normalize(); the recorded result is kept as written.
+            r["check"] = r.get("check") or {"quote": False, "meta": None, "how": "browser check missing", "on": today}
+            continue
         res = {"quote": False, "meta": None, "how": "", "on": today}
         try:
             if src.get("pmid"):
