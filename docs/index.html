@@ -3,147 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MixCheck: how many immune cells are really in Dan's tumor?</title>
-<meta name="description" content="An open-source one-day build from Sundai Hack 152. Two measurements of one brain tumor disagree more than 25-fold on its immune cells; MixCheck un-blends the bulk RNA against the tumor's own single cells to test which holds.">
+<title>Sundai Hack 152: three cases, one day</title>
+<meta name="description" content="What we built at Sundai Hack 152 for three real medical cases: MixCheck for Dan's brain tumor, a per-copy genome check for John's undiagnosed case, and a cited glioblastoma review-prep guide for a third case. Open source; no patient data on this site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap">
 <link rel="stylesheet" href="wilson.css">
 <style>
-.w-article main { max-width: 70ch; }
-.wide { width: min(1080px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
-figure { margin: 28px 0; }
-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--w-line); border-radius: 8px; }
-.frames figure { margin: 16px 0; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
-.star { display: inline-block; width: 1.5em; color: var(--w-accent); }
-.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
-.case { background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 14px 18px 16px; }
-.case.pick { border: 2px solid var(--w-accent); }
-.case h3 { margin: 0 0 4px; font-size: 20px; color: var(--w-navy); }
-.case dl { margin: 0; font-size: 15px; line-height: 1.5; }
-.case dt { font-weight: 700; color: var(--w-muted); margin-top: 10px; }
-.case dd { margin: 2px 0 0; }
-.badge { display: inline-block; font: 700 12px/1 var(--w-font); letter-spacing: .1em; text-transform: uppercase; color: var(--w-accent); border: 1px solid var(--w-accent); border-radius: 4px; padding: 4px 6px; margin-left: 8px; vertical-align: 3px; }
-ol.tight li, ul.tight li { margin: .45em 0; }
-.callout { margin: 24px 0; }
-footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w-line); font-size: 15px; line-height: 1.6; color: var(--w-muted); }
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 6px; }
-.proj { display: block; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 12px 16px 14px; text-decoration: none; color: inherit; }
-.proj:hover { border-color: var(--w-accent); }
-.proj strong { display: block; color: var(--w-navy); font-size: 17px; margin-bottom: 4px; }
-.proj span { display: block; font-size: 15px; line-height: 1.45; }
-.proj em { display: block; margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 700; color: var(--w-accent); }
-.also { font-size: 15px; margin: 6px 0 0; }
-@media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
+.w-article main { max-width: 72ch; }
 nav.pages { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--w-line); }
 nav.pages a[aria-current] { font-weight: 700; color: var(--w-navy); text-decoration: none; }
-@media (max-width: 640px) { .cases { grid-template-columns: 1fr; } }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 10px; }
+.proj { display: block; background: var(--w-surface); border: 1px solid var(--w-line); border-radius: 8px; padding: 14px 18px 16px; text-decoration: none; color: inherit; }
+a.proj:hover { border-color: var(--w-accent); }
+.proj .who { display: block; font: 700 12px/1.4 var(--w-font); letter-spacing: .08em; text-transform: uppercase; color: var(--w-muted); margin-bottom: 6px; }
+.proj strong { display: block; color: var(--w-navy); font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+.proj .body { display: block; font-size: 15px; line-height: 1.5; }
+.proj em { display: block; margin-top: 10px; font-style: normal; font-size: 14px; font-weight: 700; color: var(--w-accent); }
+.proj.soon { border-style: dashed; background: transparent; }
+.proj.soon strong { color: var(--w-muted); }
+ul.tight li { margin: .45em 0; }
+footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w-line); font-size: 15px; line-height: 1.6; color: var(--w-muted); }
+@media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="w-article">
 <main>
 
-<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
+<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a></nav>
 
 <p class="kicker">Sundai Hack 152 · Harvard i-lab · December 6, 2026</p>
-<h1>How many immune cells are really in Dan's tumor?</h1>
-<p class="standfirst">Two measurements of the same brain tumor disagree more than 25-fold. MixCheck un-blends the tumor's bulk RNA using its own single cells as the reference, then checks the answer two ways that do not trust the fit.</p>
-<p class="links"><a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a href="report.html">Synthetic run report</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/docs/METHOD.md">Method in full</a></p>
+<h1>Three cases, one day</h1>
+<p class="standfirst">At Sundai Hack 152, people who share their own medical data for research brought their cases to a room of engineers, physicians and scientists, working with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People. Here is what we built for each case. The code is open source; no patient data, and no result derived from it, is on this site.</p>
 
-<div class="projects" aria-label="The two cases this hack worked on">
-<a class="proj" href="#situation"><strong>Dan's brain tumor: MixCheck</strong><span>Two measurements of his tumor disagree more than 25-fold on its immune cells. MixCheck tests which one the data supports.</span><em>This page</em></a>
-<a class="proj" href="gbm-review.html"><strong>Case 3: a fellow hacker's mother</strong><span>Newly diagnosed glioblastoma. Is anything targetable, and what supports immunotherapy? A cited research guide for the family's next review.</span><em>Open the research</em></a>
-</div>
-<p class="also">Also from this hack: <a href="john.html">John's genome check</a>, re-testing his candidate genes one copy at a time.</p>
-
-<figure class="wide">
-<img src="img/mixcheck-loop.svg" width="1200" height="640" alt="A 17-second loop. A tumor sample's cells blend into one bulk RNA reading. On a log scale, the bulk method's 7.7% and the single-cell count's 0.3% disagree. In a synthetic test with a true value of 0.3%, MixCheck's 95% range of 0 to 1.5% rules out 7.7%.">
-<figcaption>The MixCheck numbers in this loop come from a synthetic test with a known answer. Results from Dan's own data are not posted here.</figcaption>
-</figure>
-
-<div class="short-answer"><strong>Where it stands.</strong> On synthetic data with a known answer of 0.3%, MixCheck's 95% range (0 to 1.5%) rules out a 7.7% claim. In a power check across 16 synthetic worlds it separated 0.3% from 7.7% in every run. The run on Dan's own data was done at the event and is shown live at the demo; patient results stay off this site.</div>
-
-<h2>The idea in four pictures</h2>
-<p>No biology background needed.</p>
-<div class="frames">
-<figure class="wide"><img src="img/idea-1-crowd.svg" width="1920" height="1080" loading="lazy" alt="A tumor is a crowd of many kinds of cells: mostly tumor cells, some microglia (the brain's cleanup cells) and a few immune guards, the NK and T cells."></figure>
-<figure class="wide"><img src="img/idea-2-two-counts.svg" width="1920" height="1080" loading="lazy" alt="Two ways of counting the guards disagree. Blend it all (bulk RNA): 7.7% NK cells. Count one by one (single-cell RNA): 0.3% T and NK cells together. 25 times apart."></figure>
-<figure class="wide"><img src="img/idea-3-unblend.svg" width="1920" height="1080" loading="lazy" alt="MixCheck un-blends the smoothie with this tumor's own recipes: tumor, cleanup and guard recipe cards, each times an unknown amount, add up to the bulk RNA smoothie. The guard amount is the unknown we want."></figure>
-<figure class="wide"><img src="img/idea-4-checks.svg" width="1920" height="1080" loading="lazy" alt="Two simple checks catch a wrong answer. Left: which cells make a guard gene, since tumor-made genes cannot count guards. Right, with example bars: the guard RNA needed if 7.7% were true against what the bulk holds; too little rules out 7.7%."></figure>
+<div class="projects" aria-label="What we built for each case">
+<a class="proj" href="mixcheck.html"><span class="who">Dan · brain tumor</span><strong>MixCheck: how many immune cells are really in his tumor?</strong><span class="body">Two measurements of the same tumor disagree more than 25-fold. MixCheck un-blends the bulk RNA against the tumor's own single cells, then checks the answer two ways that do not trust the fit.</span><em>Open MixCheck</em></a>
+<a class="proj" href="john.html"><span class="who">John · undiagnosed</span><strong>His candidate genes, one copy at a time</strong><span class="body">A check of the 2019 hackathon's candidate genes in his near-complete genome, against today's ClinVar, with structural variants and the hard-to-read RCCX region. Contributed to his open project on AIdoGood.</span><em>Open the genome check</em></a>
+<a class="proj" href="gbm-review.html"><span class="who">Case 3 · a fellow hacker's mother</span><strong>Preparing for the review after glioblastoma treatment</strong><span class="body">A cited guide to the markers, targetable findings and immunotherapy trials, the questions to bring, and a clinical-trial finder. The family's personal brief stays private.</span><em>Open the research</em></a>
+<div class="proj soon"><span class="who">Part 2 · the case 3 team</span><strong>Coming soon</strong><span class="body">A second project on case 3, from the team that formed around it at the hack.</span></div>
 </div>
 
-<h2 id="situation"><span class="star">S</span>Situation: three cases, one day</h2>
-<p>Sundai Hack 152 worked on two real patients who share their own medical data for research, together with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People. A third case joined on the day: a fellow hacker's mother, newly diagnosed with glioblastoma, whose family shared her reports for the hack.</p>
-<div class="cases">
-<div class="case">
-<h3>John</h3>
-<dl>
-<dt>Condition</dt><dd>Ehlers-Danlos syndrome and possibly other undiagnosed conditions</dd>
-<dt>What he shares</dt><dd>Clinical and genomic data, including a near telomere-to-telomere genome: more than 7 TB</dd>
-<dt>The open problem</dt><dd>A diagnosis</dd>
-</dl>
-</div>
-<div class="case pick">
-<h3>Dan <span class="badge">Our pick</span></h3>
-<dl>
-<dt>Condition</dt><dd>Grade 4 IDH-mutant astrocytoma, a brain tumor, diagnosed in December 2023</dd>
-<dt>What he shares</dt><dd>Tumor DNA and RNA, 60,575 single cells, serial liquid biopsies, vaccine immune monitoring, two-plus years of MRI</dd>
-<dt>The open problem</dt><dd>Seven questions his family posts at <a href="https://openastrocytoma.com">openastrocytoma.com</a></dd>
-</dl>
-</div>
-<div class="case pick">
-<h3>Case 3 <span class="badge">Also ours</span></h3>
-<dl>
-<dt>Condition</dt><dd>Glioblastoma, IDH-wildtype, newly diagnosed in an adult</dd>
-<dt>What the family shares</dt><dd>Pathology and molecular reports and MRI, for the hack only</dd>
-<dt>The open problem</dt><dd>What to ask at the next oncology review: is anything targetable, and what supports immunotherapy? <a href="gbm-review.html">The research</a></dd>
-</dl>
-</div>
-</div>
-<p><strong>We chose Dan, and his family's question 07.</strong> Bulk RNA puts natural killer (NK) cells at 7.7% of the tumor, but single-cell RNA finds T and NK cells together at 0.3%. Four reasons:</p>
-<ol class="tight">
-<li><strong>It can be settled in a day, and checked.</strong> Two numbers from one tumor, more than 25-fold apart. A third, independent estimate with an honest range can say which one the data supports.</li>
-<li><strong>The family named the method.</strong> Their site says deconvolution against the sample's own single-cell reference could settle it. MixCheck is that method, built so anyone can rerun it.</li>
-<li><strong>It feeds a question they care about.</strong> Their question 03 asks why the tumor is immune-cold. NK cells at 7.7% and T plus NK cells at 0.3% tell opposite stories about a tumor treated with checkpoint immunotherapy and a personal vaccine.</li>
-<li><strong>The data exists and fits on a laptop.</strong> Bulk RNA and single-cell RNA from the same tumor are both in the shared data.</li>
-</ol>
-<p>John's case was the close second. It is a search for a diagnosis across a whole genome, where every candidate gene needs clinical review before it means anything: work a one-day build can start but not finish. It continues as an open volunteer project on <a href="https://aidogood.github.io/AIdoGood/project.html?id=undiagnosed-1">AIdoGood</a>, a directory of AI-for-good projects mentored by Mahdi Moqri; we built a <a href="john.html">per-copy genome check</a> for it.</p>
-<p><strong>We also took on case 3.</strong> Glioblastoma is the most common malignant primary brain tumor in adults, so one family's questions before a review are questions many families share. The public output is a <a href="gbm-review.html">cited review-prep guide</a> and a script that finds matching clinical trials; the family's personal brief stays private. Work on case 3 continues with the team that formed around it, on its own branch of this repository.</p>
-
-<h2><span class="star">T</span>Task: settle 7.7% against 0.3%</h2>
-<p>Estimate what share of the tumor's cells are NK (and T) cells from its bulk RNA, and say which published number the data supports. Done means:</p>
+<h2>How we worked</h2>
 <ul class="tight">
-<li><strong>An answer in cells, not RNA,</strong> since the 0.3% is a count of cells.</li>
-<li><strong>A 95% range,</strong> so a number can be ruled out rather than argued about.</li>
-<li><strong>Checks that do not trust the fit.</strong></li>
-<li><strong>Proof on synthetic data with a known answer</strong> before any patient data.</li>
-<li><strong>Runs offline on a laptop,</strong> with no patient data in the repository.</li>
+<li><strong>Synthetic first.</strong> Each tool was tested on made-up data with a known answer before it touched patient data.</li>
+<li><strong>Patient data stays local.</strong> Real files are read offline on one machine. Results go to each case's team privately, never into this repository or onto this site.</li>
+<li><strong>Every claim sourced.</strong> Numbers on these pages link to their papers, guidelines or registries.</li>
+<li><strong>Real data breaks things.</strong> The first real files exposed two input bugs, a log-scaled column read as linear and spreadsheet-formatted numbers dropped. Both were fixed and covered by tests before any result was read.</li>
 </ul>
-
-<h2><span class="star">A</span>Action: what we built, and why this method</h2>
-<figure class="wide"><img src="img/method.svg" width="960" height="556" alt="How MixCheck works: single-cell RNA from the same tumor becomes reference profiles; the bulk RNA is un-blended against them, turned into cell shares with a 95% range and written to a one-page report; two checks read the raw bulk and the reference and never use the fit."></figure>
-<ol class="tight">
-<li><strong>Use the tumor's own cells as the reference.</strong> Bulk deconvolution compares the blend with reference profiles of each cell type, often built from other people's blood cells. In a brain tumor, a gene that a generic panel treats as an NK marker may be made by tumor cells or microglia, which would inflate the NK estimate. Profiles built from this tumor's own single cells remove that mismatch.</li>
-<li><strong>Fit the blend robustly.</strong> Non-negative least squares (no cell type below zero), weighted so the most abundant genes do not dominate, with Huber weights and trimming so genes that bulk and single-cell platforms measure differently cannot drag the fit. The trimming threshold is loose on purpose (tau = 3, genes more than about 8-fold off the fit): in a synthetic power check, a strict threshold deleted the rare type's own marker genes and turned a true 0.3% into as much as 7.9%.</li>
-<li><strong>Convert RNA shares into cell shares.</strong> A large cell puts more RNA into the blend than a small one. Dividing by each type's RNA per cell, measured in the single-cell data, gives shares of cells, the unit of the 0.3% count.</li>
-<li><strong>Put a range on it.</strong> Resampling genes 500 times gives a 95% interval. A range can rule a number out; a point estimate only adds a third opinion.</li>
-<li><strong>Check without trusting the fit.</strong> First, which cells make each "NK" marker gene in this tumor: a gene made mostly by tumor cells cannot count NK cells. Second, would 7.7% leave a trace: compare the bulk RNA at NK marker genes with what 7.7% would predict. A ratio far below 1 rules the claim out.</li>
-<li><strong>Prove it on synthetic data first.</strong> Tests with fixed seeds, a power check over 16 synthetic worlds, and a stability line in every report: the estimate across trimming settings, and how many of the target's own marker genes the fit kept.</li>
-</ol>
-<p class="callout"><strong>Why not simply trust the single-cell count?</strong> Taking tissue apart into single cells can lose fragile cells, so single-cell counts can undercount immune cells. MixCheck treats 0.3% as a claim to test, the same as 7.7%.</p>
-
-<h2><span class="star">R</span>Result</h2>
-<p><strong>On synthetic data, where the answer is known (0.3%), with a 7.7% claim:</strong></p>
-<ul class="tight">
-<li>MixCheck estimates <strong>0% of cells (95% range 0 to 1.5%)</strong>, so it rules out 7.7%.</li>
-<li>At the NK marker genes, the bulk holds about <strong>0.17</strong> of the RNA that 7.7% would need, against 1.15 for MixCheck's estimate and 0.95 for the single-cell count (1 means a fit).</li>
-<li>Across 16 synthetic worlds and three noise conditions, the default's 95% range excluded the wrong answer in every run, whether the truth was 0.3% or 7.7%. The ranges held the truth 81 to 94% of the time, so read them as roughly 90%.</li>
-</ul>
-<figure class="wide"><img src="demo-SYNTHETIC.png" width="1200" height="675" loading="lazy" alt="SYNTHETIC demo: MixCheck's estimate and its 95% interval sit near the single-cell count, far below the 7.7% claim."></figure>
-<p><a href="report.html">Open the full synthetic report</a>: the page every MixCheck run writes, with the stability check, the claim check and which cells make each marker gene.</p>
-<p><strong>On Dan's data:</strong> run at the event, after two input-reading bugs the real files exposed were fixed and covered by tests (a log-scaled column read as linear, and spreadsheet-formatted numbers dropped). Results derived from patient data stay out of the repository and off this site under the event's data rules; they are shown live at the demo.</p>
 
 <footer class="site">
-<p>Code: <a href="https://github.com/wilsonwu-ai/sundai-hack-152">github.com/wilsonwu-ai/sundai-hack-152</a> (MIT). Method: <a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/docs/METHOD.md">docs/METHOD.md</a>. The published figures 7.7% and 0.3% come from <a href="https://openastrocytoma.com">openastrocytoma.com</a>, question 07; every MixCheck number on this page is from synthetic data. No patient data is stored in this repository.</p>
+<p>Code: <a href="https://github.com/wilsonwu-ai/sundai-hack-152">github.com/wilsonwu-ai/sundai-hack-152</a> (MIT). John's check is also contributed to <a href="https://github.com/AIdoGood/john/pull/3">AIdoGood/john</a>. Built by Wilson Wu at Sundai Hack 152.</p>
 </footer>
 
 </main>
