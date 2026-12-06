@@ -24,6 +24,7 @@ const NODE_H = 60;
 // ---------- icons ----------
 const ICONS = {
   clip: '<path d="M14.5 7.5l-6 6a2.5 2.5 0 0 1-3.5-3.5l7-7a1.7 1.7 0 0 1 2.4 2.4l-7 7"/>',
+  doc: '<path d="M5.5 2.5h6l3 3v12h-9z"/><path d="M11.5 2.5v3h3"/><path d="M8 10h4.5M8 13h4.5"/>',
   lock: '<rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/>',
   check: '<circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/>',
   warn: '<path d="M10 3L18 17H2z"/><path d="M10 8.5v4M10 14.6v.1"/>',
@@ -91,6 +92,18 @@ function save() {
 // ---------- analysis ----------
 const caseDataFor = () => (store.caseId === "demo" ? CASE : null);
 const docsOf = (v) => v.docIds.map((id) => store.docs[id]).filter(Boolean);
+const normLine = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+// The document and line a finding came from, matched on the report text already in this browser.
+function sourceDocFor(v, line) {
+  const want = normLine(line);
+  if (!want || !v) return null;
+  for (const doc of docsOf(v)) {
+    const lines = String(doc.text || "").split(/\r?\n/);
+    const index = lines.findIndex((l) => normLine(l).includes(want));
+    if (index >= 0) return { doc, index, lines };
+  }
+  return null;
+}
 
 function analysisFor(id) {
   if (cache.has(id)) return cache.get(id);
@@ -557,8 +570,8 @@ function renderCard(v, op, last, readOnly) {
       + (c.dxChanged ? `<p><strong>Diagnosis:</strong> ${esc(c.dxFrom)} to ${esc(c.dxTo)}</p>` : "");
     changes = `<div class="op-changes"><p><strong>What changed from ${esc(v.parent)}:</strong> ${esc(c.sentence)}${wi}</p>${detail ? `<details><summary>Which findings</summary>${detail}</details>` : ""}</div>`;
   }
-  const findings = `<section class="op-sec op-findings" aria-labelledby="f-${v.id}"><h3 id="f-${v.id}" class="op-h">Symptoms and findings</h3>${op.findings.length ? `<ul>${op.findings.map((f) => `<li title="${esc(f.text + " (" + f.source + ")")}">${esc(f.text)}<span class="src">${esc(f.source)}</span></li>`).join("")}</ul>` : `<p class="muted">Nothing in the reports names a symptom or a marker yet.</p>`}</section>`;
-  const consider = `<section class="op-sec op-consider" aria-labelledby="c-${v.id}"><h3 id="c-${v.id}" class="op-h">Things to consider</h3>${op.consider.length ? `<ul>${op.consider.map((c) => `<li><span class="c-title" title="${esc(c.title)}">${esc(c.title)}</span><span class="c-claim" title="${esc(c.claim)}">${esc(c.claim)}</span><span class="c-tags">${gradeChip(c.grade, c.gradeLabel)}${c.time_sensitive ? `<span class="chip warn" title="${esc(c.time_sensitive)}">${ic("clock")}<span>Time-sensitive</span></span>` : ""}</span></li>`).join("")}</ul>` : `<p class="muted">No finding applies yet.</p>`}</section>`;
+  const findings = `<section class="op-sec op-findings" aria-labelledby="f-${v.id}"><h3 id="f-${v.id}" class="op-h">Symptoms and findings</h3>${op.findings.length ? `<ul>${op.findings.map((f, i) => findingRow(v, f, i)).join("")}</ul>` : `<p class="muted">Nothing in the reports names a symptom or a marker yet.</p>`}</section>`;
+  const consider = `<section class="op-sec op-consider" aria-labelledby="c-${v.id}"><h3 id="c-${v.id}" class="op-h">Things to consider</h3>${op.consider.length ? `<ul>${op.consider.map((c) => `<li>${considerTitle(c)}<span class="c-claim" title="${esc(c.claim)}">${esc(c.claim)}</span><span class="c-tags">${gradeChip(c.grade, c.gradeLabel)}${c.time_sensitive ? `<span class="chip warn" title="${esc(c.time_sensitive)}">${ic("clock")}<span>Time-sensitive</span></span>` : ""}</span></li>`).join("")}</ul>` : `<p class="muted">No finding applies yet.</p>`}</section>`;
   const gaps = `<section class="op-sec op-gaps" aria-labelledby="g-${v.id}"><h3 id="g-${v.id}" class="op-h">What the reports did not consider</h3>${op.notConsidered.length ? `<ul>${op.notConsidered.map((g) => `<li><span class="g-head"><strong>${esc(g.name)}</strong><span class="tag">${g.kind === "test" ? "Test not done" : "Fact not known"}</span></span>${g.detail ? `<span class="g-detail" title="${esc(g.detail)}">${esc(g.detail)}</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted">Nothing outstanding.</p>`}</section>`;
   const qs = `<section class="op-sec op-questions" aria-labelledby="q-${v.id}"><h3 id="q-${v.id}" class="op-h">Questions for the next visit</h3>${op.questions.length ? `<ol>${op.questions.map((q) => `<li>${esc(q.q)}</li>`).join("")}</ol>` : `<p class="muted">No questions yet.</p>`}</section>`;
   return `<article class="onepager" data-version="${esc(v.id)}">
@@ -568,6 +581,32 @@ function renderCard(v, op, last, readOnly) {
     ${workBlock(v, op)}
     ${litFooter(v, readOnly)}
   </article>`;
+}
+
+function findingRow(v, f, i) {
+  const src = f.line ? sourceDocFor(v, f.line) : null;
+  if (!src) return `<li title="${esc(f.text + " (" + f.source + ")")}">${esc(f.text)}<span class="src">${esc(f.source)}</span></li>`;
+  return `<li class="f-row"><button type="button" class="f-open" data-act="src-open" data-version="${esc(v.id)}" data-idx="${i}" data-fk="src:${esc(v.id)}:${i}" title="${esc("Open " + src.doc.name + " at this line")}"><span class="f-text">${esc(f.text)}<span class="src">${esc(f.source)}</span></span>${ic("doc")}<span class="sr-only">, open the report at this line</span></button></li>`;
+}
+
+function considerTitle(c) {
+  const u = safeUrl(c.url);
+  if (!u) return `<span class="c-title" title="${esc(c.title)}">${esc(c.title)}</span>`;
+  return `<a class="c-title" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(c.title + ". Source: " + (c.cite || u))}">${esc(c.title)}<span class="sr-only"> (opens the source in a new tab)</span></a>`;
+}
+
+function openSource(btn) {
+  const v = getVersion(store, btn.dataset.version);
+  if (!v) return;
+  const f = analysisFor(v.id).op.findings[Number(btn.dataset.idx)];
+  const src = f && f.line ? sourceDocFor(v, f.line) : null;
+  if (!src) return;
+  $("#src-title").textContent = src.doc.name;
+  $("#src-sub").textContent = `${f.text}. The highlighted line is where this finding came from. The report stays in this browser.`;
+  $("#src-body").innerHTML = src.lines.map((l, i) => `<p class="src-line">${i === src.index ? `<mark id="src-hit">${esc(l)}</mark>` : esc(l) || "&nbsp;"}</p>`).join("");
+  ui.srcOpener = btn.dataset.fk || null;
+  $("#src-dialog").showModal();
+  $("#src-hit")?.scrollIntoView({ block: "center" });
 }
 
 function workBlock(v, op) {
@@ -820,6 +859,8 @@ document.addEventListener("click", (ev) => {
   const hit = (sel) => t.closest(sel);
   let el;
   if ((el = hit("#start-demo"))) return loadDemo();
+  if ((el = hit("[data-act=src-open]"))) return openSource(el);
+  if ((el = hit("#src-close"))) return $("#src-dialog").close();
   if ((el = hit("#start-attach")) || (el = hit("#composer-attach"))) return openPicker(false);
   if ((el = hit("#new-case"))) { ui.confirmClear = true; renderTop(); $("[data-act=clear-no]")?.focus(); return; }
   if ((el = hit("[data-act=clear-no]"))) { ui.confirmClear = false; renderTop(); $("#new-case")?.focus(); return; }
@@ -1023,9 +1064,18 @@ function toggleDrawer(force) {
 }
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
+  if (document.querySelector("dialog[open]")) return; // the popup closes itself; Esc must not also leave preview
   if (ui.confirmClear) { ui.confirmClear = false; renderTop(); return; }
   if (ui.previewId) { exitPreview(); return; }
   if (document.body.classList.contains("drawer-open")) toggleDrawer(false);
+});
+
+const srcDlg = $("#src-dialog");
+srcDlg.addEventListener("click", (e) => { if (e.target === srcDlg) srcDlg.close(); });
+srcDlg.addEventListener("close", () => {
+  const k = ui.srcOpener;
+  ui.srcOpener = null;
+  if (k) document.querySelector(`[data-fk="${CSS.escape(k)}"]`)?.focus();
 });
 $("#tabbar").addEventListener("keydown", (e) => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
