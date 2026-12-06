@@ -112,3 +112,17 @@ def test_no_banned_words_in_any_string(up):
     source = (SL / "uploads.js").read_text(encoding="utf-8")
     assert "\u2014" not in source
     assert "–" not in source
+
+
+def test_done_chip_never_reads_like_ready(up):
+    """'Ready' (picked) and the finished chip must differ by more than one letter."""
+    chips = {k: v["chip"] for k, v in up["rows"].items()}
+    done = [c for k, c in chips.items() if "/done/" in k]
+    assert done and all(c == "Done" for c in done), done
+
+
+def test_heic_warns_before_reading_and_scans_keep_their_ocr_note(up):
+    assert "HEIC" in up["extra"]["ready_heic"]["detail"] and "JPG" in up["extra"]["ready_heic"]["detail"]
+    assert "read with OCR" in up["extra"]["done_scan"]["detail"]
+    assert up["extra"]["done_scan"]["detail"].startswith("Read. 1 page, read with OCR.")
+    assert "2 read with OCR" in up["extra"]["done_mixed"]["detail"]

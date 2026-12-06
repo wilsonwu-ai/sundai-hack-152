@@ -303,7 +303,7 @@ ul.filelist { list-style: none; margin: 10px 0 14px; padding: 0; display: flex; 
 .chip.tone-warn { color: var(--w-caution); background: var(--w-caution-tint); }
 .chip.tone-bad { color: var(--w-negative); background: var(--w-negative-tint); }
 .chip.tone-busy { color: var(--w-navy); background: var(--w-navy-tint); }
-ul.filelist.running [data-act="remove"], ul.filelist.running [data-act="retry"] { display: none; }
+ul.filelist.running [data-act="remove"], ul.filelist.running [data-act="retry"] { visibility: hidden; } /* keeps rows from shifting while a batch runs */
 .actionbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 14px; padding-top: 14px; position: relative; }
 .summary::before { content: ""; position: absolute; top: 0; left: 0; width: 3rem; height: 3px; background: var(--w-accent); }
@@ -352,3 +352,11 @@ nav.jump a { padding-block: 4px; }
 label.check { display: inline-flex; align-items: center; gap: 8px; min-height: 1.75rem; }
 label.check input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--w-navy); }
 .block { font-size: .9em; }
+
+/* Verifier fixes: badges share one width so names line up; an indeterminate bar still moves; jumps clear the sticky nav. */
+.ftype { min-width: 4.25rem; box-sizing: border-box; text-align: center; }
+#try, #results, #panel-pdf { scroll-margin-top: 4.5rem; }
+.frow progress:not([value]) { background: linear-gradient(90deg, var(--w-navy-tint) 0 35%, var(--w-navy) 35% 60%, var(--w-navy-tint) 60%); background-size: 250% 100%; animation: sl-indeterminate 1.3s linear infinite; }
+.frow progress:not([value])::-webkit-progress-bar { background: transparent; }
+@keyframes sl-indeterminate { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .frow progress:not([value]) { animation: none; background: var(--w-navy-tint); } }

@@ -187,7 +187,7 @@ async function pdfText(entry) {
     const page = await doc.getPage(i);
     const tc = await page.getTextContent();
     let t = tc.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join("");
-    if (t.replace(/\s/g, "").length < 40) t = await ocrPage(page, entry);
+    if (t.replace(/\s/g, "").length < 40) { t = await ocrPage(page, entry); entry.ocrPages = (entry.ocrPages || 0) + 1; }
     out += t + "\n";
   }
   return out;
