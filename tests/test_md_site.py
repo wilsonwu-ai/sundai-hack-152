@@ -32,7 +32,7 @@ def test_consensus_file_shape_and_hygiene():
     data = json.loads(CONSENSUS.read_text(encoding="utf-8"))
     assert data["version"] == 1 and data["retrieved"] and "Consensus" in data["source"]
     assert len(data["items"]) >= 6
-    from_fields = {"setting", "mgmt", "tmb_high", "braf_v600e", "idh", "mmr_deficient", "codel_1p19q", "egfr_amp"}
+    from_fields = {"setting", "mgmt", "tmb_high", "braf_v600e", "idh", "tert", "gbm_histology", "mmr_deficient", "codel_1p19q", "egfr_amp"}
     for item in data["items"]:
         assert item["id"] and item["question"] and item["query"]
         assert set(item["when"]) <= from_fields, item["id"]
