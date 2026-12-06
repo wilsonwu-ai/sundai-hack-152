@@ -414,3 +414,14 @@ def test_serving_beyond_localhost_requires_a_code(monkeypatch):
     monkeypatch.delenv("SLR_ACCESS_CODE", raising=False)
     with pytest.raises(SystemExit):
         server.main(8799, "0.0.0.0")
+
+
+def test_github_pages_may_reach_the_local_server(offline, tmp_path):
+    c, _ = _client(tmp_path)
+    pre = c.options("/api/research", headers={"Origin": "https://wilsonwu-ai.github.io", "Access-Control-Request-Method": "POST",
+                                              "Access-Control-Request-Headers": "content-type",
+                                              "Access-Control-Request-Private-Network": "true"})
+    assert pre.status_code == 200
+    assert pre.headers["access-control-allow-private-network"] == "true"
+    assert pre.headers["access-control-allow-origin"] == "https://wilsonwu-ai.github.io"
+    assert "access-control-allow-private-network" not in c.get("/api/status").headers

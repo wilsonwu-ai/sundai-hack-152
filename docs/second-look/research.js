@@ -91,13 +91,11 @@ document.addEventListener("click", (e) => {
 // ---------- status, context, notes ----------
 async function loadStatus() {
   const el = $("#status");
-  if (API) el.innerHTML = `<p><span class="dot"></span><strong>Connecting to the research server&hellip;</strong></p><p class="mini muted">It sleeps when nobody is using it and can take up to a minute to wake.</p>`;
+  if (API) el.innerHTML = `<p><span class="dot"></span><strong>Connecting to the research server&hellip;</strong></p>`;
   try { server = await api("/api/status"); } catch { server = null; }
   if (!server) {
-    el.innerHTML = API
-      ? `<p><span class="dot bad"></span><strong>The research server is not answering</strong></p><p class="mini muted">It may still be waking up. Reload this page in a minute.</p>`
-      : `<p><span class="dot bad"></span><strong>Local server not running</strong></p><p class="mini muted">This page needs the research server on this machine.</p>`;
-    $("#offline").hidden = !!API; $("#ask").hidden = true;
+    el.innerHTML = `<p><span class="dot bad"></span><strong>Research server not running</strong></p><p class="mini muted">This page needs the research server running on this computer${API ? ` at ${esc(API)}` : ""}.</p>`;
+    $("#offline").hidden = false; $("#ask").hidden = true;
     return;
   }
   el.innerHTML = `<p><span class="dot ${server.credentials ? "ok" : "bad"}"></span><strong>${server.credentials ? "Research server ready" : "No model credential"}</strong></p>
