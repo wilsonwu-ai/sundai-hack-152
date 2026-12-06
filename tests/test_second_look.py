@@ -248,3 +248,33 @@ def test_skeptic_seat_speaks_for_case3():
     for seat in ("genomics", "immunotherapy", "treatment", "supportive", "access", "skeptic"):
         assert seat in SEATS, seat
     assert "BN001" not in json.dumps(SEATS)  # an uncited conference abstract, removed in review
+
+
+# ---------- the reader never turns a negated line into a finding ----------
+
+def test_reader_respects_negation_and_spacing(js):
+    p = js["negated"]["profile"]
+    assert p.get("egfr_amp") == "no"          # "EGFR:   not   amplified" read through PDF spacing
+    assert p.get("tert") == "wildtype"
+    assert p.get("braf_v600e") == "no"
+    assert p.get("cdkn2ab_del") == "no"
+    assert p.get("mmr_deficient") != "yes"
+    assert p.get("gbm_histology") != "yes"
+    assert p.get("location") == "hemispheric"  # "no midline shift" is not a midline tumor
+    assert p.get("ngs_panel_done") == "no" and p.get("methylation_array_done") == "no"
+    assert "glioblastoma" not in js["negated"]["diagnosis"]["label"].lower()
+
+
+def test_reader_keeps_true_positives(js):
+    p = js["positive"]["profile"]
+    assert p.get("egfr_amp") == "yes" and p.get("tert") == "mutant" and p.get("braf_v600e") == "yes"
+    assert p.get("cdkn2ab_del") == "yes" and p.get("gbm_histology") == "yes" and p.get("location") == "midline"
+    assert p.get("mmr_deficient") == "yes" and "mmr_deficient" not in js["positive"]["conflicts"]  # one lost protein is enough
+    assert p.get("ngs_panel_done") == "yes"
+    assert js["retained"]["profile"].get("mmr_deficient") == "no"
+
+
+def test_braf_from_dna_is_not_called_a_stain(js):
+    names = {t["key"]: t["name"] for t in js["positive"]["onFile"]}
+    assert names.get("braf_ihc") == "BRAF V600E (DNA test)"
+    assert {t["key"]: t["name"] for t in js["case3"]["onFile"]}["braf_ihc"] == "BRAF V600E stain"
