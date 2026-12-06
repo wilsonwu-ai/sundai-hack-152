@@ -385,3 +385,36 @@ def test_a_value_changed_on_the_form_drops_the_reports_number(js):
     s = " ".join(_ask_text(x) for x in a["sheet"] + a["cards"])
     assert "40%" not in s and "MGMT unmethylated" in s
 
+
+def test_reader_reads_lab_phrasing(js):
+    p = js["lab_phrasing"]["profile"]
+    assert (p.get("idh"), p.get("codel_1p19q"), p.get("cdkn2ab_del")) == ("mutant", "no", "no")
+    assert js["lab_phrasing"]["diagnosis"]["label"] == "Astrocytoma, IDH-mutant"
+    assert js["lab_yes"]["profile"].get("codel_1p19q") == "yes"
+    assert js["lab_yes"]["diagnosis"]["label"].startswith("Oligodendroglioma")
+    g = js["lab_guard"]["profile"]
+    assert "codel_1p19q" not in g and "cdkn2ab_del" not in g  # a test not done is not a result
+    assert js["lab_guard"]["diagnosis"]["label"].startswith("IDH-mutant diffuse glioma: the 1p/19q result decides")
+
+
+IDH_PHRASINGS = {
+ "IDH1 R132H mutation detected.": "mutant",
+ "IDH1 R132H mutant": "mutant",
+ "IDH1 mutation: detected": "mutant",
+ "IDH2 R172K mutation detected": "mutant",
+ "IDH1 R132H immunohistochemistry: positive": "mutant",
+ "No IDH1 or IDH2 mutation detected": "wildtype",
+ "IDH1/2 mutation: not detected": "wildtype",
+ "IDH1 R132H immunohistochemistry: negative": "wildtype",
+ "IDH1 R132H mutation detected; IDH2 mutation: not detected": "mutant",
+ "IDH1 R132H mutation not detected": None,
+ "No IDH1 R132H mutation detected.": None,
+ "Mutation analysis for IDH1 was not performed.": None,
+ "IDH1 mutation status: pending": None
+}
+
+
+def test_reader_reads_idh_lab_phrasing(js):
+    """A hotspot-only negative stays unread: one R132H test does not exclude other IDH mutations."""
+    assert js["idh_phrasings"] == IDH_PHRASINGS
+

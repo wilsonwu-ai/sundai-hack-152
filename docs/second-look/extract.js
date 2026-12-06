@@ -13,6 +13,16 @@ const RULES = [
   { f: "idh", p: 2, re: /\bidh[12]?[- ](?:mutant|mutated)\b/i, v: () => "mutant", how: "report" },
   { f: "idh", p: 2, re: /\bidh[12]?(?:\s*(?:\/|and)\s*(?:idh)?2)?\b(?![^\n]*r132h)[^\n]{0,30}\b(?:no mutation (?:is )?(?:detected|observed|identified)|not mutated)\b/i, v: () => "wildtype", how: "report" },
   { f: "idh", p: 1, re: /idh1\s*(?:p\.)?\s*r132h\s*[-:–]?\s*negative/i, v: () => "wildtype", how: "staining only (sequencing is the confirmatory test)" },
+  // Lab phrasing: "IDH1 R132H mutation detected", "IDH2 R172K mutation detected", "IDH1 mutation: detected", "IDH1 R132H mutant",
+  // "IDH1 R132H immunohistochemistry: positive", "No IDH1 or IDH2 mutation detected", "IDH1/2 mutation: not detected".
+  // "IDH1 R132H mutation not detected" stays unread: one hotspot test does not exclude other IDH mutations.
+  { f: "idh", p: 3, re: /\bidh[12](?:\s*\(?\s*(?:p\.)?\s*r\d{3}[a-z]?\s*\)?)?\s*(?:gene\s*)?mutation\s*[:\-–]?\s*(?:is\s*|was\s*)?(?:detected|present|identified|positive)\b/i, v: () => "mutant", how: "sequencing" },
+  { f: "idh", p: 2, re: /\bidh1\s*(?:p\.)?\s*r132h\s*(?:mutant|mutated)\b/i, v: () => "mutant", how: "report" },
+  { f: "idh", p: 3, re: /\bidh1\s*(?:p\.)?\s*r132h\s*(?:immunohistochemistry|ihc|immunostain(?:ing)?|stain(?:ing)?)\s*[-:–]?\s*(?:is\s*)?positive/i, v: () => "mutant", how: "staining" },
+  { f: "idh", p: 1, re: /\bidh1\s*(?:p\.)?\s*r132h\s*(?:immunohistochemistry|ihc|immunostain(?:ing)?|stain(?:ing)?)\s*[-:–]?\s*(?:is\s*)?negative/i, v: () => "wildtype", how: "staining only (sequencing is the confirmatory test)" },
+  { f: "idh", p: 3, re: /\bno\s+idh1?\s*(?:(?:or|and|\/)\s*(?:idh)?2\s*)(?:gene\s*)?mutations?\s+(?:was\s+|were\s+)?(?:detected|identified|observed|found)\b/i, v: () => "wildtype", how: "sequencing" },
+  { f: "idh", p: 3, re: /\bidh1?\s*(?:\/|and|or)\s*(?:idh)?2\s*(?:gene\s*)?mutations?\s*[:\-–]\s*(?:not detected|negative|absent|none detected)\b/i, v: () => "wildtype", how: "sequencing" },
+  { f: "idh", p: 2, re: /\bidh[12]\s*(?:gene\s*)?mutation\s*[:\-–]\s*(?:not detected|negative|absent)\b/i, v: () => "wildtype", how: "report" },
   // TERT promoter
   { f: "tert", p: 3, re: /tumou?r is tert\s*p?(?:romoter)?[- ]?mutant/i, v: () => "mutant", how: "sequencing result" },
   { f: "tert", p: 3, re: /\bc228t?\s*[-:–]?\s*mutation is observed/i, v: () => "mutant", how: "sequencing", extra: { tert_variant: "C228T" } },
@@ -34,6 +44,10 @@ const RULES = [
   // 1p/19q
   { f: "codel_1p19q", p: 3, re: /1p\s*(?:and|\/|&)\s*19q\s*(?:are\s*)?(?:non[- ]?co[- ]?deleted|not co[- ]?deleted|intact|retained)/i, v: () => "no", how: "FISH" },
   { f: "codel_1p19q", p: 3, re: /1p\s*(?:and|\/|&)\s*19q\s*(?:are\s*)?(?<!non[- ]?)co[- ]?deleted|1p\/19q[- ]co[- ]?deletion (?:is )?(?:present|detected)/i, v: () => "yes", how: "FISH or array" },
+  // Lab phrasing: "1p/19q codeletion: not detected", "No 1p/19q codeletion", "1p/19q co-deletion: absent", "1p/19q codeletion: detected".
+  { f: "codel_1p19q", p: 3, re: /1p\s*(?:and|\/|&)\s*19q\s*(?:co[- ]?deletion|status|result)?\s*[:\-–]?\s*(?:is\s*|was\s*)?(?:not detected|not identified|not present|not seen|absent|negative|none detected)\b/i, v: () => "no", how: "FISH or array" },
+  { f: "codel_1p19q", p: 3, re: /\bno\s+(?:evidence\s+of\s+)?(?:a\s+)?1p\s*(?:and|\/|&)\s*19q\s*co[- ]?deletion\b(?!\s+(?:test|testing|analysis|study|assessment|performed|done|available)\b)/i, v: () => "no", how: "FISH or array" },
+  { f: "codel_1p19q", p: 3, re: /1p\s*(?:and|\/|&)\s*19q\s*co[- ]?deletion\s*[:\-–]\s*(?:is\s*)?(?:present|detected|positive|identified)\b/i, v: () => "yes", how: "FISH or array" },
   // BRAF V600E
   { f: "braf_v600e", p: 3, re: /\bbraf\b[^\n]{0,10}v600e\b[^\n]{0,30}(?<!not )\b(?:mutation )?(?:detected|present)\b/i, v: () => "yes", how: "DNA" },
   { f: "braf_v600e", p: 3, re: /\bbraf\b[^\n]{0,10}v600e\b[^\n]{0,30}\b(?:not detected|no mutation (?:is )?(?:detected|observed|identified)|wild[- ]?type)\b/i, v: () => "no", how: "DNA" },
@@ -43,6 +57,9 @@ const RULES = [
   // CDKN2A/B
   { f: "cdkn2ab_del", p: 3, re: /\bcdkn2a(?:\/b)?\b[^\n]{0,30}\b(?:no (?:homozygous )?(?:deletion|loss)|not (?:homozygously )?deleted|intact|retained)\b/i, v: () => "no", how: "panel or FISH" },
   { f: "cdkn2ab_del", p: 2, re: /\bcdkn2a(?:\/b)?\b[^\n]{0,20}\b(?:homozygous )?(?:deletion|deleted|loss)\b/i, v: () => "yes", how: "panel or FISH" },
+  // Lab phrasing: "CDKN2A/B homozygous deletion: not detected", "No homozygous deletion of CDKN2A/B".
+  { f: "cdkn2ab_del", p: 3, re: /\bcdkn2a(?:\/b)?\b[^\n:]{0,25}?(?:deletion|loss)\s*[:\-–]?\s*(?:is\s*|was\s*)?(?:not detected|not identified|not present|not seen|absent|negative|none detected)\b/i, v: () => "no", how: "panel or FISH" },
+  { f: "cdkn2ab_del", p: 3, re: /\bno\s+(?:evidence\s+of\s+)?(?:homozygous\s+)?(?:deletion|loss)\s+of\s+cdkn2a(?:\/b)?\b/i, v: () => "no", how: "panel or FISH" },
   // Mismatch repair and MSI
   { f: "mmr_deficient", p: 3, re: /mismatch[- ]repair\s*(?:protein\s*)?(?:status\s*:?\s*)?(deficient|proficient|intact)/i, v: (m) => (/defic/i.test(m[1]) ? "yes" : "no"), how: "staining or panel" },
   { f: "mmr_deficient", p: 3, re: /\b(?:msi[- ]?h(?:igh)?|dmmr)\b/i, v: () => "yes", how: "panel or staining" },

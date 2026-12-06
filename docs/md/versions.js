@@ -10,6 +10,11 @@ const NODE_H = 60;
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const copyArr = (a) => (Array.isArray(a) ? a.slice() : []);
+// Files a version could not read: { name, chip, tone, detail } each, shown under its answer.
+const TONES = ["good", "bad", "warn", "neutral", "busy"];
+const cleanSkipped = (a) => (Array.isArray(a) ? a : [])
+  .filter((x) => x && typeof x === "object" && ["name", "chip", "detail"].every((k) => typeof x[k] === "string"))
+  .map((x) => ({ name: x.name, chip: x.chip, tone: TONES.includes(x.tone) ? x.tone : "neutral", detail: x.detail }));
 const copyObj = (o) => (isObj(o) ? { ...o } : {});
 
 export function createStore(caseId) {
@@ -32,6 +37,7 @@ export function addVersion(store, opts = {}) {
     summary = null,
     restoredFrom = null,
     lit = null,
+    skipped = [],
     at = new Date().toISOString(),
   } = opts;
   const par = parent ? getVersion(store, parent) : undefined;
@@ -49,6 +55,7 @@ export function addVersion(store, opts = {}) {
     summary,
     restoredFrom,
     lit,
+    skipped: cleanSkipped(skipped),
     at,
   };
   store.versions.push(version);
@@ -227,6 +234,7 @@ export function deserialize(str) {
         summary: v.summary ?? null,
         restoredFrom: v.restoredFrom ?? null,
         lit: v.lit ?? null,
+        skipped: cleanSkipped(v.skipped),
         at: v.at,
       });
     }
