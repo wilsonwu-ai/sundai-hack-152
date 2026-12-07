@@ -1,0 +1,298 @@
+{
+  "about": "Boxes quote their effect in the list. The root quotes the introduction. Each arrow lists its starting box, ending box, strength, supporting quote, effect and literature keys.",
+  "literature": {
+    "Pressure and its treatment": "https://www.ncbi.nlm.nih.gov/books/NBK469987/",
+    "Swelling review": "https://pubmed.ncbi.nlm.nih.gov/19333229/",
+    "Seizure study": "https://pubmed.ncbi.nlm.nih.gov/30888031/",
+    "Seizures and location": "https://pubmed.ncbi.nlm.nih.gov/34794192/",
+    "Parietal lobe study": "https://pubmed.ncbi.nlm.nih.gov/29726775/",
+    "Drug delivery review": "https://pubmed.ncbi.nlm.nih.gov/26359209/",
+    "Regrowth study": "https://pubmed.ncbi.nlm.nih.gov/34154559/"
+  },
+  "nodes": {
+    "tumor": {
+      "t": "Glioblastoma",
+      "s": "",
+      "effect": null,
+      "quote": "Glioblastoma is the most common malignant brain tumor.",
+      "lit": []
+    },
+    "signal": {
+      "t": "Releases a growth signal",
+      "s": "Most brain tumors release too much VEGF.",
+      "effect": 2,
+      "quote": "Most brain tumors release too much of a growth signal called VEGF, which makes their blood vessels leaky, so fluid seeps into the brain around them.",
+      "lit": [
+        "Swelling review"
+      ]
+    },
+    "grows": {
+      "t": "Grows",
+      "s": "",
+      "effect": 1,
+      "quote": "As the tumor grows and the brain around it swells, the pressure inside rises",
+      "lit": [
+        "Pressure and its treatment"
+      ]
+    },
+    "lobe": {
+      "t": "Sits in a brain lobe",
+      "s": "Here, the parietal lobe.",
+      "effect": 4,
+      "quote": "with a glioma in the parietal lobe",
+      "lit": [
+        "Parietal lobe study"
+      ]
+    },
+    "invades": {
+      "t": "Extends beyond the edge",
+      "s": "Cells beyond the main mass.",
+      "effect": 5,
+      "quote": "Glioblastoma has invasive regions beyond the main mass, where drugs often cannot reach working levels.",
+      "lit": [
+        "Drug delivery review",
+        "Regrowth study"
+      ]
+    },
+    "swelling": {
+      "t": "Swelling",
+      "s": "Leaky vessels let fluid seep into the brain.",
+      "effect": 2,
+      "quote": "Most brain tumors release too much of a growth signal called VEGF, which makes their blood vessels leaky, so fluid seeps into the brain around them.",
+      "lit": [
+        "Swelling review"
+      ]
+    },
+    "pressure": {
+      "t": "Pressure rises",
+      "s": "The skull cannot stretch.",
+      "effect": 1,
+      "quote": "The skull cannot stretch. As the tumor grows and the brain around it swells, the pressure inside rises",
+      "lit": [
+        "Pressure and its treatment"
+      ]
+    },
+    "drugs": {
+      "t": "Drugs may fall short",
+      "s": "They often cannot reach working levels there.",
+      "effect": 5,
+      "quote": "Glioblastoma has invasive regions beyond the main mass, where drugs often cannot reach working levels.",
+      "lit": [
+        "Drug delivery review",
+        "Regrowth study"
+      ]
+    },
+    "headache": {
+      "t": "Headache",
+      "s": "Also nausea, vomiting, sleepiness and vision problems.",
+      "effect": 1,
+      "quote": "As the tumor grows and the brain around it swells, the pressure inside rises, which can cause headache, nausea, vomiting, sleepiness and problems with vision.",
+      "lit": [
+        "Pressure and its treatment"
+      ]
+    },
+    "skills": {
+      "t": "Trouble with higher skills",
+      "s": "Learned movements and finding words.",
+      "effect": 4,
+      "quote": "had trouble with the lobe's higher skills, more often than with its basic ones",
+      "lit": [
+        "Parietal lobe study"
+      ]
+    },
+    "seizures": {
+      "t": "Seizures",
+      "s": "Bursts of abnormal electrical activity.",
+      "effect": 3,
+      "quote": "A seizure is a burst of abnormal electrical activity in the brain.",
+      "lit": [
+        "Seizure study",
+        "Seizures and location"
+      ]
+    },
+    "regrowth": {
+      "t": "Can come back",
+      "s": "Often where it started.",
+      "effect": 5,
+      "quote": "it tends to come back where it started",
+      "lit": [
+        "Drug delivery review",
+        "Regrowth study"
+      ]
+    }
+  },
+  "models": [
+    {
+      "key": "effects",
+      "name": "How the effects connect",
+      "cols": [
+        "The tumor",
+        "What it does",
+        "What changes",
+        "What it can lead to"
+      ],
+      "nodes": [
+        [
+          [
+            "tumor",
+            "root"
+          ]
+        ],
+        [
+          "signal",
+          "grows",
+          "lobe",
+          "invades"
+        ],
+        [
+          "swelling",
+          "pressure",
+          "drugs"
+        ],
+        [
+          "headache",
+          "skills",
+          "seizures",
+          "regrowth"
+        ]
+      ],
+      "edges": [
+        [
+          "tumor",
+          "signal",
+          "assoc",
+          "Most brain tumors release too much of a growth signal called VEGF, which makes their blood vessels leaky, so fluid seeps into the brain around them.",
+          2,
+          [
+            "Swelling review"
+          ]
+        ],
+        [
+          "tumor",
+          "grows",
+          "assoc",
+          "As the tumor grows and the brain around it swells, the pressure inside rises",
+          1,
+          [
+            "Pressure and its treatment"
+          ]
+        ],
+        [
+          "tumor",
+          "lobe",
+          "assoc",
+          "with a glioma in the parietal lobe",
+          4,
+          [
+            "Parietal lobe study"
+          ]
+        ],
+        [
+          "tumor",
+          "invades",
+          "assoc",
+          "Glioblastoma has invasive regions beyond the main mass, where drugs often cannot reach working levels.",
+          5,
+          [
+            "Drug delivery review",
+            "Regrowth study"
+          ]
+        ],
+        [
+          "tumor",
+          "seizures",
+          "assoc",
+          "Why some of these tumors cause seizures and others never do is still debated, though one study linked seizures to tumors in the parietal lobe.",
+          3,
+          [
+            "Seizure study",
+            "Seizures and location"
+          ]
+        ],
+        [
+          "tumor",
+          "regrowth",
+          "assoc",
+          "it tends to come back where it started",
+          5,
+          [
+            "Drug delivery review",
+            "Regrowth study"
+          ]
+        ],
+        [
+          "signal",
+          "swelling",
+          "assoc",
+          "Most brain tumors release too much of a growth signal called VEGF, which makes their blood vessels leaky, so fluid seeps into the brain around them.",
+          2,
+          [
+            "Swelling review"
+          ]
+        ],
+        [
+          "grows",
+          "pressure",
+          "assoc",
+          "As the tumor grows and the brain around it swells, the pressure inside rises",
+          1,
+          [
+            "Pressure and its treatment"
+          ]
+        ],
+        [
+          "swelling",
+          "pressure",
+          "assoc",
+          "As the tumor grows and the brain around it swells, the pressure inside rises",
+          1,
+          [
+            "Pressure and its treatment"
+          ]
+        ],
+        [
+          "pressure",
+          "headache",
+          "assoc",
+          "As the tumor grows and the brain around it swells, the pressure inside rises, which can cause headache, nausea, vomiting, sleepiness and problems with vision.",
+          1,
+          [
+            "Pressure and its treatment"
+          ]
+        ],
+        [
+          "lobe",
+          "skills",
+          "assoc",
+          "In a study of 38 people with a glioma in the parietal lobe, 80% had trouble with the lobe's higher skills, more often than with its basic ones",
+          4,
+          [
+            "Parietal lobe study"
+          ]
+        ],
+        [
+          "lobe",
+          "seizures",
+          "spec",
+          "Why some of these tumors cause seizures and others never do is still debated, though one study linked seizures to tumors in the parietal lobe.",
+          3,
+          [
+            "Seizure study",
+            "Seizures and location"
+          ]
+        ],
+        [
+          "invades",
+          "drugs",
+          "assoc",
+          "Glioblastoma has invasive regions beyond the main mass, where drugs often cannot reach working levels.",
+          5,
+          [
+            "Drug delivery review",
+            "Regrowth study"
+          ]
+        ]
+      ]
+    }
+  ]
+}

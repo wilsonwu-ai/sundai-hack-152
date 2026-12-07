@@ -1,0 +1,114 @@
+/* Box and arrow styles adapted from patient-map-kit/templates/cascade.html. */
+#tumor .cascade > p { margin: -.35rem 0 1rem; color: var(--w-muted); }
+.cascade figure {
+  margin: 0;
+  background: var(--w-surface);
+  border: 1px solid var(--w-line);
+  border-radius: 12px;
+}
+.cascade-map { position: relative; isolation: isolate; }
+.cascade-grid {
+  display: grid;
+  align-items: center;
+  padding: 1.25rem 1.25rem 2rem;
+  grid-template-columns: minmax(0, .77fr) repeat(3, minmax(0, 1.15fr));
+  grid-template-areas:
+    "col0 col1    col2     col3"
+    ".    signal  swelling ."
+    ".    grows   pressure headache"
+    ".    lobe    .        skills"
+    "tumor .      .        seizures"
+    ".    invades drugs    regrowth";
+  grid-template-rows: minmax(2rem, auto) repeat(5, minmax(5.4rem, auto));
+  gap: 1rem clamp(1.3rem, 3vw, 2.8rem);
+}
+.cascade-column {
+  align-self: start;
+  padding-top: .45rem;
+  border-top: 2px solid var(--w-line);
+  font: 700 .85rem/1.35 var(--w-font);
+  color: var(--w-muted);
+}
+.cascade-column:first-child { border-color: var(--w-accent); }
+.cascade-lines, .cascade-node svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cascade-lines { z-index: -1; }
+.cascade-edge { fill: none; stroke: var(--w-line-strong); stroke-width: 1.6; }
+.cascade-edge.spec { stroke-dasharray: 5 4; }
+.cascade-edge.traced { stroke: var(--w-accent); stroke-width: 2.6; }
+.cascade-map.tracing .cascade-edge:not(.traced) { opacity: .35; }
+.cascade-node {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: .7rem .8rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--w-navy);
+  font: 700 1rem/1.25 var(--w-font);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cascade-node svg { z-index: -1; overflow: visible; }
+.cascade-node rect { fill: var(--w-paper); stroke: var(--w-line-strong); }
+.cascade-node small { display: block; margin-top: .22rem; color: var(--w-muted); font: 400 .85rem/1.35 var(--w-font); }
+.cascade-node.root { color: white; }
+.cascade-node.root rect { fill: var(--w-navy-fill); stroke: var(--w-navy-fill); }
+.cascade-node.traced rect { stroke: var(--w-accent); }
+.cascade-node[aria-pressed="true"] rect { stroke: var(--w-accent); stroke-width: 2; fill: var(--w-accent-tint); }
+.cascade-node.current rect { stroke: var(--w-accent); stroke-width: 3; }
+.cascade-panel {
+  position: absolute;
+  z-index: 2;
+  width: min(21rem, calc(100% - 1rem));
+  box-sizing: border-box;
+  padding: .8rem 1rem;
+  background: var(--w-surface);
+  color: var(--w-ink);
+  border: 1px solid var(--w-line-strong);
+  border-top: 3px solid var(--w-accent);
+  border-radius: 6px;
+  box-shadow: 0 5px 18px #0a294224;
+  font: 400 .925rem/1.45 var(--w-font);
+}
+.cascade-panel blockquote { margin: 0; padding: 0; border: 0; background: transparent; }
+.cascade-panel a, .cascade figcaption a { display: inline-flex; align-items: center; min-height: 24px; }
+.cascade-panel a { margin: .3rem .85rem 0 0; font-size: .86rem; }
+.cascade figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .7rem 1.25rem;
+  border-top: 1px solid var(--w-line);
+  color: var(--w-muted);
+  font: 400 .85rem/1.4 var(--w-font);
+}
+.cascade-key { display: flex; gap: 1rem; align-items: center; }
+.cascade-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.cascade-key span::before { content: ""; width: 1.4rem; border-top: 2px solid var(--w-line-strong); }
+.cascade-key span + span::before { border-top-style: dashed; }
+@media (min-width: 640px) and (max-width: 960px) {
+  .cascade-grid { grid-template-rows: minmax(2.5rem, auto) repeat(5, minmax(8rem, auto)); }
+}
+@media (max-width: 639.98px) {
+  .cascade-grid {
+    grid-template-areas: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 2rem minmax(3.3rem, auto) 2rem repeat(4, minmax(5.6rem, auto))
+      2rem repeat(3, minmax(5.6rem, auto)) 2rem repeat(4, minmax(5.6rem, auto));
+    gap: .75rem;
+    padding: 1rem clamp(2.5rem, 12vw, 4rem) 1.5rem;
+  }
+  .cascade-grid > :is(.cascade-column, .cascade-node) { grid-area: auto !important; }
+  .cascade-column { align-self: end; }
+  .cascade figcaption { padding-inline: .85rem; }
+}

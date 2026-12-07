@@ -257,6 +257,8 @@ The seed defaults to 152. For a small run, add `--count 2000 --output /tmp/brain
 
 Brain template: MNI ICBM 152, McConnell Brain Imaging Centre ([license](docs/second-look/3d/NOTICE.txt)). Rendered as 3D Gaussian splats with Spark and three.js.
 
+In “How the effects connect,” follow the arrows from the tumor through swelling and pressure to symptoms. Focus or tap a box to read the words behind it and see the sources. Selecting an effect also highlights it in the list and in the open brain view. The cascade adapts [patient-map-kit by Maya Levy](https://github.com/mayafrommiami/patient-map-kit), used under the MIT license.
+
 ## Case 3: glioblastoma review prep
 
 **Page:** https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html
