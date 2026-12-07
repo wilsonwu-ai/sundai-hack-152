@@ -57,7 +57,7 @@
     <p>Why not one chat window? In a 2023 test, four chatbots' cancer treatment suggestions overlapped little with an expert's list, and on neuro-oncology board cases ChatGPT-4 matched the board's radiotherapy call 76% of the time but leaned toward overtreatment. Narrow seats, the quote check, claim review and realism tags are the answer to that. <a href="#row-acc-llm-precision-onc">Source</a>, <a href="#row-acc-llm-overtreatment">source</a>.</p></div></div>
   <div class="star"><p class="star-l" aria-hidden="true">R</p><div><h3>Result</h3>
     <ul class="stats"><li><strong>14 of 14</strong> markers read correctly from her six full reports, with the one disagreement between them (her age) flagged. That test runs only on this machine because the reports are private; the public tests use made-up reports.</li>
-    <li><strong><span id="stat-checked">62</span> of <span id="stat-rows">62</span></strong> evidence quotes found word for word in their sources, checked in code.</li>
+    <li><strong><span id="stat-checked">63</span> of <span id="stat-rows">63</span></strong> evidence quotes found word for word in their sources, checked in code.</li>
     <li><strong>14 test results</strong> on file settled the diagnosis and the temozolomide question. Only one looked for a drug target.</li></ul>
     <p>For Case 3 the answer to tasks 1 and 2 is <strong>not yet</strong>: her reports cannot show a drug target or a case for immunotherapy, because the tests that would show one were never run. A broad sequencing panel and a mismatch-repair stain, both on tissue already stored, would show whether a target or a biomarker exists. They may find nothing, and even a positive result may not change treatment now. The results below walk through it step by step.</p></div></div>
 </section>
@@ -137,6 +137,11 @@
   <h2 id="how-h">How it works</h2>
   <figure class="pipeline"><img src="img/sl-pipeline.svg" alt="Seven steps: read the reports, pull the markers, apply the WHO 2021 rules, match the cited evidence, an AI tumor board of five seats feeding one skeptic, code checks every quote, then plain answers and questions to bring." width="1080" height="420"></figure>
   <p class="narrow">Steps 1 to 4 and 6 are code. Step 5 is the only place a language model works, and its output is limited to evidence rows that code then checks. The rules, the evidence table and the reader are plain files in the <a href="https://github.com/wilsonwu-ai/sundai-hack-152/tree/main/docs/second-look">repository</a>, with a <a href="https://github.com/wilsonwu-ai/sundai-hack-152/blob/main/docs/second-look/PRD.md">one-page product brief</a>.</p>
+  <h3 id="arch-h">How it is built</h3>
+  <figure class="pipeline arch">
+    <img src="img/sl-architecture.svg" alt="How Second Look is built. Ahead of time, five AI seat agents (genomics, immunotherapy, treatment, living well, trials and access) wrote 63 findings, each with a quote. Code fetched each source to check the quotes, two review agents checked each claim against its source, and a skeptic agent named the weakest advice. That left a fixed findings file, plus board notes for Case 3 only. On every visit, code in your browser reads your reports with 65 text rules, a rule engine picks the findings that apply, and the results page shows cards and questions, with no AI. Case 3, unchanged, also gets the agents' notes and the skeptic's view; any other case gets template notes." width="1080" height="880" loading="lazy">
+    <figcaption>The AI agents worked once, ahead of time, and left fixed files that code then checked against the sources. On every visit, code in your browser reads your reports and picks the findings that apply; no AI runs on this page. Case 3, unchanged, also gets the notes the agents wrote, including the skeptic's view, and any other case gets template notes. <a href="img/sl-architecture.svg">Open the diagram full size</a>.</figcaption>
+  </figure>
 </section>
 
 <section id="try" class="wide" aria-labelledby="try-h">

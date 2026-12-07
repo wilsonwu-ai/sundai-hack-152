@@ -225,10 +225,14 @@ Glioblastoma is the most common malignant primary brain tumor in adults, and mos
 - **Background for awareness**: what people notice first, why the tumor causes it (a brain diagram with five numbered effects) and how common it is, from 26 facts each matched word for word against its source (`docs/second-look/data/facts.json`). A test fails if the section shows a number that no checked quote backs.
 - **Questions written from the reports**: the questions to bring quote the case's own values, tests and dates (`docs/second-look/asks.js`): the MGMT percentage and cut-off, which tests were run and which were not, when chemoradiation ends, what to settle before maintenance starts. A test fails if a question shows a number that neither the reports nor a cited, quote-checked row backs; with no timeline, a question falls back to general wording.
 
+**How it is built.** The AI agents worked once, ahead of time; on every visit, code in the browser does the rest.
+
+![How Second Look is built. Ahead of time, five AI seat agents wrote 63 findings, each with a quote; code fetched each source to check the quotes, two review agents checked each claim, and a skeptic agent named the weakest advice. On every visit, code in the browser reads the reports with 65 text rules and a rule engine picks the findings that apply, with no AI. Case 3, unchanged, also gets the agents' notes and the skeptic's view.](docs/second-look/img/sl-architecture.svg)
+
 ### Result
 
 - **14 of 14** markers read correctly from her six full reports, with the one disagreement between reports (her age) flagged. That test runs only on one machine because the reports are private; the public tests use made-up reports.
-- **62 of 62** evidence quotes found word for word in their sources, checked in code. The claim review then corrected rows that a quote check cannot catch, such as missing caveats and approval conditions.
+- **63 of 63** evidence quotes found word for word in their sources, checked in code. The claim review then corrected rows that a quote check cannot catch, such as missing caveats and approval conditions.
 - **14 test results** on file settled the diagnosis (glioblastoma, IDH-wildtype, CNS WHO grade 4, from the TERT promoter mutation) and the temozolomide question (MGMT methylated). Only one, a BRAF V600E stain, looked for a drug target.
 - The answer to tasks 1 and 2 is **not yet**: the tests that would show a target or a biomarker were never run. A broad DNA and RNA panel and a mismatch-repair stain, both on tissue already stored, would show whether one exists. They may find nothing, and even a positive result may not change treatment now.
 
