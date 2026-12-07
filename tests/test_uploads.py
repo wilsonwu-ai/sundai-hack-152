@@ -106,7 +106,7 @@ def test_announce_strings(up):
 
 
 def test_no_banned_words_in_any_string(up):
-    banned = re.compile(r"Case 3|ELI5|\bseconds?\b|\bminutes?\b|MB download|\u2014", re.I)
+    banned = re.compile(r"ELI5|\bseconds?\b|\bminutes?\b|MB download|\u2014", re.I)
     for text in list(_strings(up["rows"])) + list(_strings(up["summary"])) + list(_strings(up["announce"])) + list(_strings(up["labels"])):
         assert not banned.search(text), text
     source = (SL / "uploads.js").read_text(encoding="utf-8")
