@@ -755,7 +755,7 @@ function render() {
   const uploaded = resultsFilesHTML();
 
   const head = `<header class="res-head">
-    <p class="kicker">${state.source === "case3" ? (isCase ? "Results for Case 3" : "Results for Case 3, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
+    <p class="kicker">${state.source === "case3" ? (isCase ? "Results for case 3" : "Results for case 3, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
     <h2>${esc(d.label)}</h2>
     ${d.note ? `<p class="lede">${esc(d.note)}</p>` : ""}
     <p class="bottom">Seven steps follow, each feeding the next: what the tumor is, what was never tested, whether there is a drug target or a case for immunotherapy, treatment, living well, trials and access, and <a href="#visit">a short plan for the next visit</a>.</p>
@@ -1015,7 +1015,7 @@ function wire() {
     input.focus();
   });
   $("#chat-clear").addEventListener("click", () => {
-    $("#chat-log").innerHTML = `<article class="chat-message assistant"><strong>Orchestrator</strong><p>What would you like to prepare for Case 3's next visit? Choose a focus or ask in your own words.</p></article>`;
+    $("#chat-log").innerHTML = `<article class="chat-message assistant"><strong>Orchestrator</strong><p>What would you like to prepare for the next visit? Choose a focus or ask in your own words.</p></article>`;
   });
   for (const id of ["#f-grade", "#f-applies", "#f-checked", "#f-search"]) $(id).addEventListener("input", renderEvidence);
   const big = $("#bigger");

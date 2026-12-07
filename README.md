@@ -2,26 +2,26 @@
 
 At Sundai Hack 152 (Harvard i-lab, December 6, 2026), people who share their own medical data for research brought their cases to a room of engineers, physicians and scientists, working with Harvard Medical School researcher [Mahdi Moqri](https://moqri-lab.org) and the nonprofit Research to the People. This repository holds what we built for each case.
 
-**Live site:** https://wilsonwu-ai.github.io/sundai-hack-152/ . The code is open source (MIT). Results derived from Dan's and John's data stay private. The only patient data published is a de-identified excerpt of Case 3's result lines and timeline, which her family shared for the Second Look demo.
+**Live site:** https://wilsonwu-ai.github.io/sundai-hack-152/ . The code is open source (MIT). Results derived from Dan's and John's data stay private. The only patient data published is a de-identified excerpt of the case 3 result lines and timeline, which her family shared for the Second Look demo.
 
 | Case | What we built | Page | Code |
 | --- | --- | --- | --- |
 | Dan · brain tumor | **MixCheck**: tests which of two immune-cell estimates of his tumor its own data supports | [MixCheck](https://wilsonwu-ai.github.io/sundai-hack-152/mixcheck.html) | `mixcheck/` |
 | John · undiagnosed | **A per-copy genome check** of the 2019 hackathon's candidate genes against today's ClinVar, also contributed to [AIdoGood/john](https://github.com/AIdoGood/john/pull/3) | [John's genome check](https://wilsonwu-ai.github.io/sundai-hack-152/john.html) | `scripts/john_check.py` |
-| Case 3 · a fellow hacker's mother | **Second Look**, an AI tumor board for families: drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. Built by the team that formed around Case 3. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/) | `docs/second-look/`, `scripts/second_look_evidence.py` |
+| Case 3 · a fellow hacker's mother | **Second Look**, an AI tumor board for families: drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. Built by the team that formed around case 3. | [Second Look](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/) | `docs/second-look/`, `scripts/second_look_evidence.py` |
 | Case 3 · the same case | **Glioblastoma review prep**: a cited guide for the family's next oncology review, and a clinical-trial finder. The family's personal brief stays private. | [The research](https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html) | `scripts/trial_finder.py` |
 | For doctors · the same case | **Second Look MD**, a doctor portal: a checklist of what is on file, a one-page answer first, a decision tree of what-ifs, and a history you can go back in | [Second Look MD](https://wilsonwu-ai.github.io/sundai-hack-152/md/) | `docs/md/`, `scripts/consensus_cli.py` |
 
 ## How we worked
 
 - **Synthetic first.** Each tool was tested on made-up data with a known answer before it touched patient data.
-- **Patient data stays local.** Real files are read offline on one machine, and results go to each case's team privately. The one exception is the Second Look demo, which uses a de-identified excerpt that Case 3's family shared for it.
+- **Patient data stays local.** Real files are read offline on one machine, and results go to each case's team privately. The one exception is the Second Look demo, which uses a de-identified excerpt that her family shared for it.
 - **Every claim sourced.** Numbers on the pages link to their papers, guidelines or registries.
 - **Real data breaks things.** The first real files exposed two input bugs, a log-scaled column read as linear and spreadsheet-formatted numbers dropped. Both were fixed and covered by tests before any result was read.
 
 ## MRI import and review summary
 
-`scripts/mri_pipeline.py` is a minimal, conservative importer for Case 3's MRI review workflow. It accepts local DICOM/NIfTI files and radiology reports, or a Google Drive file/folder ID with a short-lived OAuth access token. It writes `summary.json` and a browser-openable `summary.html`; it does not diagnose from image pixels or send raw scans to a language model.
+`scripts/mri_pipeline.py` is a minimal, conservative importer for the case 3 MRI review workflow. It accepts local DICOM/NIfTI files and radiology reports, or a Google Drive file/folder ID with a short-lived OAuth access token. It writes `summary.json` and a browser-openable `summary.html`; it does not diagnose from image pixels or send raw scans to a language model.
 
 Install optional imaging support and run locally:
 
@@ -236,7 +236,7 @@ Glioblastoma is the most common malignant primary brain tumor in adults, and mos
 - **14 test results** on file settled the diagnosis (glioblastoma, IDH-wildtype, CNS WHO grade 4, from the TERT promoter mutation) and the temozolomide question (MGMT methylated). Only one, a BRAF V600E stain, looked for a drug target.
 - The answer to tasks 1 and 2 is **not yet**: the tests that would show a target or a biomarker were never run. A broad DNA and RNA panel and a mismatch-repair stain, both on tissue already stored, would show whether one exists. They may find nothing, and even a positive result may not change treatment now.
 
-**Privacy.** The published Case 3 is a de-identified excerpt of result lines and a month-level timeline, shared by her family for this demo. The reports themselves never enter this repository, and files a visitor reads on the page never leave their browser.
+**Privacy.** The published case 3 is a de-identified excerpt of result lines and a month-level timeline, shared by her family for this demo. The reports themselves never enter this repository, and files a visitor reads on the page never leave their browser.
 
 ```
 python -m pytest -q tests/test_second_look.py                                      # engine, reader and pathology run under node 18+
@@ -305,7 +305,7 @@ The graphics in `docs/img/` are drawn by `scripts/make_visuals.py` (standard lib
 
 ## Data
 
-Put input files in `data/`. That directory is gitignored, as is `out/` apart from its placeholder. Patient data, and any result derived from it, never enter this repository, apart from the de-identified Case 3 excerpt in `docs/second-look/data/case3.json` that her family shared for the demo. See `data/README.md` for the expected files.
+Put input files in `data/`. That directory is gitignored, as is `out/` apart from its placeholder. Patient data, and any result derived from it, never enter this repository, apart from the de-identified case 3 excerpt in `docs/second-look/data/case3.json` that her family shared for the demo. See `data/README.md` for the expected files.
 
 ## License
 

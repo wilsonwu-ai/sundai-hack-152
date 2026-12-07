@@ -174,7 +174,7 @@ def test_picture_two_shows_the_real_results():
     texts = re.findall(r"<text[^>]*>([^<]*)</text>", s)
     for t in ["Wildtype", "Mutant", "Methylated", "Intact", "Not amplified", "Panel", "MMR"]:
         assert t in texts, t
-    assert "R132H" not in texts and "Lost" not in texts  # the draft showed values that contradict Case 3
+    assert "R132H" not in texts and "Lost" not in texts  # the draft showed values that contradict case 3
 
 
 # ---------- pages ----------
