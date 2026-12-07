@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&display=swap">
 <link rel="stylesheet" href="../wilson.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="cascade.css">
 </head>
 <body class="sl">
 <a class="skip" href="#main">Skip to the content</a>
@@ -100,6 +101,24 @@
       <li><div><strong>Where it sits.</strong> What a brain area does decides what can falter. In a study of 38 people with a glioma in the parietal lobe, 80% had trouble with the lobe's higher skills, more often than with its basic ones (50%). The most common was apraxia, trouble carrying out learned movements (47.4%), then word-finding problems and parts of Gerstmann's syndrome, which affects writing, arithmetic, naming fingers and telling left from right (34.2% each). <span class="refs">(<a href="https://pubmed.ncbi.nlm.nih.gov/29726775/" rel="noopener">Liouta 2019</a>)</span></div></li>
       <li><div><strong>Cells beyond the edge.</strong> Glioblastoma has invasive regions beyond the main mass, where drugs often cannot reach working levels. And it tends to come back where it started: in a study of 68 patients whose tumor returned, regrowth was at the original site in 69.1%, elsewhere in 17.7% and both in 13.2%, and every regrowth at the original site was within 2 cm of the first tumor's edge (94.8% within 1 cm). <span class="refs">(<a href="https://pubmed.ncbi.nlm.nih.gov/26359209/" rel="noopener">Oberoi 2016</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34154559/" rel="noopener">Tu 2021</a>)</span></div></li>
     </ol>
+  </div>
+
+  <div class="cascade">
+    <h3 id="cascade-heading">How the effects connect</h3>
+    <p>Each effect box quotes the list above, and the tumor box quotes the introduction.</p>
+    <figure aria-labelledby="cascade-heading">
+      <div class="cascade-map">
+        <svg class="cascade-lines" role="img" aria-labelledby="cascade-title">
+          <title id="cascade-title">Paths from the tumor to its effects</title>
+        </svg>
+        <div class="cascade-grid"></div>
+        <div id="cascade-quote" class="cascade-panel" hidden></div>
+      </div>
+      <figcaption>
+        <div class="cascade-key" aria-label="Arrow key"><span>Stated link</span><span>Still debated</span></div>
+        <a href="https://github.com/mayafrommiami/patient-map-kit" rel="noopener">Cascade adapted from patient-map-kit by Maya Levy</a>
+      </figcaption>
+    </figure>
   </div>
 
   <h3>How common it is</h3>
@@ -263,6 +282,7 @@
 -->
 <div id="drop-overlay" aria-hidden="true"><p>Drop to add your reports. They stay in this browser.</p></div>
 <script type="module" src="app.js"></script>
+<script type="module" src="cascade.js"></script>
 <script>
 (() => {
   const figure = document.querySelector("#tumor .brain-figure");
@@ -271,7 +291,23 @@
   const status = figure.querySelector(".brain-status");
   const items = [...document.querySelectorAll("#tumor .why-list li")];
   const notes = figure.querySelectorAll(".brain-note");
+  const list = items[0].parentElement;
+  let selectedEffect = 0;
   let frame, timer;
+
+  function highlight(effect) {
+    selectedEffect = effect;
+    items.forEach((item, i) => {
+      const selected = effect === i + 1;
+      item.classList.toggle("selected", selected);
+      item.querySelector("strong button").setAttribute("aria-pressed", String(selected));
+    });
+    list.dispatchEvent(new CustomEvent("effectchange", {detail: effect}));
+  }
+
+  function selectInFrame(effect) {
+    frame.contentWindow.postMessage({type: "brain-select", effect}, location.origin);
+  }
 
   function note(model) {
     notes[0].hidden = model;
@@ -286,11 +322,7 @@
     launch.classList.remove("open");
     status.textContent = message;
     note(false);
-    for (const item of items) {
-      const button = item.querySelector("strong button");
-      if (button) button.replaceWith(button.textContent);
-      item.classList.remove("selected");
-    }
+    highlight(0);
   }
 
   function failed() {
@@ -320,29 +352,24 @@
       box.classList.add("playing");
       note(true);
       status.textContent = "";
-      for (const item of items) {
-        const heading = item.querySelector("strong");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = heading.textContent;
-        button.setAttribute("aria-pressed", "false");
-        heading.replaceChildren(button);
-      }
+      if (selectedEffect) selectInFrame(selectedEffect);
     }
-    if (type === "brain-effect") {
-      items.forEach((item, i) => {
-        const selected = effect === i + 1;
-        item.classList.toggle("selected", selected);
-        item.querySelector("strong button")?.setAttribute("aria-pressed", String(selected));
-      });
-    }
+    if (type === "brain-effect" && box.classList.contains("playing")) highlight(effect);
   });
 
-  items.forEach((item, i) => item.addEventListener("click", event => {
-    if (box.classList.contains("playing") && !event.target.closest("a")) {
-      frame.contentWindow.postMessage({type: "brain-select", effect: i + 1}, location.origin);
-    }
-  }));
+  items.forEach((item, i) => {
+    const heading = item.querySelector("strong");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    button.setAttribute("aria-pressed", "false");
+    heading.replaceChildren(button);
+    item.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
+      highlight(i + 1);
+      if (box.classList.contains("playing")) selectInFrame(i + 1);
+    });
+  });
 })();
 </script>
 </body>
