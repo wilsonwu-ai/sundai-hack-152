@@ -174,7 +174,7 @@ def test_picture_two_shows_the_real_results():
     texts = re.findall(r"<text[^>]*>([^<]*)</text>", s)
     for t in ["Wildtype", "Mutant", "Methylated", "Intact", "Not amplified", "Panel", "MMR"]:
         assert t in texts, t
-    assert "R132H" not in texts and "Lost" not in texts  # the draft showed values that contradict Jyothi's case
+    assert "R132H" not in texts and "Lost" not in texts  # the draft showed values that contradict case 3
 
 
 # ---------- pages ----------
@@ -215,7 +215,7 @@ def test_hub_has_one_button_per_case():
 def test_every_page_links_second_look(page):
     s = (ROOT / "docs" / page).read_text(encoding="utf-8")
     nav = re.search(r'<nav class="pages"[^>]*>(.*?)</nav>', s, re.S).group(1)
-    assert "Second Look: Jyothi's case" in nav
+    assert "Second Look: Case 3" in nav
 
 
 # ---------- the claim review's fixes stay fixed ----------
@@ -304,7 +304,7 @@ def test_tumor_section_shows_only_checked_numbers():
         for shown in r["shown"]:
             assert shown in sec, (r["id"], shown)
         assert r["source"]["link"] in sec, r["id"]
-    text = re.sub(r"<[^>]+>", " ", re.sub(r'(?:href|src|style|title)="[^"]*"', "", sec)).replace("Jyothi's case", "Case")
+    text = re.sub(r"<[^>]+>", " ", re.sub(r'(?:href|src|style|title)="[^"]*"', "", sec)).replace("Case 3", "Case")
     allowed = {x for r in FACTS["rows"] for v in r["shown"] for x in re.findall(r"\d[\d,.]*", v)}
     allowed |= {"2005", "2009", "2016", "2017", "2019", "2021", "2022", "2024", "2026", "100,000", "100", "0", "14", "15", "39", "40", "74", "1", "8", "11"}
     stray = sorted({n.rstrip(".,") for n in re.findall(r"\d[\d,.]*", text)} - allowed)

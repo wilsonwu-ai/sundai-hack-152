@@ -755,11 +755,11 @@ function render() {
   const uploaded = resultsFilesHTML();
 
   const head = `<header class="res-head">
-    <p class="kicker">${state.source === "case3" ? (isCase ? "Results for Jyothi's case" : "Results for Jyothi's case, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
+    <p class="kicker">${state.source === "case3" ? (isCase ? "Results for case 3" : "Results for case 3, with your changes") : state.source === "form" ? "Results from the form" : "Results for your reports"}</p>
     <h2>${esc(d.label)}</h2>
     ${d.note ? `<p class="lede">${esc(d.note)}</p>` : ""}
     <p class="bottom">Seven steps follow, each feeding the next: what the tumor is, what was never tested, whether there is a drug target or a case for immunotherapy, treatment, living well, trials and access, and <a href="#visit">a short plan for the next visit</a>.</p>
-    <p class="mini muted">The reader found ${markers} markers${state.conflicts.length ? `; two reports disagree on: ${state.conflicts.map((f) => esc(FIELDS[f]?.label || f)).join(", ")}` : ""}.${isCase ? " Jyothi's case runs on a de-identified excerpt of the result lines, shared by the family." : " Everything ran in this browser."}${state.changed.length ? ` You changed: ${state.changed.map((f) => esc(FIELDS[f]?.label || f)).join(", ")}.` : ""}${state.source !== "form" ? ` Read something wrong? <a href="#try" data-open-tab="tab-form">The form</a> now holds what was read: fix a value there and run it again.` : ""}</p>
+    <p class="mini muted">The reader found ${markers} markers${state.conflicts.length ? `; two reports disagree on: ${state.conflicts.map((f) => esc(FIELDS[f]?.label || f)).join(", ")}` : ""}.${isCase ? " Case 3 runs on a de-identified excerpt of the result lines, shared by the family." : " Everything ran in this browser."}${state.changed.length ? ` You changed: ${state.changed.map((f) => esc(FIELDS[f]?.label || f)).join(", ")}.` : ""}${state.source !== "form" ? ` Read something wrong? <a href="#try" data-open-tab="tab-form">The form</a> now holds what was read: fix a value there and run it again.` : ""}</p>
     <p class="mini"><strong>Not medical advice.</strong> A research aid for talking with the care team; the treating team decides.</p>
   </header>`;
 
@@ -792,11 +792,11 @@ function render() {
   const s7 = step(7, "visit", "The plan for the next visit", "Everything above, distilled: three things in order, then the questions to bring.",
     `<ol class="top3">${top.map((t, i) => `<li><div class="chips">${realismChip(t.realism)}</div><h4>${esc(t.title)}</h4><p>${esc(t.why)}</p>${DOCTOR[t.key] ? `<p class="doc"><strong>The doctor may say:</strong> “${esc(DOCTOR[t.key].says)}” <strong>A fair answer:</strong> ${esc(DOCTOR[t.key].answer)}</p>` : ""}</li>`).join("")}</ol>
      <p class="mini">Paying for it: prices vary by lab and country and change often. Ask for a written quote, and ask whether a trial, a research program or the lab offers financial help.</p>
-     <div class="sheet" id="sheet"><h4>Questions to bring</h4><p class="mini muted">${isCase ? "Jyothi's case" : "Your reports"}: ${esc(d.label)}</p><p class="mini">Research aid, not medical advice. The treating team decides.</p>${sheetHTML(qs)}</div>
+     <div class="sheet" id="sheet"><h4>Questions to bring</h4><p class="mini muted">${isCase ? "Case 3" : "Your reports"}: ${esc(d.label)}</p><p class="mini">Research aid, not medical advice. The treating team decides.</p>${sheetHTML(qs)}</div>
      <p><button type="button" class="btn" id="print-sheet">Print the questions</button></p>`);
 
   const glance = SEATS.map(([k, name, kind]) => [k, name, kind, seatNote(k, res, onFile, missing)]).filter((x) => x[3]);
-  const board = `<section class="board" aria-labelledby="board-h"><h3 id="board-h">The AI tumor board at a glance</h3><p class="mini muted">${isCase ? "Jyothi's case notes were written by research agents from the checked rows, then checked against the sources by two review agents and edited for accuracy and privacy." : "For your reports, each note is assembled in code from the same evidence table."}</p>
+  const board = `<section class="board" aria-labelledby="board-h"><h3 id="board-h">The AI tumor board at a glance</h3><p class="mini muted">${isCase ? "Case 3 notes were written by research agents from the checked rows, then checked against the sources by two review agents and edited for accuracy and privacy." : "For your reports, each note is assembled in code from the same evidence table."}</p>
     <div class="tbl-wrap"><table class="glance"><thead><tr><th scope="col">Seat</th><th scope="col">Bottom line</th><th scope="col">Where it disagrees</th></tr></thead><tbody>${glance.map(([k, name, kind, n]) => `<tr><th scope="row">${esc(name)}<span class="muted block">${esc(kind)}</span></th><td data-l="Bottom line">${esc(n.headline)}</td><td data-l="Where it disagrees">${esc(n.dissent || "")}</td></tr>`).join("")}</tbody></table></div></section>`;
 
   $("#results").innerHTML = head + uploaded + s1 + s2 + s3 + s4 + s5 + s6 + s7 + board;
@@ -1015,7 +1015,7 @@ function wire() {
     input.focus();
   });
   $("#chat-clear").addEventListener("click", () => {
-    $("#chat-log").innerHTML = `<article class="chat-message assistant"><strong>Orchestrator</strong><p>What would you like to prepare for Jyothi's next visit? Choose a focus or ask in your own words.</p></article>`;
+    $("#chat-log").innerHTML = `<article class="chat-message assistant"><strong>Orchestrator</strong><p>What would you like to prepare for the next visit? Choose a focus or ask in your own words.</p></article>`;
   });
   for (const id of ["#f-grade", "#f-applies", "#f-checked", "#f-search"]) $(id).addEventListener("input", renderEvidence);
   const big = $("#bigger");

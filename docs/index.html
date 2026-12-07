@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sundai Hack 152: three cases, one day</title>
-<meta name="description" content="What we built at Sundai Hack 152 for three real medical cases: MixCheck for Dan's brain tumor, a per-copy genome check for John's undiagnosed case, and, for a third case, Second Look plus a cited glioblastoma review-prep guide. Open source; the only patient data on the site is a de-identified excerpt that Jyothi's family shared.">
+<meta name="description" content="What we built at Sundai Hack 152 for three real medical cases: MixCheck for Dan's brain tumor, a per-copy genome check for John's undiagnosed case, and, for a third case, Second Look plus a cited glioblastoma review-prep guide. Open source; the only patient data on the site is a de-identified excerpt that her family shared.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap">
 <link rel="stylesheet" href="wilson.css">
 <style>
@@ -36,24 +36,24 @@ footer.site { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--w
 <body class="w-article">
 <main>
 
-<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Jyothi's case</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a class="md-cta" href="md/">Second Look MD <span class="md-cta-sub">for doctors</span></a></nav>
+<nav class="pages" aria-label="Pages from this hack"><a href="index.html" aria-current="page">Hack overview</a> <a href="mixcheck.html">MixCheck: Dan's tumor</a> <a href="john.html">John's genome check</a> <a href="gbm-review.html">Glioblastoma review prep</a> <a href="second-look/">Second Look: Case 3</a> <a href="https://github.com/wilsonwu-ai/sundai-hack-152">Code on GitHub</a> <a class="md-cta" href="md/">Second Look MD <span class="md-cta-sub">for doctors</span></a></nav>
 
 <p class="kicker">Sundai Hack 152 · Harvard i-lab · December 6, 2026</p>
 <h1>Three cases, one day</h1>
-<p class="standfirst">At Sundai Hack 152, people who share their own medical data for research brought their cases to a room of engineers, physicians and scientists, working with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People. Here is what we built for each case. The code is open source. Results derived from Dan's and John's data stay private; the only patient data on this site is a de-identified excerpt of Jyothi's results, which her family shared for the Second Look demo.</p>
+<p class="standfirst">At Sundai Hack 152, people who share their own medical data for research brought their cases to a room of engineers, physicians and scientists, working with Harvard Medical School researcher <a href="https://moqri-lab.org">Mahdi Moqri</a> and the nonprofit Research to the People. Here is what we built for each case. The code is open source. Results derived from Dan's and John's data stay private; the only patient data on this site is a de-identified excerpt of the case 3 results, which her family shared for the Second Look demo.</p>
 
 <div class="projects" aria-label="What we built for each case">
 <a class="proj" href="mixcheck.html"><span class="who">Dan · brain tumor</span><strong>MixCheck: how many immune cells are really in his tumor?</strong><span class="body">Two measurements of the same tumor disagree more than 25-fold. MixCheck un-blends the bulk RNA against the tumor's own single cells, then checks the answer two ways that do not trust the fit.</span><em>Open MixCheck</em></a>
 <a class="proj" href="john.html"><span class="who">John · undiagnosed</span><strong>His candidate genes, one copy at a time</strong><span class="body">A check of the 2019 hackathon's candidate genes in his near-complete genome, against today's ClinVar, with structural variants and the hard-to-read RCCX region. Contributed to his open project on AIdoGood.</span><em>Open the genome check</em></a>
-<a class="proj" href="gbm-review.html"><span class="who">Jyothi's case · a fellow hacker's mother</span><strong>Preparing for the review after glioblastoma treatment</strong><span class="body">A cited guide to the markers, targetable findings and immunotherapy trials, the questions to bring, and a clinical-trial finder. The family's personal brief stays private.</span><em>Open the research</em></a>
-<a class="proj" href="second-look/"><span class="who">Part 2 · the Jyothi's case team</span><strong>Second Look: an AI tumor board for families</strong><span class="body">Drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. It runs in the browser; the live demo uses Jyothi's de-identified results.</span><em>Open Second Look</em></a>
+<a class="proj" href="gbm-review.html"><span class="who">Case 3 · a fellow hacker's mother</span><strong>Preparing for the review after glioblastoma treatment</strong><span class="body">A cited guide to the markers, targetable findings and immunotherapy trials, the questions to bring, and a clinical-trial finder. The family's personal brief stays private.</span><em>Open the research</em></a>
+<a class="proj" href="second-look/"><span class="who">Part 2 · the case 3 team</span><strong>Second Look: an AI tumor board for families</strong><span class="body">Drop in scanned reports and see what was tested, what was never tested, whether any gene can be targeted, and cited questions for the next visit. It runs in the browser; the live demo uses the de-identified case 3 results.</span><em>Open Second Look</em></a>
 <a class="proj" href="md/"><span class="who">For doctors · new</span><strong>Second Look MD: one workspace for the whole case</strong><span class="body">Attach every scan and report, see at a glance what is still missing, and get a one-page answer first. Branch it with what-ifs as new results arrive; every version is kept, so you can go back to any earlier point. Files stay in the browser.</span><em>Open Second Look MD</em></a>
 </div>
 
 <h2>How we worked</h2>
 <ul class="tight">
 <li><strong>Synthetic first.</strong> Each tool was tested on made-up data with a known answer before it touched patient data.</li>
-<li><strong>Patient data stays local.</strong> Real files are read offline on one machine, and results go to each case's team privately. The one exception is the Second Look demo, which uses a de-identified excerpt that Jyothi's family shared for it.</li>
+<li><strong>Patient data stays local.</strong> Real files are read offline on one machine, and results go to each case's team privately. The one exception is the Second Look demo, which uses a de-identified excerpt that her family shared for it.</li>
 <li><strong>Every claim sourced.</strong> Numbers on these pages link to their papers, guidelines or registries.</li>
 <li><strong>Real data breaks things.</strong> The first real files exposed two input bugs, a log-scaled column read as linear and spreadsheet-formatted numbers dropped. Both were fixed and covered by tests before any result was read.</li>
 </ul>
