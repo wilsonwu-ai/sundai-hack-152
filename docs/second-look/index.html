@@ -85,9 +85,13 @@
 
   <h3>Why it causes them</h3>
   <div class="why">
-    <figure>
-      <img src="img/sl-brain-why.svg" alt="A side view of the brain inside the skull. A dark tumor sits in the shaded parietal lobe, ringed by swelling, with dots of tumor cells beyond the swelling, arrows pressing on the skull and a spark marking a seizure. Markers one to five match the list." width="640" height="400" loading="lazy">
-      <figcaption class="mini">An illustration, not a scan. The tumor is drawn in the parietal lobe, where her tumor is.</figcaption>
+    <figure class="brain-figure">
+      <div class="brain-box"><img src="img/sl-brain-why.svg" alt="A side view of the brain inside the skull. A dark tumor sits in the shaded parietal lobe, ringed by swelling, with dots of tumor cells beyond the swelling, arrows pressing on the skull and a spark marking a seizure. Markers one to five match the list." width="640" height="400" loading="lazy"><span role="status" class="brain-status"></span></div>
+      <div class="brain-actions">
+        <button type="button" class="brain-launch"><span>See it in three dimensions</span><span>Show drawing</span></button>
+        <a href="brain-3d.html">Open full screen</a>
+      </div>
+      <figcaption class="mini"><span class="brain-note">An illustration, not a scan. The tumor is drawn in the parietal lobe, where her tumor is.</span><span class="brain-note" hidden>An illustration, not a scan. The brain is an average adult brain template; the tumor's size and shape are made up.</span></figcaption>
     </figure>
     <ol class="why-list">
       <li><div><strong>Pressure.</strong> The skull cannot stretch. As the tumor grows and the brain around it swells, the pressure inside rises, which can cause headache, nausea, vomiting, sleepiness and problems with vision. Steroids are the usual treatment for this pressure. <span class="refs">(<a href="https://www.ncbi.nlm.nih.gov/books/NBK469987/" rel="noopener">Fernandes 2017</a>)</span></div></li>
@@ -259,5 +263,87 @@
 -->
 <div id="drop-overlay" aria-hidden="true"><p>Drop to add your reports. They stay in this browser.</p></div>
 <script type="module" src="app.js"></script>
+<script>
+(() => {
+  const figure = document.querySelector("#tumor .brain-figure");
+  const launch = figure.querySelector(".brain-launch");
+  const box = figure.querySelector(".brain-box");
+  const status = figure.querySelector(".brain-status");
+  const items = [...document.querySelectorAll("#tumor .why-list li")];
+  const notes = figure.querySelectorAll(".brain-note");
+  let frame, timer;
+
+  function note(model) {
+    notes[0].hidden = model;
+    notes[1].hidden = !model;
+  }
+
+  function drawing(message = "") {
+    clearTimeout(timer);
+    frame?.remove();
+    frame = null;
+    box.classList.remove("playing");
+    launch.classList.remove("open");
+    status.textContent = message;
+    note(false);
+    for (const item of items) {
+      const button = item.querySelector("strong button");
+      if (button) button.replaceWith(button.textContent);
+      item.classList.remove("selected");
+    }
+  }
+
+  function failed() {
+    drawing("The interactive view is unavailable, so the drawing is shown.");
+  }
+
+  launch.addEventListener("click", () => {
+    if (frame) return drawing();
+    frame = document.createElement("iframe");
+    frame.title = "Interactive brain illustration";
+    frame.inert = true;
+    frame.src = "brain-3d.html?embed=1";
+    frame.addEventListener("error", failed);
+    box.append(frame);
+    launch.classList.add("open");
+    status.textContent = "Loading view…";
+    timer = setTimeout(failed, 60000);
+  });
+
+  window.addEventListener("message", event => {
+    if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
+    const {type, effect} = event.data || {};
+    if (type === "brain-failed") return failed();
+    if (type === "brain-loaded") {
+      clearTimeout(timer);
+      frame.inert = false;
+      box.classList.add("playing");
+      note(true);
+      status.textContent = "";
+      for (const item of items) {
+        const heading = item.querySelector("strong");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = heading.textContent;
+        button.setAttribute("aria-pressed", "false");
+        heading.replaceChildren(button);
+      }
+    }
+    if (type === "brain-effect") {
+      items.forEach((item, i) => {
+        const selected = effect === i + 1;
+        item.classList.toggle("selected", selected);
+        item.querySelector("strong button")?.setAttribute("aria-pressed", String(selected));
+      });
+    }
+  });
+
+  items.forEach((item, i) => item.addEventListener("click", event => {
+    if (box.classList.contains("playing") && !event.target.closest("a")) {
+      frame.contentWindow.postMessage({type: "brain-select", effect: i + 1}, location.origin);
+    }
+  }));
+})();
+</script>
 </body>
 </html>

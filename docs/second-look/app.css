@@ -367,3 +367,22 @@ nav.pages .md-cta { margin-left: auto; background: var(--w-navy); color: #fff; p
 nav.pages .md-cta:hover { filter: brightness(1.15); }
 nav.pages .md-cta:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
 nav.pages .md-cta .md-cta-sub { font-weight: 400; opacity: .85; }
+
+#tumor .brain-box { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid var(--w-line); border-radius: 10px; background: #e6ecf3; }
+#tumor .brain-box :is(img, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#tumor .brain-box iframe { opacity: 0; pointer-events: none; }
+#tumor .brain-box.playing iframe { opacity: 1; pointer-events: auto; visibility: visible; }
+#tumor .brain-box.playing img { visibility: hidden; }
+#tumor .brain-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 10px 0; }
+#tumor .brain-launch { display: grid; align-items: center; max-width: 100%; min-height: 36px; padding: 6px 16px; border: 0; border-radius: 6px; color: white; background: var(--w-navy-fill); cursor: pointer; font: 700 .92rem var(--w-font); }
+#tumor .brain-actions a, #tumor .brain-status { font-size: .9rem; }
+#tumor .why-list:has(strong button) li { cursor: pointer; }
+#tumor .why-list strong button { font: inherit; color: inherit; padding: 0; min-height: 24px; min-width: 24px; border: 0; background: transparent; cursor: pointer; text-decoration: underline; text-decoration-color: var(--w-line-strong); text-underline-offset: .18em; }
+#tumor .why-list li.selected { background: var(--w-accent-tint); border-radius: 5px; box-shadow: 0 0 0 5px var(--w-accent-tint); }
+#tumor .why-list li.selected::before { background: var(--w-accent); color: var(--w-surface); }
+
+#tumor .brain-status { position: absolute; inset: auto 8px 8px; margin-inline: auto; width: fit-content; padding: 4px 12px; color: white; background: #102334f2; border-radius: 5px; }
+#tumor .brain-status:empty { display: none; }
+#tumor .brain-actions a { display: inline-flex; align-items: center; min-height: 24px; }
+#tumor .brain-launch span { grid-area: 1 / 1; }
+#tumor .brain-launch:not(.open) span:last-child, #tumor .brain-launch.open span:first-child { visibility: hidden; }

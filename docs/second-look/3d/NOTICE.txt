@@ -1,0 +1,7 @@
+MNI ICBM152 2009a Nonlinear Symmetric template (the copy bundled with Nilearn 0.14.1:
+mni_icbm152_t1/gm/wm_tal_nlin_sym_09a_converted.nii.gz).
+Source and license: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/ (retrieved 2026-12-07)
+
+Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no representations about the suitability of this software for any purpose. It is provided "as is" without express or implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients resulting from the use or misuse of this software package.
+
+Cite: Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL. Unbiased average age-appropriate atlases for pediatric studies. NeuroImage 2011;54(1):313-327. Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL. Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage 2009;47:S102.

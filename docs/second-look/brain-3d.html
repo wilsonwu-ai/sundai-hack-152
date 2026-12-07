@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081420">
+<link rel="icon" href="data:,">
+<title>See it in 3D | Second Look</title>
+<link rel="stylesheet" href="brain3d.css">
+<script>
+  const mode = new URLSearchParams(location.search);
+  document.documentElement.dataset.mode = mode.get("poster") === "1" ? "poster" : mode.get("embed") === "1" ? "embed" : "full";
+</script>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","@sparkjsdev/spark":"./vendor/spark/dist/spark.module.min.js"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div><a href="./#tumor">Second Look</a><span class="divider" aria-hidden="true">/</span><h1>See it in 3D</h1></div>
+  <a class="back" href="./#tumor">Back to the guide</a>
+</header>
+<main>
+  <div class="stage">
+    <img class="drawing" src="img/sl-brain-why.svg" alt="Brain illustration with the five effects marked." width="640" height="400">
+    <canvas tabindex="0" aria-label="Brain and tumor. Use arrow keys to rotate."></canvas>
+    <div class="markers"></div>
+    <div class="tools" hidden>
+      <button id="layers" aria-expanded="false" aria-controls="layer-panel">Layers</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div id="layer-panel" class="panel" role="group" aria-label="Layers" hidden>
+      <span id="brain-label">Brain</span>
+      <div class="modes" role="group" aria-labelledby="brain-label">
+        <button data-mode="solid" aria-pressed="false">Solid</button>
+        <button data-mode="clear" aria-pressed="true">See through</button>
+        <button data-mode="cut" aria-pressed="false">Cut away</button>
+      </div>
+      <button class="switch" data-layer="swelling" aria-pressed="true">Swelling</button>
+      <button class="switch" data-layer="tumor" aria-pressed="true">Tumor</button>
+      <button class="switch" data-layer="cells" aria-pressed="true">Cells beyond the edge</button>
+    </div>
+    <p class="status" role="status">Loading view…</p>
+  </div>
+  <ol class="effects" aria-label="Effects">
+    <li><button aria-pressed="false">Pressure</button></li>
+    <li><button aria-pressed="false">Swelling</button></li>
+    <li><button aria-pressed="false">Seizures</button></li>
+    <li><button aria-pressed="false">Where it sits</button></li>
+    <li><button aria-pressed="false">Cells beyond the edge</button></li>
+  </ol>
+</main>
+<footer>
+  <p>An illustration, not a scan. The brain is an average adult brain template; the tumor's size and shape are made up.</p>
+  <div>Brain template: MNI ICBM 152, McConnell Brain Imaging Centre <a href="3d/NOTICE.txt">(license)</a><br>Rendered as 3D Gaussian splats with Spark and three.js</div>
+</footer>
+<script type="module">
+  import("./brain3d.js").then(module => module.start()).catch(() => {
+    document.documentElement.classList.remove("loaded");
+    document.querySelector(".status").textContent = "The interactive view is unavailable, so the drawing is shown.";
+    if (document.documentElement.dataset.mode === "embed" && parent !== window) parent.postMessage({type: "brain-failed"}, location.origin);
+  });
+</script>
+</body>
+</html>

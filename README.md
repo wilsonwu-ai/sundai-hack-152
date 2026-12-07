@@ -243,6 +243,20 @@ python -m pytest -q tests/test_second_look.py                                   
 python scripts/second_look_evidence.py check docs/second-look/data/evidence.json   # re-fetches every source and re-checks every quote
 ```
 
+### 3D view
+
+[Open the brain illustration](https://wilsonwu-ai.github.io/sundai-hack-152/second-look/brain-3d.html) or open it beside the five effects in Second Look. Rotate the brain, look through the left hemisphere, and select a marker to explore the layers. An illustration, not a scan. The brain is an average adult brain template; the tumor's size and shape are made up.
+
+To regenerate the standard SPZ assets, use Python 3.12 with numpy, scipy, nibabel, scikit-image and nilearn (nilearn ships the template's gray matter, white matter and T1 maps), then run from the repo root:
+
+```sh
+python scripts/brain3d/make_brain_splats.py
+```
+
+The seed defaults to 152. For a small run, add `--count 2000 --output /tmp/brain-splats`. Open `brain-3d.html?poster=1` for a fixed view without controls.
+
+Brain template: MNI ICBM 152, McConnell Brain Imaging Centre ([license](docs/second-look/3d/NOTICE.txt)). Rendered as 3D Gaussian splats with Spark and three.js.
+
 ## Case 3: glioblastoma review prep
 
 **Page:** https://wilsonwu-ai.github.io/sundai-hack-152/gbm-review.html
