@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="slp-title slp-desc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <title id="slp-title">How Second Look works</title>
-<desc id="slp-desc">Follow the numbers across the top row, then back along the bottom. 1 Read the reports (PDF text, OCR for scans). 2 Pull the markers (each with its source line). 3 Apply the WHO 2021 rules. 4 Match the cited evidence. 5 AI tumor board: Genomics, Immunotherapy, Treatment, Supportive care, and Trials and access feed one Skeptic. 6 Code checks every quote against its source. 7 Plain answers and questions to bring.</desc>
+<desc id="slp-desc">Follow the numbers across the top row, then back along the bottom. 1 Read the reports (PDF text, OCR for scans). 2 Pull the markers (each with its source line). 3 Apply the WHO 2021 rules. 4 Match the cited evidence. 5 AI tumor board: Genomics, Immunotherapy, Treatment, Living well, and Trials and access feed one Skeptic. 6 Code checks every quote against its source. 7 Plain answers and questions to bring.</desc>
 <style>text{font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}</style>
 <rect x="0" y="0" width="1080" height="420" rx="0" fill="#E6ECF3" stroke="none" />
 <path d="M254 82H284" stroke="#0A2942" fill="none" /><path d="M277 75L284 82L277 89" stroke="#0A2942" fill="none" />
@@ -60,7 +60,7 @@
 <g transform="translate(0 17)">
 <rect x="841.5" y="231" width="159" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
 <rect x="834.5" y="235" width="173" height="36" rx="7" fill="#FFFFFF" stroke="#0A2942" />
-<text x="921" y="260" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Supportive care</text>
+<text x="921" y="260" font-size="21" font-weight="650" fill="#0A2942" text-anchor="middle" >Living well</text>
 </g>
 <g transform="translate(0 9)">
 <rect x="911" y="286" width="132" height="14" rx="6" fill="#E6ECF3" stroke="#0A2942" />
