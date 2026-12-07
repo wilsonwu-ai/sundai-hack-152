@@ -149,7 +149,7 @@ def test_form_profiles_classify(js):
 
 def test_second_look_graphics_are_self_contained_and_accessible():
     files = sorted((SL / "img").glob("*.svg"))
-    assert [p.name for p in files] == ["sl-brain-why.svg", "sl-loop.svg", "sl-pic-1-pile.svg", "sl-pic-2-blanks.svg", "sl-pic-3-checked.svg", "sl-pic-4-questions.svg", "sl-pipeline.svg"]
+    assert [p.name for p in files] == ["sl-architecture.svg", "sl-brain-why.svg","sl-loop.svg", "sl-pic-1-pile.svg", "sl-pic-2-blanks.svg", "sl-pic-3-checked.svg", "sl-pic-4-questions.svg", "sl-pipeline.svg"]
     for p in files:
         s = p.read_text(encoding="utf-8")
         low = s.lower()
